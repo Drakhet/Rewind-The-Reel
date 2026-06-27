@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bh13ukskjtifb"]
 
 [ext_resource type="Texture2D" uid="uid://cg2jf7b2arg58" path="res://Art/Character/Player/ROLEWORLD_MC_SKIN PALE_WIZARD IDLE FRONT.png" id="1_3etf2"]
+[ext_resource type="Script" uid="uid://b75id0s5sdvq" path="res://Scripts/player.gd" id="1_40svl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_40svl"]
 size = Vector2(12, 7)
 
 [node name="Player" type="CharacterBody2D" unique_id=647053526]
+script = ExtResource("1_40svl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1173325363]
 position = Vector2(0, 11.5)
