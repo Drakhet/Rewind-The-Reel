@@ -16,3 +16,6 @@ shape = SubResource("RectangleShape2D_40svl")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=819503757]
 texture = ExtResource("1_3etf2")
 hframes = 6
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1820373218]
+zoom = Vector2(3, 3)
