@@ -1,0 +1,283 @@
+[gd_scene format=3 uid="uid://ddynuskahvp6n"]
+
+[ext_resource type="Script" uid="uid://fm3xj2wc5ffc" path="res://Scripts/Start.gd" id="1_28flt"]
+[ext_resource type="Script" uid="uid://bbyinu5aybrig" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="Script" uid="uid://dg5stq3ds70jn" path="res://Scripts/exit.gd" id="2_48xlc"]
+[ext_resource type="AudioStream" uid="uid://cnpcyk0iheb5u" path="res://Audio/Music/main menu ost v.1.wav" id="3_1ehe0"]
+
+[node name="Main Menu" type="Control" unique_id=883684129]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ce3w2")
+
+[node name="top" type="ColorRect" parent="." unique_id=1639029622]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 98.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="top" unique_id=158531653]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 91.0
+offset_bottom = 86.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect" unique_id=309738252]
+layout_mode = 0
+offset_left = 110.0
+offset_right = 201.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect" unique_id=1846553973]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 199.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect" unique_id=1121219394]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 199.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=447591902]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 201.0
+offset_bottom = 76.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=665121836]
+layout_mode = 0
+offset_left = 111.0
+offset_right = 202.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1731715194]
+layout_mode = 0
+offset_left = 111.0
+offset_right = 202.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=188753455]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 199.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1689435852]
+layout_mode = 0
+offset_left = 107.0
+offset_right = 198.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1566686796]
+layout_mode = 0
+offset_left = 109.0
+offset_right = 200.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=10074496]
+layout_mode = 0
+offset_left = 109.0
+offset_right = 200.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=555394081]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 189.0
+offset_bottom = 75.0
+
+[node name="bottom" type="ColorRect" parent="." unique_id=1809550111]
+layout_mode = 0
+offset_top = 622.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="bottom" unique_id=1068753760]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 91.0
+offset_bottom = 86.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect" unique_id=1647974093]
+layout_mode = 0
+offset_left = 110.0
+offset_right = 201.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect" unique_id=226875890]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 199.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect" unique_id=1080855296]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 199.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=562947219]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 201.0
+offset_bottom = 76.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=646693413]
+layout_mode = 0
+offset_left = 111.0
+offset_right = 202.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1437548012]
+layout_mode = 0
+offset_left = 111.0
+offset_right = 202.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=459295067]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 199.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1604906867]
+layout_mode = 0
+offset_left = 107.0
+offset_right = 198.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1242824994]
+layout_mode = 0
+offset_left = 109.0
+offset_right = 200.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=205607727]
+layout_mode = 0
+offset_left = 109.0
+offset_right = 200.0
+offset_bottom = 75.0
+
+[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=310921450]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 188.0
+offset_bottom = 75.0
+
+[node name="Window" type="ColorRect" parent="." unique_id=1163879749]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 1280.0
+offset_bottom = 622.0
+color = Color(0.36659443, 0.36659467, 0.36659455, 0.63529414)
+
+[node name="right" type="ColorRect" parent="." unique_id=1409657689]
+layout_mode = 0
+offset_left = 1280.0
+offset_right = 1288.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="left" type="ColorRect" parent="." unique_id=1154346854]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="Start" type="Button" parent="." unique_id=1728228862]
+layout_mode = 0
+offset_left = 514.0
+offset_top = 354.0
+offset_right = 793.0
+offset_bottom = 429.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+text = "Begin Scrolling"
+script = ExtResource("1_28flt")
+
+[node name="ButtoneffectsModule" type="Button" parent="Start" unique_id=1579353282]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_28flt")
+metadata/_custom_type_script = "uid://fm3xj2wc5ffc"
+
+[node name="Options" type="Button" parent="." unique_id=1333955612]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_top = 441.0
+offset_right = 153.0
+offset_bottom = 516.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+text = "Options
+"
+
+[node name="Exit" type="Button" parent="." unique_id=843182260]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_top = 528.0
+offset_right = 153.0
+offset_bottom = 603.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+text = "Exit
+"
+script = ExtResource("2_48xlc")
+
+[node name="ButtoneffectsModule" type="Button" parent="Exit" unique_id=836398402]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("2_48xlc")
+metadata/_custom_type_script = "uid://dg5stq3ds70jn"
+
+[node name="Label" type="Label" parent="." unique_id=710365426]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 206.0
+offset_top = 175.0
+offset_right = 1086.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 70
+text = "Rewind The Reel
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1526097962]
+position = Vector2(640, 360)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=337412443]
+stream = ExtResource("3_1ehe0")
+
+[connection signal="ready" from="." to="." method="_ready"]
+[connection signal="mouse_entered" from="Start" to="." method="mouse_entered"]
+[connection signal="mouse_exited" from="Start" to="." method="mouse_exited"]
+[connection signal="pressed" from="Start" to="Start" method="_on_pressed"]
+[connection signal="pressed" from="Exit" to="Exit" method="_on_exit_pressed"]
