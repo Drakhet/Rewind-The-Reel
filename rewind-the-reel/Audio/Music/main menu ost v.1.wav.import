@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cnpcyk0iheb5u"
+path="res://.godot/imported/main menu ost v.1.wav-1c782df7258e16fca56e5010c7c7c40c.sample"
+
+[deps]
+
+source_file="res://Audio/Music/main menu ost v.1.wav"
+dest_files=["res://.godot/imported/main menu ost v.1.wav-1c782df7258e16fca56e5010c7c7c40c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
