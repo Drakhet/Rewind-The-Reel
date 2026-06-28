@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://fm3xj2wc5ffc" path="res://Scripts/Start.gd" id="1_28flt"]
 [ext_resource type="Script" uid="uid://bbyinu5aybrig" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
 [ext_resource type="Script" uid="uid://dg5stq3ds70jn" path="res://Scripts/exit.gd" id="2_48xlc"]
+[ext_resource type="StyleBox" uid="uid://iayl88xih2dy" path="res://Buttons/Normal Button.tres" id="2_cp0ys"]
 [ext_resource type="AudioStream" uid="uid://cnpcyk0iheb5u" path="res://Audio/Music/main menu ost v.1.wav" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://qbp6bglirls8" path="res://Scripts/options.gd" id="3_n45e2"]
+[ext_resource type="StyleBox" uid="uid://dqii8m7uukfif" path="res://Buttons/new_style_box_flat.tres" id="4_opfnp"]
 
 [node name="Main Menu" type="Control" unique_id=883684129]
 layout_mode = 3
@@ -208,8 +210,10 @@ offset_right = 138.91992
 offset_bottom = 74.75998
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 10
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_cp0ys")
+theme_override_styles/hover = ExtResource("4_opfnp")
 action_mode = 0
 text = "Begin Scrolling"
 script = ExtResource("1_28flt")
@@ -218,6 +222,7 @@ script = ExtResource("1_28flt")
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
+flat = true
 script = ExtResource("1_28flt")
 metadata/_custom_type_script = "uid://fm3xj2wc5ffc"
 
@@ -231,8 +236,10 @@ offset_top = 441.0
 offset_right = 153.0
 offset_bottom = 516.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_constants/outline_size = 10
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_cp0ys")
+theme_override_styles/hover = ExtResource("4_opfnp")
 action_mode = 0
 text = "Options
 "
@@ -242,6 +249,7 @@ script = ExtResource("3_n45e2")
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
+flat = true
 script = ExtResource("3_n45e2")
 metadata/_custom_type_script = "uid://qbp6bglirls8"
 
@@ -255,8 +263,10 @@ offset_top = 528.0
 offset_right = 153.0
 offset_bottom = 603.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_constants/outline_size = 10
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_cp0ys")
+theme_override_styles/hover = ExtResource("4_opfnp")
 action_mode = 0
 text = "Exit
 "
@@ -266,6 +276,7 @@ script = ExtResource("2_48xlc")
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
+flat = true
 script = ExtResource("2_48xlc")
 metadata/_custom_type_script = "uid://dg5stq3ds70jn"
 
