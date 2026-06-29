@@ -1,4 +1,11 @@
 extends Control
+
+@export var play_button: Button
+@export var initial_scene: StringName = &""
+
 func _ready():
 	$AudioStreamPlayer.play()
-	
+	play_button.pressed.connect(_on_button_pressed)
+
+func _on_button_pressed() -> void:
+	SceneLoader.load_scene(initial_scene)

@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://qbp6bglirls8" path="res://Scripts/options.gd" id="3_n45e2"]
 [ext_resource type="StyleBox" uid="uid://dqii8m7uukfif" path="res://Buttons/new_style_box_flat.tres" id="4_opfnp"]
 
-[node name="Main Menu" type="Control" unique_id=883684129]
+[node name="Main Menu" type="Control" unique_id=883684129 node_paths=PackedStringArray("play_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ce3w2")
+play_button = NodePath("Start")
+initial_scene = &"uid://brodb8qfh6w7i"
 
 [node name="top" type="ColorRect" parent="." unique_id=1639029622]
 layout_mode = 0
@@ -301,7 +303,6 @@ position = Vector2(640, 360)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=337412443]
 stream = ExtResource("3_1ehe0")
 
-[connection signal="ready" from="." to="." method="_ready"]
 [connection signal="mouse_entered" from="Start" to="." method="mouse_entered"]
 [connection signal="mouse_exited" from="Start" to="." method="mouse_exited"]
 [connection signal="pressed" from="Start" to="Start" method="_on_pressed"]

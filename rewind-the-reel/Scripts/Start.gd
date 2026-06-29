@@ -27,5 +27,3 @@ func reset_tween() -> void:
 		tween.kill()
 	tween = create_tween().set_ease(ease_type).set_trans(trans_type).set_parallel(true)
 	
-func _on_pressed():
-	get_tree().change_scene_to_file("res://Scenes/home.tscn")
