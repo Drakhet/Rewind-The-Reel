@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dl6huwhhssi0g"]
+
+[ext_resource type="Script" uid="uid://yf30vuduub1t" path="res://Scenes/opening.gd" id="1_c8s8l"]
+[ext_resource type="Texture2D" uid="uid://gul61vuwbd02" path="res://Art/Temporary/room-background.jpg" id="2_avgvv"]
+[ext_resource type="AudioStream" uid="uid://cap00wkw1qgwo" path="res://Audio/Effects/mixkit-morning-clock-alarm-1003.wav" id="2_r0fqe"]
+[ext_resource type="Texture2D" uid="uid://ccc86lqbragyj" path="res://Art/Temporary/Phone.png" id="3_r0fqe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44fal"]
+size = Vector2(148, 47.5)
+
+[node name="opening" type="Node2D" unique_id=2119752427]
+script = ExtResource("1_c8s8l")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1763307228]
+position = Vector2(-0.49998188, 0.5000263)
+scale = Vector2(0.8352865, 1.1234376)
+texture = ExtResource("2_avgvv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1923802916]
+
+[node name="AlarmClock" type="AudioStreamPlayer2D" parent="." unique_id=83545340]
+stream = ExtResource("2_r0fqe")
+volume_db = -3.2
+
+[node name="Phone" type="Area2D" parent="." unique_id=197620943]
+
+[node name="Sprite2D" type="Sprite2D" parent="Phone" unique_id=2104836547]
+position = Vector2(1.1368684e-13, 0)
+scale = Vector2(0.18362702, 0.158844)
+texture = ExtResource("3_r0fqe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Phone" unique_id=1783498363]
+position = Vector2(0, 37)
+shape = SubResource("RectangleShape2D_44fal")
+debug_color = Color(1, 1, 0, 0.41960785)
+
+[node name="Label" type="Label" parent="Phone/CollisionShape2D" unique_id=1192311929]
+offset_left = -71.0
+offset_top = -12.0
+offset_right = 71.0
+offset_bottom = 11.0
+text = "Turn off the alarm"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1084066690]

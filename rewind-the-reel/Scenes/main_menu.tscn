@@ -15,7 +15,7 @@ color = Color(1, 1, 1, 1)
 thickness = 6
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_yhxw7"]
-color = Color(0, 0, 0.8, 1)
+color = Color(1, 1, 0, 1)
 grow_end = 9.0
 thickness = 6
 
@@ -393,6 +393,22 @@ offset_bottom = 8.0
 flat = true
 script = ExtResource("2_48xlc")
 metadata/_custom_type_script = "uid://dg5stq3ds70jn"
+
+[node name="Label2" type="Label" parent="OptionsPanel" unique_id=531118955]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -192.0
+offset_top = 206.0
+offset_right = -192.0
+offset_bottom = 314.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Volume:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="mouse_entered" from="Start" to="." method="mouse_entered"]
 [connection signal="mouse_exited" from="Start" to="." method="mouse_exited"]
