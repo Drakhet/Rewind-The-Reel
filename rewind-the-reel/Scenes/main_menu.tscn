@@ -7,16 +7,23 @@
 [ext_resource type="AudioStream" uid="uid://cnpcyk0iheb5u" path="res://Audio/Music/main menu ost v.1.wav" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://qbp6bglirls8" path="res://Scripts/options.gd" id="3_n45e2"]
 [ext_resource type="StyleBox" uid="uid://dqii8m7uukfif" path="res://Buttons/new_style_box_flat.tres" id="4_opfnp"]
+[ext_resource type="Script" uid="uid://bnc13qgcmh1d0" path="res://Scripts/back_button.gd" id="8_trj04"]
+[ext_resource type="Script" uid="uid://t7tpnr4g652j" path="res://Scripts/audio_control.gd" id="8_yhxw7"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_cp0ys"]
+color = Color(1, 1, 1, 1)
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_yhxw7"]
+color = Color(0, 0, 0.8, 1)
+grow_end = 9.0
+thickness = 6
 
 [node name="Main Menu" type="Control" unique_id=883684129 node_paths=PackedStringArray("play_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1.0
-offset_top = -1.0
-offset_right = -1.0
-offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ce3w2")
@@ -286,7 +293,7 @@ flat = true
 script = ExtResource("2_48xlc")
 metadata/_custom_type_script = "uid://dg5stq3ds70jn"
 
-[node name="Label" type="Label" parent="." unique_id=710365426]
+[node name="GameName" type="Label" parent="." unique_id=710365426]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 206.0
@@ -307,7 +314,90 @@ position = Vector2(640, 360)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=337412443]
 stream = ExtResource("3_1ehe0")
 
+[node name="OptionsPanel" type="Panel" parent="." unique_id=1146730119]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.0
+offset_top = -263.0
+offset_right = 412.0
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="OptionsPanel" unique_id=1236140064]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 9.0
+offset_right = 9.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Audio Control" type="HSlider" parent="OptionsPanel" unique_id=1363762579]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = -8.0
+offset_right = 151.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_cp0ys")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_yhxw7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_yhxw7")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("8_yhxw7")
+
+[node name="Back" type="Button" parent="OptionsPanel" unique_id=886991841]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -126.0
+offset_top = -97.0
+offset_right = 153.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_cp0ys")
+theme_override_styles/hover = ExtResource("4_opfnp")
+text = "Back"
+script = ExtResource("8_trj04")
+
+[node name="ButtoneffectsModule4" type="Button" parent="OptionsPanel/Back" unique_id=220977528]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+flat = true
+script = ExtResource("2_48xlc")
+metadata/_custom_type_script = "uid://dg5stq3ds70jn"
+
 [connection signal="mouse_entered" from="Start" to="." method="mouse_entered"]
 [connection signal="mouse_exited" from="Start" to="." method="mouse_exited"]
 [connection signal="pressed" from="Start" to="Start" method="_on_pressed"]
+[connection signal="pressed" from="Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Exit" to="Exit" method="_on_exit_pressed"]
+[connection signal="value_changed" from="OptionsPanel/Audio Control" to="OptionsPanel/Audio Control" method="_on_value_changed"]
+[connection signal="pressed" from="OptionsPanel/Back" to="." method="_on_back_pressed"]

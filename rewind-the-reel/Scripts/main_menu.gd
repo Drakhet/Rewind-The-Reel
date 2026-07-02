@@ -1,11 +1,34 @@
 extends Control
-
+@onready var exit: ButtoneffectsModule3 = $Exit
+@onready var game_name: Label = $GameName
 @export var play_button: Button
 @export var initial_scene: StringName = &""
+@onready var options: ButtoneffectsModule2 = $Options
+@onready var options_panel: Panel = $OptionsPanel
+
 
 func _ready():
 	$AudioStreamPlayer.play()
 	play_button.pressed.connect(_on_button_pressed)
+	options_panel.visible = false
+
 
 func _on_button_pressed() -> void:
 	SceneLoader.load_scene(initial_scene)
+
+
+
+func _on_options_pressed() -> void:
+	play_button.visible = false
+	options.visible = false
+	game_name.visible = false
+	exit.visible = false
+	options_panel.visible = true
+
+
+func _on_back_pressed() -> void:
+	options_panel.visible = false
+	play_button.visible = true
+	options.visible = true
+	game_name.visible = true
+	exit.visible = true

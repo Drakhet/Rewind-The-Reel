@@ -1,6 +1,5 @@
 extends Button
-
-
+class_name ButtoneffectsModule4
 @export var ease_type: Tween.EaseType
 @export var trans_type: Tween.TransitionType
 @export var anim_duration: float = 0.07
@@ -27,3 +26,4 @@ func reset_tween() -> void:
 	if tween:
 		tween.kill()
 	tween = create_tween().set_ease(ease_type).set_trans(trans_type).set_parallel(true)
+	
