@@ -104,17 +104,29 @@ offset_right = 153.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="GetUpButton" type="Button" parent="UI/ChoicePopup/HBoxContainer" unique_id=1485752458]
+[node name="HealthyReplyButton" type="Button" parent="UI/ChoicePopup/HBoxContainer" unique_id=1485752458]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Get Up"
+theme_override_font_sizes/font_size = 24
+text = "Reply to the text and start your day"
 script = ExtResource("5_pb1ej")
 
-[node name="ScrollButton" type="Button" parent="UI/ChoicePopup/HBoxContainer" unique_id=1944600894]
+[node name="NeutralScrollButton" type="Button" parent="UI/ChoicePopup/HBoxContainer" unique_id=1944600894]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Scroll"
+theme_override_font_sizes/font_size = 24
+text = "Like the text and scroll for a bit"
 script = ExtResource("5_pb1ej")
+
+[node name="ToxicScrollButton" type="Button" parent="UI/ChoicePopup/HBoxContainer" unique_id=1679486351]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Scroll and ignore the text"
+script = ExtResource("5_pb1ej")
+
+[node name="ToxicityIndicator" type="ColorRect" parent="UI" unique_id=1365983455]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 41.0
+offset_bottom = 41.0
 
 [node name="AlarmOffButton" type="Button" parent="." unique_id=1753964844]
 offset_left = -77.0
