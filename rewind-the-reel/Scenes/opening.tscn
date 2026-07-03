@@ -20,7 +20,7 @@ texture = ExtResource("2_avgvv")
 
 [node name="AlarmClock" type="AudioStreamPlayer2D" parent="." unique_id=83545340]
 stream = ExtResource("2_r0fqe")
-volume_db = -3.2
+volume_db = -13.6
 
 [node name="Phone" type="Area2D" parent="." unique_id=197620943]
 
