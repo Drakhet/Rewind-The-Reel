@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d0u46vmjj226t"]
+
+[ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="1_gsntq"]
+[ext_resource type="Script" uid="uid://bfql8s4qfi5ex" path="res://Scripts/choice_option.gd" id="1_y50cd"]
+
+[node name="ChoiceOption" type="VBoxContainer" unique_id=758507180]
+script = ExtResource("1_y50cd")
+
+[node name="Button" parent="." unique_id=500869824 instance=ExtResource("1_gsntq")]
+custom_minimum_size = Vector2(125, 125)
+custom_maximum_size = Vector2(130, 130)
+layout_mode = 2
+
+[node name="DescriptionLabel" type="Label" parent="." unique_id=268532128]
+layout_mode = 2
+horizontal_alignment = 1

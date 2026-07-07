@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dl6huwhhssi0g"]
+
+[ext_resource type="Script" uid="uid://yf30vuduub1t" path="res://Scripts/opening.gd" id="1_c8s8l"]
+[ext_resource type="Texture2D" uid="uid://gul61vuwbd02" path="res://Art/Temporary/room-background.jpg" id="2_avgvv"]
+[ext_resource type="AudioStream" uid="uid://cap00wkw1qgwo" path="res://Audio/Effects/mixkit-morning-clock-alarm-1003.wav" id="2_r0fqe"]
+[ext_resource type="Texture2D" uid="uid://ccc86lqbragyj" path="res://Art/Temporary/Phone.png" id="3_r0fqe"]
+[ext_resource type="Script" uid="uid://b7punyascmpfg" path="res://Scripts/ButtoneffectsModule.gd" id="5_pb1ej"]
+[ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="6_dvd2v"]
+[ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="6_xh5bu"]
+[ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="7_dvd2v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vuhp"]
+size = Vector2(221, 305)
+
+[node name="opening" type="Node2D" unique_id=2119752427]
+position = Vector2(645, 360)
+script = ExtResource("1_c8s8l")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1763307228]
+position = Vector2(-0.49998188, 0.5000263)
+scale = Vector2(0.8352865, 1.1234376)
+texture = ExtResource("2_avgvv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1923802916]
+
+[node name="AlarmClock" type="AudioStreamPlayer2D" parent="." unique_id=83545340]
+stream = ExtResource("2_r0fqe")
+volume_db = -13.6
+
+[node name="Phone" type="Area2D" parent="." unique_id=197620943]
+
+[node name="Sprite2D" type="Sprite2D" parent="Phone" unique_id=2104836547]
+position = Vector2(1.1368684e-13, 0)
+scale = Vector2(0.18362702, 0.158844)
+texture = ExtResource("3_r0fqe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Phone" unique_id=932934783]
+position = Vector2(-0.5, -10.5)
+shape = SubResource("RectangleShape2D_5vuhp")
+
+[node name="AlarmOffButton" type="Button" parent="." unique_id=1753964844]
+offset_left = -77.0
+offset_top = -23.0
+offset_right = 73.0
+offset_bottom = 8.0
+text = "Turn off the alarm
+"
+script = ExtResource("5_pb1ej")
+metadata/_edit_use_anchors_ = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1084066690]
+
+[node name="ChoiceButton" parent="UI" unique_id=500869824 instance=ExtResource("6_dvd2v")]
+
+[node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("6_xh5bu")]
+
+[node name="ToxicityIndicator" type="ColorRect" parent="UI" unique_id=1365983455]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 41.0
+offset_bottom = 41.0
+
+[node name="ChoicePopup" parent="UI" unique_id=489198389 instance=ExtResource("7_dvd2v")]

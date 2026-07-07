@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cvssx0e78naxp"]
+
+[ext_resource type="Script" uid="uid://dfby250kk8i1k" path="res://Scripts/choice_popup.gd" id="1_abxmf"]
+
+[node name="ChoicePopup" type="Control" unique_id=489198389]
+layout_mode = 3
+anchor_top = 0.77916664
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+script = ExtResource("1_abxmf")
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=555059639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
