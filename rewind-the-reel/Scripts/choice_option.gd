@@ -29,6 +29,12 @@ func setup(id: String, texture_path: String, description: String) -> void:
 	description_label.custom_minimum_size = Vector2(90, 0)
 	description_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	description_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	description_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	description_label.add_theme_color_override("font_color", Color(0.95, 0.93, 0.88))
+	description_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	description_label.add_theme_constant_override("outline_size", 4)
+	description_label.add_theme_font_size_override("font_size", 14)
 
 func _on_hover(hovered: bool) -> void:
 	if tween:

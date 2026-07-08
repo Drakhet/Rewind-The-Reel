@@ -17,7 +17,7 @@ func show_choices(options: Array[Dictionary]) -> void:
 	for option in options:
 		var opt: ChoiceOption = option_scene.instantiate()
 		container.add_child(opt)
-		opt.setup(option["id"], option["texture_path"], option["description"])
+		opt.call_deferred("setup", option["id"], option["texture_path"], option["description"])
 		opt.option_pressed.connect(_on_option_pressed)
 
 	visible = true
