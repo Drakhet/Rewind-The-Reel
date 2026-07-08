@@ -28,9 +28,9 @@ func _on_alarm_off_pressed() -> void:
 
 	choice_popup.option_selected.connect(_on_morning_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
-		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Reply to her text"},
-		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Check, like, scroll briefly"},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Scroll for an hour"}
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Take the time to reply thoughtfully "},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Check the text, like it and scroll briefly"},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Scroll for an hour and ignore her text"}
 	])
 
 func _on_morning_choice_made(option_id: String) -> void:

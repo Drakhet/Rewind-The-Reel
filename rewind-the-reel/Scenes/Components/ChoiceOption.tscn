@@ -1,16 +1,44 @@
 [gd_scene format=3 uid="uid://d0u46vmjj226t"]
 
-[ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="1_gsntq"]
 [ext_resource type="Script" uid="uid://bfql8s4qfi5ex" path="res://Scripts/choice_option.gd" id="1_y50cd"]
 
-[node name="ChoiceOption" type="VBoxContainer" unique_id=758507180]
+[sub_resource type="LabelSettings" id="LabelSettings_gsntq"]
+
+[node name="ChoiceOption" type="Button" unique_id=700445430]
+custom_minimum_size = Vector2(180, 150)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+autowrap_mode = 3
 script = ExtResource("1_y50cd")
 
-[node name="Button" parent="." unique_id=500869824 instance=ExtResource("1_gsntq")]
-custom_minimum_size = Vector2(125, 125)
-custom_maximum_size = Vector2(130, 130)
-layout_mode = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1850231634]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="DescriptionLabel" type="Label" parent="." unique_id=268532128]
+[node name="LetterTexture" type="TextureRect" parent="VBoxContainer" unique_id=1369005375]
 layout_mode = 2
+mouse_filter = 2
+
+[node name="DescriptionLabel" type="Label" parent="VBoxContainer" unique_id=268532128]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.89303505, 0.87440217, 0.8481441, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+label_settings = SubResource("LabelSettings_gsntq")
 horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
