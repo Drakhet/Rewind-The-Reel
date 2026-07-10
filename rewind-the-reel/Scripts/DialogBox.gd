@@ -4,21 +4,32 @@ class_name DialogBox
 signal dialog_finished
 
 @onready var dialog_text: RichTextLabel = $DialogText
+@onready var speaker_icon: TextureRect = $SpeakerIcon
 
-var lines: Array[String] = []
+var lines: Array[Dictionary] = []
 var current_line: int = 0
 
 func _ready() -> void:
 	visible = false
 
-func show_dialog(text_lines: Array[String]) -> void:
-	lines = text_lines
+func show_dialog(dialogue_lines: Array[Dictionary]) -> void:
+	lines = dialogue_lines
 	current_line = 0
 	visible = true
 	_display_current_line()
 
 func _display_current_line() -> void:
-	dialog_text.text = lines[current_line]
+	var line: Dictionary = lines[current_line]
+	var speaker: String = line.get("speaker", "NARRATOR")
+	var text: String = line.get("text", "")
+
+	dialog_text.text = text
+	dialog_text.add_theme_color_override("default_color", SpeakerData.get_color(speaker))
+
+	var icon: Texture2D = SpeakerData.get_icon(speaker)
+	speaker_icon.visible = icon != null
+	if icon:
+		speaker_icon.texture = icon
 
 func _input(event: InputEvent) -> void:
 	if not visible:

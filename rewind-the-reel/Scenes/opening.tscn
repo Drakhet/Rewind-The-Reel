@@ -59,6 +59,7 @@ offset_right = 41.0
 offset_bottom = 41.0
 
 [node name="ChoicePopup" parent="UI" unique_id=489198389 instance=ExtResource("7_dvd2v")]
+offset_top = -209.0
 
 [node name="ChoiceButton" parent="UI/ChoicePopup" unique_id=500869824 instance=ExtResource("6_dvd2v")]
 layout_mode = 0

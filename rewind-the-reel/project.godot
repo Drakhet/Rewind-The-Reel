@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SceneLoader="*uid://dpe6ks4b1r3dr"
 GameState="*uid://cjdwdx3hu4o33"
+SpeakerData="*uid://cjd23lrc7ty8o"
 
 [display]
 

@@ -6,18 +6,20 @@ extends Node2D
 func _ready() -> void:
 	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
-		"You stop in the morning for coffee.",
-		"Your girlfriend is there with her two friends.",
-		"She calls you to join. You sit down.",
-		"Friend one is venting: \"My boss just takes credit for everything.\"",
-		"Everyone looks at you since you just sat down."
+		{"speaker": "NARRATOR", "text": "You stop in the morning for coffee."},
+		{"speaker": "NARRATOR", "text": "Ana is there with her two friends. She calls you over to join."},
+		{"speaker": "NARRATOR", "text": "They're mid conversation about something that happened at Sarah's job. You sit down."},
+		{"speaker": "SARAH", "text": "My boss just takes credit for everything. It's exhausting."},
+		{"speaker": "SARAH", "text": "I put three weeks of work into that report and now he presents it like he wrote it."},
+		{"speaker": "YELENA", "text": "Seriously, that's messed up."},
+		{"speaker": "NARRATOR", "text": "Everyone looks at you since you just sat down."}
 	])
 
 func _on_intro_finished() -> void:
 	choice_popup.option_selected.connect(_on_first_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
 		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Yeah, that sounds awful. What happened?"},
-		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Give a nod/shrug and check your phone briefly"},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Give a nod and check your phone briefly"},
 		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "That's just how workplaces are. Get used to it."}
 	])
 
@@ -26,26 +28,65 @@ func _on_first_choice_made(option_id: String) -> void:
 		"A":
 			GameState.modify_toxicity(-2)
 			_show_result([
-				"Friend 1 opens up. Your girlfriend squeezes your hand under the table.",
-				"Friend 2 strongly agrees."
+				{"speaker": "NARRATOR", "text": "Sarah opens up. Ana squeezes your hand under the table."},
+				{"speaker": "NARRATOR", "text": "Yelena strongly agrees."}
 			])
 		"B":
 			GameState.modify_toxicity(1)
 			_show_result([
-				"Conversation moves on. Girlfriend notices but doesn't say anything.",
-				"Friend 2 glares."
+				{"speaker": "NARRATOR", "text": "The conversation moves on. Ana notices but doesn't say anything."},
+				{"speaker": "NARRATOR", "text": "Yelena glares at you."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
 			_show_result([
-				"Silence. All eyes on you.",
-				"Friend 1 raises an eyebrow. Girlfriend looks at her coffee sadly.",
-				"Friend 2 asks: \"What's wrong with you?\""
+				{"speaker": "NARRATOR", "text": "Silence. All eyes on you."},
+				{"speaker": "NARRATOR", "text": "Sarah raises an eyebrow. Ana looks at her coffee sadly."},
+				{"speaker": "YELENA", "text": "What's wrong with you?"}
 			])
 
-func _show_result(lines: Array[String]) -> void:
+func _show_result(lines: Array[Dictionary]) -> void:
 	dialog_box.dialog_finished.connect(_on_result_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(lines)
 
 func _on_result_finished() -> void:
-	print("Sledeći deo cafe scene to be continued")
+	dialog_box.dialog_finished.connect(_on_walkout_dialog_finished, CONNECT_ONE_SHOT)
+	dialog_box.show_dialog([
+		{"speaker": "NARRATOR", "text": "After that, Ana walks you out."},
+		{"speaker": "ANA", "text": "You okay?"}
+	])
+
+func _on_walkout_dialog_finished() -> void:
+	choice_popup.option_selected.connect(_on_second_choice_made, CONNECT_ONE_SHOT)
+	choice_popup.show_choices([
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Yeah, I'm doing great babe, what about you?"},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "I'm fine. I'm just tired."},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Your friends complain a lot about nothing."}
+	])
+
+func _on_second_choice_made(option_id: String) -> void:
+	match option_id:
+		"A":
+			GameState.modify_toxicity(-2)
+			_show_final_result([
+				{"speaker": "NARRATOR", "text": "Ana says she's okay and glad you're here."}
+			])
+		"B":
+			GameState.modify_toxicity(-1)
+			_show_final_result([
+				{"speaker": "NARRATOR", "text": "Ana accepts it. Tells you to rest. Walks back inside."},
+				{"speaker": "NARRATOR", "text": "A moment passes. It dawns on you, you never asked if she was okay."}
+			])
+		"C":
+			GameState.modify_toxicity(2)
+			_show_final_result([
+				{"speaker": "ANA", "text": "Okay."},
+				{"speaker": "NARRATOR", "text": "She walks back inside. The word sits in the air."}
+			])
+
+func _show_final_result(lines: Array[Dictionary]) -> void:
+	dialog_box.dialog_finished.connect(_on_cafe_scene_finished, CONNECT_ONE_SHOT)
+	dialog_box.show_dialog(lines)
+
+func _on_cafe_scene_finished() -> void:
+	get_tree().change_scene_to_file("res://Scenes/girlfriend_place.tscn")
