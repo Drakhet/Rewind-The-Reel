@@ -27,8 +27,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ce3w2")
-play_button = NodePath("Start")
 initial_scene = &"uid://brodb8qfh6w7i"
+play_button = NodePath("Start")
 
 [node name="top" type="ColorRect" parent="." unique_id=1639029622]
 layout_mode = 0

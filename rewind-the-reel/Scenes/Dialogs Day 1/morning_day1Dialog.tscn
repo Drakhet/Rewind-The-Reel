@@ -17,8 +17,8 @@ position = Vector2(645, 360)
 script = ExtResource("1_uvx8c")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1763307228]
-position = Vector2(-0.49998188, 0.5000263)
-scale = Vector2(0.8352865, 1.1234376)
+position = Vector2(-1.0000103, 0.5000138)
+scale = Vector2(0.8346355, 1.1234376)
 texture = ExtResource("2_yrona")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1923802916]
