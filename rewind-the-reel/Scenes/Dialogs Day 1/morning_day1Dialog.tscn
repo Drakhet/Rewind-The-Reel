@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dl6huwhhssi0g"]
 
-[ext_resource type="Script" uid="uid://yf30vuduub1t" path="res://Scripts/Dialog/openingDialog.gd" id="1_uvx8c"]
+[ext_resource type="Script" uid="uid://yf30vuduub1t" path="res://Scripts/Dialog/morning_day1Dialog.gd" id="1_uvx8c"]
 [ext_resource type="Texture2D" uid="uid://gul61vuwbd02" path="res://Art/Temporary/room-background.jpg" id="2_yrona"]
 [ext_resource type="AudioStream" uid="uid://cap00wkw1qgwo" path="res://Audio/Effects/mixkit-morning-clock-alarm-1003.wav" id="3_wmtxw"]
 [ext_resource type="Texture2D" uid="uid://ccc86lqbragyj" path="res://Art/Temporary/Phone.png" id="4_v1kx2"]

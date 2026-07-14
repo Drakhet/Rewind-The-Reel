@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://o3vlburq6s8q"]
+
+[ext_resource type="Script" uid="uid://cygiaqb3pmjej" path="res://Scripts/Dialog/ending.gd" id="1_4ft77"]
+[ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="2_sts65"]
+
+[node name="Ending" type="Node2D" unique_id=506834414]
+script = ExtResource("1_4ft77")
+
+[node name="DialogBox" parent="." unique_id=356462174 instance=ExtResource("2_sts65")]

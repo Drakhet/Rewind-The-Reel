@@ -51,17 +51,31 @@ func _show_result(lines: Array[Dictionary]) -> void:
 
 func _on_result_finished() -> void:
 	dialog_box.dialog_finished.connect(_on_walkout_dialog_finished, CONNECT_ONE_SHOT)
-	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "After that, Ana walks you out."},
-		{"speaker": "ANA", "text": "You okay?"}
-	])
+	dialog_box.show_dialog(_get_walkout_lines())
+
+func _get_walkout_lines() -> Array[Dictionary]:
+	if GameState.day_toxicity <= -2:
+		return [
+			{"speaker": "NARRATOR", "text": "You two leave together, laughing about something Sarah said."},
+			{"speaker": "ANA", "text": "I'm really glad you came this morning. I know it's been a stressful period for you how have you been?"}
+		]
+	elif GameState.day_toxicity <= 1:
+		return [
+			{"speaker": "NARRATOR", "text": "Ana walks out with you."},
+			{"speaker": "ANA", "text": "You okay?"}
+		]
+	else:
+		return [
+			{"speaker": "NARRATOR", "text": "Ana walks you out, quieter than usual."},
+			{"speaker": "ANA", "text": "You okay? You've seemed a little off today."}
+		]
 
 func _on_walkout_dialog_finished() -> void:
 	choice_popup.option_selected.connect(_on_second_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
-		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Yeah, I'm doing great babe, what about you?"},
-		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "I'm fine. I'm just tired."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Your friends complain a lot about nothing."}
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Be honest and tell her about it."},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Tell her you're fine, just a little tired"},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Tell her how you find her friends complaints boring"}
 	])
 
 func _on_second_choice_made(option_id: String) -> void:
@@ -69,19 +83,20 @@ func _on_second_choice_made(option_id: String) -> void:
 		"A":
 			GameState.modify_toxicity(-2)
 			_show_final_result([
-				{"speaker": "NARRATOR", "text": "Ana says she's okay and glad you're here."}
+				{"speaker": "ANA", "text": "Thank you for opening up, I'm here if you need anything."}
 			])
 		"B":
-			GameState.modify_toxicity(-1)
+			GameState.modify_toxicity(0)
 			_show_final_result([
-				{"speaker": "NARRATOR", "text": "Ana accepts it. Tells you to rest. Walks back inside."},
-				{"speaker": "NARRATOR", "text": "A moment passes. It dawns on you, you never asked if she was okay."}
+				{"speaker": "NARRATOR", "text": "Ana accepts it."},
+				{"speaker": "ANA", "text": "Take some restm, I'm here if you need anything."},
+				{"speaker": "NARRATOR", "text": "A moment passes. Maybe you should have asked her how she feels..."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
 			_show_final_result([
 				{"speaker": "ANA", "text": "Okay."},
-				{"speaker": "NARRATOR", "text": "She walks back inside. The word sits in the air."}
+				{"speaker": "NARRATOR", "text": "She leaves disappointed. Her words loom over you for a while..."}
 			])
 
 func _show_final_result(lines: Array[Dictionary]) -> void:
@@ -89,4 +104,4 @@ func _show_final_result(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_cafe_scene_finished() -> void:
-	get_tree().change_scene_to_file("res://Scenes/girlfriend_place.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Dialogs Day 1/girlfriend_placeDialog.tscn")

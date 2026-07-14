@@ -145,4 +145,4 @@ func _show_final_result(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_scene_finished() -> void:
-	get_tree().change_scene_to_file("res://Scenes/home.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Components/Diary.tscn")

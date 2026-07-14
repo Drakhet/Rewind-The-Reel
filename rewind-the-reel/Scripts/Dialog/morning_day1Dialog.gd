@@ -6,6 +6,7 @@ extends Node2D
 @onready var dialog_box: DialogBox = $UI/DialogBox
 
 func _ready() -> void:
+	GameState.reset_day_toxicity()
 	alarm_off_button.visible = false
 
 	dialog_box.dialog_finished.connect(_on_intro_dialog_finished, CONNECT_ONE_SHOT)
@@ -62,4 +63,4 @@ func _show_result_dialog(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_result_dialog_finished() -> void:
-	get_tree().change_scene_to_file("res://Scenes/home.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Dialogs Day 1/cafeDialog.tscn")
