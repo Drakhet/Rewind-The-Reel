@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxykumprq6nfd"]
 
-[ext_resource type="Script" uid="uid://c20lkdx8lt5ny" path="res://Scripts/DialogBox.gd" id="1_futv4"]
+[ext_resource type="Script" uid="uid://c20lkdx8lt5ny" path="res://Scripts/Components/DialogBox.gd" id="1_futv4"]
 
 [node name="DialogBox" type="Control" unique_id=356462174]
 layout_mode = 3

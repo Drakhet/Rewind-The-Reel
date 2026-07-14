@@ -20,6 +20,18 @@ var speakers: Dictionary = {
 	"YELENA": {
 		"color": Color(0.9, 0.7, 0.4),
 		"icon": "res://Art/Character/Icons/yelena_icon.png"
+	},
+	"HARRY": {
+	"color": Color(0.8, 0.6, 0.9),
+	"icon": null
+	},
+	"BEN": {
+	"color": Color(0.6, 0.8, 0.9),
+	"icon": null
+	},
+	"KAREN": {
+	"color": Color(0.9, 0.6, 0.6),
+	"icon": null
 	}
 }
 

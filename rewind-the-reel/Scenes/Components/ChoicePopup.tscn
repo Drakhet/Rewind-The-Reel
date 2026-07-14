@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvssx0e78naxp"]
 
-[ext_resource type="Script" uid="uid://dfby250kk8i1k" path="res://Scripts/choice_popup.gd" id="1_abxmf"]
+[ext_resource type="Script" uid="uid://dfby250kk8i1k" path="res://Scripts/Components/choice_popup.gd" id="1_abxmf"]
 
 [node name="ChoicePopup" type="Control" unique_id=489198389]
 layout_mode = 3

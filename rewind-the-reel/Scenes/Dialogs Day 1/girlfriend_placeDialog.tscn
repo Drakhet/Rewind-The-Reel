@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dl8bnvdnj5hyq"]
+
+[ext_resource type="Script" uid="uid://bpqfc4dagwrep" path="res://Scripts/Dialog/officeDialog.gd" id="1_gmyp8"]
+[ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_ck1st"]
+[ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="3_u7mu0"]
+[ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="4_jkat1"]
+
+[node name="Office" type="Node2D" unique_id=780990016]
+script = ExtResource("1_gmyp8")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=280696287]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1242918456]
+
+[node name="ChoicePopup" parent="UI" unique_id=489198389 instance=ExtResource("2_ck1st")]
+offset_top = -214.0
+
+[node name="ChoiceButton" parent="UI/ChoicePopup" unique_id=500869824 instance=ExtResource("3_u7mu0")]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+
+[node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("4_jkat1")]
+
+[node name="ToxicityIndicator" type="ColorRect" parent="UI" unique_id=333769995]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 41.0
+offset_bottom = 41.0
