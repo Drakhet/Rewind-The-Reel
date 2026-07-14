@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dl8bnvdnj5hyq"]
 
-[ext_resource type="Script" uid="uid://bpqfc4dagwrep" path="res://Scripts/Dialog/officeDialog.gd" id="1_gmyp8"]
+[ext_resource type="Script" uid="uid://d0vcqt6cq4sn" path="res://Scripts/Dialog/girlfriend_placeDialog.gd" id="1_gmyp8"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_ck1st"]
 [ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="3_u7mu0"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="4_jkat1"]
 
-[node name="Office" type="Node2D" unique_id=780990016]
+[node name="GirlfriendsPlace" type="Node2D" unique_id=780990016]
 script = ExtResource("1_gmyp8")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=280696287]
