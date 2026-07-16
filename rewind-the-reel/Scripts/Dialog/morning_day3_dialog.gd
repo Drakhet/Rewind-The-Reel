@@ -18,19 +18,19 @@ func _get_intro_lines() -> Array[Dictionary]:
 	if GameState.toxicity <= -3:
 		return [
 			{"speaker": "NARRATOR", "text": "You wake up to a message."},
-			{"speaker": "ANA", "text": "Morning! Hope you sleep well, can't wait to see you later."},
-			{"speaker": "NARRATOR", "text": "Nine new videos."}
+			{"speaker": "ANA", "text": "Morning! Hope you slept well, can't wait to see you later."},
+			{"speaker": "NARRATOR", "text": "You have 9 recommended reels!"}
 		]
 	elif GameState.toxicity <= 2:
 		return [
 			{"speaker": "NARRATOR", "text": "You wake up to a short message."},
 			{"speaker": "ANA", "text": "Morning."},
-			{"speaker": "NARRATOR", "text": "Nine new videos."}
+			{"speaker": "NARRATOR", "text": "You have 9 recommended reels!"}
 		]
 	else:
 		return [
 			{"speaker": "NARRATOR", "text": "No new text messages."},
-			{"speaker": "NARRATOR", "text": "Nine new videos."}
+			{"speaker": "NARRATOR", "text": "You have 9 recommended reels!"}
 		]
 
 func _on_intro_dialog_finished() -> void:
@@ -59,13 +59,13 @@ func _on_morning_choice_made(option_id: String) -> void:
 		"B":
 			GameState.modify_toxicity(1)
 			_show_result_dialog([
-				{"speaker": "NARRATOR", "text": "You tap out a quick 'Mornin' and scroll for 15 minutes before getting up."},
+				{"speaker": "NARRATOR", "text": "You type out a quick 'Mornin' and scroll for 15 minutes before getting up."},
 				{"speaker": "ANA", "text": "👍"}
 			])
 		"C":
 			GameState.modify_toxicity(2)
 			_show_result_dialog([
-				{"speaker": "NARRATOR", "text": "An hour disappears into the feed."},
+				{"speaker": "NARRATOR", "text": "An hour flies by."},
 				{"speaker": "NARRATOR", "text": "She's been 'busy' for three days. That's a test. Don't chase."},
 				{"speaker": "NARRATOR", "text": "The gym is the only relationship that never lets you down."},
 				{"speaker": "NARRATOR", "text": "Women are so performative at the gym, taking pictures and not having proper form."},

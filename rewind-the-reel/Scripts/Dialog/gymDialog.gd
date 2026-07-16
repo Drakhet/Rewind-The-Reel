@@ -47,7 +47,7 @@ func _show_talk_result(lines: Array[Dictionary]) -> void:
 func _on_talk_result_finished() -> void:
 	dialog_box.dialog_finished.connect(_on_girl_scene_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "A girl in the gym is filming her form."},
+		{"speaker": "NARRATOR", "text": "A girl in the gym is filming her workout."},
 		{"speaker": "NARRATOR", "text": "You notice."}
 	])
 
@@ -92,9 +92,9 @@ func _on_call_intro_finished() -> void:
 func _on_call_dialog_finished() -> void:
 	choice_popup.option_selected.connect(_on_call_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
-		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "You're not imagining it. It's been a tiring week. I want to talk about it."},
-		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "I hear you. I've had a rough week. I need to think."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Honestly, you've been off too. I don't know what you want from me."}
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "\"You're not imagining it. It's been a tiring week. I want to talk about it.\""},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "\"I hear you. I've had a rough week. I need to think.\""},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "\"Honestly, you've been off too. I don't know what you want from me.\""}
 	])
 
 func _on_call_choice_made(option_id: String) -> void:

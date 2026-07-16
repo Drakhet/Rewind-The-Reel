@@ -8,7 +8,7 @@ var intern_choice_was_toxic: bool = false
 func _ready() -> void:
 	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "The new intern made a mistake and no one caught it."},
+		{"speaker": "NARRATOR", "text": "The new intern made a mistake and no one had caught it."},
 		{"speaker": "NARRATOR", "text": "Now the client is angry. Everyone saw the correction email."},
 		{"speaker": "NARRATOR", "text": "The intern is at his desk, staring at the screen, teary eyed."},
 		{"speaker": "NARRATOR", "text": "You walk past him."}
@@ -19,7 +19,7 @@ func _on_intro_finished() -> void:
 	choice_popup.show_choices([
 		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Sit next to him. Encourage and reassure him."},
 		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Nod at him and walk past."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "You're useless. A mistake like this should get you fired!"}
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "\"You're useless. A mistake like this should get you fired!\""}
 	])
 
 func _on_intern_choice_made(option_id: String) -> void:
@@ -28,7 +28,7 @@ func _on_intern_choice_made(option_id: String) -> void:
 			GameState.modify_toxicity(-2)
 			intern_choice_was_toxic = false
 			_show_intern_result([
-				{"speaker": "MARK", "text": "Everyone makes mistakes. I sent the wrong proposal to the client when I started working. You will be fine."},
+				{"speaker": "MARK", "text": "Everyone makes mistakes. I sent the wrong proposal to the client when I started working. You'll be fine."},
 				{"speaker": "NARRATOR", "text": "The intern smiles for the first time. You talk. You laugh."}
 			])
 		"B":
@@ -56,17 +56,17 @@ func _on_intern_result_finished() -> void:
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "You go back to your desk."},
 		{"speaker": "NARRATOR", "text": "The company group chat is exploding."},
-		{"speaker": "HARRY", "text": "Honestly, this whole situation today is embarrassing. One month and still not checking your work."},
-		{"speaker": "BEN", "text": "Not gonna lie, I had to redo two of his documents."},
+		{"speaker": "HARRY", "text": "Honestly, this whole situation today is embarrassing. A whole month and ur still not checking ur work."},
+		{"speaker": "BEN", "text": "ngl, I had to redo two of his documents."},
 		{"speaker": "KAREN", "text": "And the public correction email, damn."}
 	])
 
 func _on_chat_intro_finished() -> void:
 	choice_popup.option_selected.connect(_on_chat_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
-		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "He's in this chat. He made a mistake, he knows it. Leave him alone."},
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "\"He's in this chat. He made a mistake, he knows it. Leave him alone.\""},
 		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Read it. Don't reply."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "How hard is it to do your own work, on a scale of intern to ten?"}
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "\"How hard is it to do your own work, on a scale from intern to ten?\""}
 	])
 
 func _on_chat_choice_made(option_id: String) -> void:
@@ -111,8 +111,8 @@ func _on_end_of_day_finished() -> void:
 
 	choice_popup.show_choices([
 		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": option_a_text},
-		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "It was an okay day."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Talk about how amazing you were, giving the intern advice."}
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "\"It was an okay day.\""},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Badmouth the intern and tell her how amazing you are at the job"}
 	])
 
 func _on_final_choice_made(option_id: String) -> void:

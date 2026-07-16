@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var dialog_box: DialogBox = $UI/DialogBox
+@onready var dialog_box: DialogBox = $DialogBox
 
 func _ready() -> void:
 	dialog_box.dialog_finished.connect(_on_ending_finished, CONNECT_ONE_SHOT)
@@ -9,13 +9,13 @@ func _ready() -> void:
 func _get_ending_lines() -> Array[Dictionary]:
 	if GameState.toxicity <= -4:
 		return [
-			{"speaker": "NARRATOR", "text": "In your pajamas, you look at the mirror."},
+			{"speaker": "NARRATOR", "text": "In your pajamas, you look in the mirror."},
 			{"speaker": "NARRATOR", "text": "Smiling. Content."},
 			{"speaker": "NARRATOR", "text": "You had the chance to rewind the reel. You took it."}
 		]
 	elif GameState.toxicity <= 4:
 		return [
-			{"speaker": "NARRATOR", "text": "In your pajamas, you look at the mirror."},
+			{"speaker": "NARRATOR", "text": "In your pajamas, you look in the mirror."},
 			{"speaker": "NARRATOR", "text": "Disheveled. Scared."},
 			{"speaker": "NARRATOR", "text": "You had the chance to rewind the reel. You almost took it."}
 		]
@@ -29,7 +29,7 @@ func _get_ending_lines() -> Array[Dictionary]:
 			{"speaker": "ANA", "text": "I need some space. I don't know what comes after that yet."},
 			{"speaker": "NARRATOR", "text": "The reply button is visible. You can't press it."},
 			{"speaker": "NARRATOR", "text": "The user has blocked you and you can't reply."},
-			{"speaker": "NARRATOR", "text": "In your normal clothes, you look at the mirror."},
+			{"speaker": "NARRATOR", "text": "In your normal clothes, you look in the mirror."},
 			{"speaker": "NARRATOR", "text": "Terrified of yourself and what you became."},
 			{"speaker": "NARRATOR", "text": "You had a chance to rewind the reel."}
 		]

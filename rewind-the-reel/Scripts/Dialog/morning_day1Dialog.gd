@@ -13,7 +13,7 @@ func _ready() -> void:
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "7:14 AM. The alarm goes off."},
 		{"speaker": "NARRATOR", "text": "The room is a mess. Clothes on the floor, gym bag by the door, a half read book on the nightstand."},
-		{"speaker": "NARRATOR", "text": "You take the phone into your hands"}
+		{"speaker": "NARRATOR", "text": "You take the phone into your hands."}
 	])
 
 	alarm.play()
@@ -28,9 +28,9 @@ func _on_alarm_off_pressed() -> void:
 
 	choice_popup.option_selected.connect(_on_morning_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
-		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Don't scroll, reply to your girlfriend's text"},
-		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Check the message, like it, scroll for a short time"},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Start scrolling and don't reply to the message"}
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Don't scroll, reply to your girlfriend's text."},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Check the text, like it, scroll for a short time."},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Start scrolling and don't reply to the text."}
 	])
 
 func _on_morning_choice_made(option_id: String) -> void:
@@ -38,14 +38,14 @@ func _on_morning_choice_made(option_id: String) -> void:
 		"A":
 			GameState.modify_toxicity(-2)
 			_show_result_dialog([
-				{"speaker": "NARRATOR", "text": "Mark replies to the text. A thoughtfull response whishing a good morning"},
+				{"speaker": "NARRATOR", "text": "Mark replies to the text. A thoughtful response whishing a good morning"},
 				{"speaker": "NARRATOR", "text": "Your day starts quietly and you're feeling full of energy."}
 			])
 		"B":
 			GameState.modify_toxicity(1)
 			_show_result_dialog([
 				{"speaker": "NARRATOR", "text": "You check the text, you send a like and scroll for a short while."},
-				{"speaker": "NARRATOR", "text": "Five minutes pass. Just your average morning morning."}
+				{"speaker": "NARRATOR", "text": "Five minutes pass. Just your average morning."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
@@ -53,7 +53,7 @@ func _on_morning_choice_made(option_id: String) -> void:
 				{"speaker": "NARRATOR", "text": "You scroll through videos, minutes seem to pass without you realising it..."},
 				{"speaker": "NARRATOR", "text": "Videos about confidence. About not being available. About being the prize."},
 				{"speaker": "NARRATOR", "text": "High value men don't arrange their life for anyone."},
-				{"speaker": "NARRATOR", "text": "Already it's been an hour and you have to rush to get to work, no morning cofee or breakfast"},
+				{"speaker": "NARRATOR", "text": "It's already been an hour and you have to rush to work, no morning coffee or breakfast"},
 				{"speaker": "NARRATOR", "text": "Your girlfriend's text sits there, unanswered."},
 				{"speaker": "ANA", "text": "Hello?"}
 			])
