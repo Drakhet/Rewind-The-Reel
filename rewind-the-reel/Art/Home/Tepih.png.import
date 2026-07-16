@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg2jf7b2arg58"
-path="res://.godot/imported/ROLEWORLD_MC_SKIN PALE_WIZARD IDLE FRONT.png-4116da32832c7d488b6912900d4e0d03.ctex"
+uid="uid://cvgpmop8sf4wq"
+path="res://.godot/imported/Tepih.png-14da801d33a05a3b6169bcb6cff41507.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Character/Player/ROLEWORLD_MC_SKIN PALE_WIZARD IDLE FRONT.png"
-dest_files=["res://.godot/imported/ROLEWORLD_MC_SKIN PALE_WIZARD IDLE FRONT.png-4116da32832c7d488b6912900d4e0d03.ctex"]
+source_file="res://Art/Home/Tepih.png"
+dest_files=["res://.godot/imported/Tepih.png-14da801d33a05a3b6169bcb6cff41507.ctex"]
 
 [params]
 

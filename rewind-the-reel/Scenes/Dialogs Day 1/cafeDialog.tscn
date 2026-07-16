@@ -1,31 +1,128 @@
-[gd_scene format=3 uid="uid://i6ivhx02c4cl"]
+[gd_scene format=4 uid="uid://i6ivhx02c4cl"]
 
 [ext_resource type="Script" uid="uid://cbu1pq56a833f" path="res://Scripts/Dialog/cafeDialog.gd" id="1_4f5k3"]
+[ext_resource type="Texture2D" uid="uid://lqqmupnrl7sf" path="res://Art/Cafe/Meni tabla.png" id="2_78f8o"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_ba37f"]
+[ext_resource type="Texture2D" uid="uid://bftx8tna0k37" path="res://Art/Cafe/Pod.png" id="3_23jp8"]
 [ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="3_nh7gs"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="4_25tsy"]
+[ext_resource type="Texture2D" uid="uid://0td18tqoajgx" path="res://Art/Cafe/Sto 64x64.png" id="4_dus1p"]
+[ext_resource type="Texture2D" uid="uid://r327030n5xj" path="res://Art/Cafe/Stolica 32x32.png" id="5_aahv7"]
+[ext_resource type="Texture2D" uid="uid://dlqqa1j2sifqf" path="res://Art/Cafe/Svetlo 32x32.png" id="6_gnby8"]
+[ext_resource type="Texture2D" uid="uid://dwhgeach40vtd" path="res://Art/Cafe/Zid.png" id="7_t2qwt"]
+[ext_resource type="Texture2D" uid="uid://bxgsjyyknp8q6" path="res://Art/Cafe/Šank 64x64.png" id="8_76dmh"]
+[ext_resource type="Script" uid="uid://73gxlelxr5pa" path="res://Scripts/Chair.gd" id="9_23jp8"]
+[ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="13_dus1p"]
+[ext_resource type="Texture2D" uid="uid://crwogos3byv0g" path="res://Art/Character/Icons/gf_icon.png" id="14_aahv7"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cspnq"]
+texture = ExtResource("3_23jp8")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ydbrw"]
+texture = ExtResource("7_t2qwt")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_tfs2h"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_cspnq")
+sources/5 = SubResource("TileSetAtlasSource_ydbrw")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_78f8o"]
+texture = ExtResource("2_78f8o")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_23jp8"]
+texture = ExtResource("4_dus1p")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dus1p"]
+texture = ExtResource("5_aahv7")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aahv7"]
+texture = ExtResource("6_gnby8")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gnby8"]
+texture = ExtResource("8_76dmh")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_sjx60"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_78f8o")
+sources/1 = SubResource("TileSetAtlasSource_23jp8")
+sources/2 = SubResource("TileSetAtlasSource_dus1p")
+sources/3 = SubResource("TileSetAtlasSource_aahv7")
+sources/4 = SubResource("TileSetAtlasSource_gnby8")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjx60"]
+size = Vector2(41, 6)
 
 [node name="Cafe" type="Node2D" unique_id=780990016]
 script = ExtResource("1_4f5k3")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=280696287]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1930989615]
+tile_map_data = PackedByteArray("AAD5//7/AQAAAAAAAAD5////AQAAAAAAAAD5/wAAAQAAAAAAAAD5/wEAAQAAAAAAAAD5/wIAAQAAAAAAAAD6//z/BQAAAAAAAAD6//3/AQAAAAAAAAD6//7/AQAAAAAAAAD6////AQAAAAAAAAD6/wAAAQAAAAAAAAD6/wEAAQAAAAAAAAD6/wIAAQAAAAAAAAD7//z/BQAAAAAAAAD7//3/AQAAAAAAAAD7//7/AQAAAAAAAAD7////AQAAAAAAAAD7/wAAAQAAAAAAAAD7/wEAAQAAAAAAAAD7/wIAAQAAAAAAAAD8//z/BQAAAAAAAAD8//3/AQAAAAAAAAD8//7/AQAAAAAAAAD8////AQAAAAAAAAD8/wAAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD9//z/BQAAAAAAAAD9//3/AQAAAAAAAAD9//7/AQAAAAAAAAD9////AQAAAAAAAAD9/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD+//z/BQAAAAAAAAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAD+////AQAAAAAAAAD+/wAAAQAAAAAAAAD+/wEAAQAAAAAAAAD+/wIAAQAAAAAAAAD///z/BQAAAAAAAAD///3/AQAAAAAAAAD///7/AQAAAAAAAAD/////AQAAAAAAAAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAAAAPz/BQAAAAAAAAAAAP3/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP//AQAAAAAAAAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAABAPz/BQAAAAAAAAABAP3/AQAAAAAAAAABAP7/AQAAAAAAAAABAP//AQAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAACAPz/BQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAADAPz/BQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAAEAPz/BQAAAAAAAAAEAP3/AQAAAAAAAAAEAP7/AQAAAAAAAAAEAP//AQAAAAAAAAAEAAAAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAPz/BQAAAAAAAAAFAP3/AQAAAAAAAAAFAP7/AQAAAAAAAAAFAP//AQAAAAAAAAAFAAAAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAD5/wMAAQAAAAAAAAD6/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAPz/BQAAAAAAAAAGAP3/AQAAAAAAAAAGAP7/AQAAAAAAAAAGAP//AQAAAAAAAAAGAAAAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAD5//3/AQAAAAAAAAD5//z/BQAAAAAAAAA=")
+tile_set = SubResource("TileSet_tfs2h")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1041226104]
+tile_map_data = PackedByteArray("AAABAP3/BAAAAAAAAAABAP7/BAAAAAEAAAACAP3/BAABAAAAAAACAP7/BAABAAEAAAABAPz/AwAAAAAAAAD+//z/AwAAAAAAAAD7//z/AwAAAAAAAAAEAPz/AwAAAAAAAAD7//3/AQAAAAAAAAD7//7/AQAAAAEAAAD8//3/AQABAAAAAAD8//7/AQABAAEAAAD6/wEAAQAAAAAAAAD6/wIAAQAAAAEAAAD7/wEAAQABAAAAAAD7/wIAAQABAAEAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAEAAAAFAAEAAQABAAAAAAAFAAIAAQABAAEAAAACAPz/AAAAAAAAAAD9//3/AgAAAAAAAAD6//3/AgAAAAAAAAD6//7/AgAAAAAAAAD7////AgAAAAAAAAD8////AgAAAAAAAAD9//7/AgAAAAAAAAD5/wEAAgAAAAAAAAD5/wIAAgAAAAAAAAD8/wEAAgAAAAAAAAD8/wIAAgAAAAAAAAADAAEAAgAAAAAAAAADAAIAAgAAAAAAAAAGAAEAAgAAAAAAAAAGAAIAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_sjx60")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1242918456]
+[node name="Area2D" type="Area2D" parent="TileMapLayer2" unique_id=1299273293]
+script = ExtResource("9_23jp8")
+next_scene = &"uid://dl8bnvdnj5hyq"
 
-[node name="ChoicePopup" parent="UI" unique_id=489198389 instance=ExtResource("2_ba37f")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer2/Area2D" unique_id=1266775634]
+position = Vector2(-126.5, -18)
+shape = SubResource("RectangleShape2D_sjx60")
+
+[node name="UI" type="CanvasLayer" parent="TileMapLayer2/Area2D" unique_id=1242918456]
+
+[node name="ChoicePopup" parent="TileMapLayer2/Area2D/UI" unique_id=489198389 instance=ExtResource("2_ba37f")]
 offset_top = -214.0
+metadata/_edit_use_anchors_ = true
 
-[node name="ChoiceButton" parent="UI/ChoicePopup" unique_id=500869824 instance=ExtResource("3_nh7gs")]
+[node name="ChoiceButton" parent="TileMapLayer2/Area2D/UI/ChoicePopup" unique_id=500869824 instance=ExtResource("3_nh7gs")]
 layout_mode = 0
 offset_right = 80.0
 offset_bottom = 80.0
+metadata/_edit_use_anchors_ = true
 
-[node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("4_25tsy")]
+[node name="DialogBox" parent="TileMapLayer2/Area2D/UI" unique_id=356462174 instance=ExtResource("4_25tsy")]
+metadata/_edit_use_anchors_ = true
 
-[node name="ToxicityIndicator" type="ColorRect" parent="UI" unique_id=333769995]
+[node name="ToxicityIndicator" type="ColorRect" parent="TileMapLayer2/Area2D/UI" unique_id=333769995]
+visible = false
 offset_left = 1.0
 offset_top = 1.0
 offset_right = 41.0
 offset_bottom = 41.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="Sprite2D" parent="." unique_id=280696287]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
+zoom = Vector2(3, 3)
+
+[node name="Player" parent="." unique_id=647053526 instance=ExtResource("13_dus1p")]
+position = Vector2(-38, 104)
+
+[node name="GfIcon" type="Sprite2D" parent="." unique_id=443379525]
+position = Vector2(-173, -56)
+scale = Vector2(0.028499998, 0.03100003)
+texture = ExtResource("14_aahv7")

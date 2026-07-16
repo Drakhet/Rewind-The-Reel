@@ -1,21 +1,20 @@
 [gd_scene format=3 uid="uid://bh13ukskjtifb"]
 
-[ext_resource type="Texture2D" uid="uid://cg2jf7b2arg58" path="res://Art/Character/Player/ROLEWORLD_MC_SKIN PALE_WIZARD IDLE FRONT.png" id="1_3etf2"]
 [ext_resource type="Script" uid="uid://b75id0s5sdvq" path="res://Scripts/player.gd" id="1_40svl"]
+[ext_resource type="Texture2D" uid="uid://biawicr0dbpl" path="res://Art/Character/Player/MC SMIRK.png" id="2_40svl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12ycv"]
-size = Vector2(10, 9)
+size = Vector2(13, 9.5)
 
 [node name="Player" type="CharacterBody2D" unique_id=647053526]
 script = ExtResource("1_40svl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1173325363]
-position = Vector2(0, 10.5)
+position = Vector2(-1.5, 10.25)
 shape = SubResource("RectangleShape2D_12ycv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=819503757]
-texture = ExtResource("1_3etf2")
-hframes = 6
+texture = ExtResource("2_40svl")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1820373218]
 zoom = Vector2(3, 3)

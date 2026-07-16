@@ -63,4 +63,4 @@ func _show_result_dialog(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_result_dialog_finished() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Dialogs Day 1/cafeDialog.tscn")
+	get_tree().change_scene_to_file("res://Scenes/home.tscn")
