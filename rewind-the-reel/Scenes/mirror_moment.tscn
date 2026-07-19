@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dka6coq1kmgs6"]
+
+[ext_resource type="Script" uid="uid://c423loup5y55n" path="res://Scripts/mirror_moment.gd" id="1_gldfw"]
+[ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="2_jpyxj"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ovh4a"]
+load_path = "res://.godot/imported/Mirror.png-04bfe3e2346fa81c4b982945125aef22.ctex"
+
+[node name="MirrorMoment" type="Node2D" unique_id=1062796097]
+position = Vector2(639, 360)
+script = ExtResource("1_gldfw")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=376729950]
+position = Vector2(-23.99997, -38.999992)
+scale = Vector2(1.279, 0.6675926)
+texture = SubResource("CompressedTexture2D_ovh4a")
+offset = Vector2(21, 65)
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=1097839161]
+modulate = Color(0.9529412, 0.9764706, 1, 0.6745098)
+offset_left = -155.0
+offset_top = -154.0
+offset_right = 146.0
+offset_bottom = 174.0
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2065906000]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=180599615]
+
+[node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("2_jpyxj")]
+offset_top = -133.0
+offset_bottom = 1.0

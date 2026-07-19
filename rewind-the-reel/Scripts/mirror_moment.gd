@@ -1,0 +1,40 @@
+extends Node2D
+
+@onready var dialog_box: DialogBox = $UI/DialogBox
+@onready var portrait: TextureRect = $Portrait
+@onready var background: Sprite2D = $Background
+
+func _ready() -> void:
+	portrait.texture = load(_get_portrait_path())
+
+	dialog_box.dialog_finished.connect(_on_finished, CONNECT_ONE_SHOT)
+	dialog_box.show_dialog(_get_mirror_lines())
+
+func _get_portrait_path() -> String:
+	if GameState.day_toxicity >= 4:
+		return "res://Art/Character/MC Faces/MC ANGRY.png"
+	elif GameState.day_toxicity >= 2:
+		return "res://Art/Character/MC Faces/MC BLANK.png"
+	else:
+		return "res://Art/Character/MC Faces/MC NORMAL.png"
+
+
+
+func _get_mirror_lines() -> Array[Dictionary]:
+	if GameState.day_toxicity >= 4:
+		return [
+			{"speaker": "NARRATOR", "text": "You get up. You get dressed."},
+			{"speaker": "NARRATOR", "text": "The mirror catches your reflection."},
+			{"speaker": "NARRATOR", "text": "There's anger in your eyes that you didn't see before."}
+		]
+	else:
+		return [
+			{"speaker": "NARRATOR", "text": "You get up. You get dressed."},
+			{"speaker": "NARRATOR", "text": "The mirror catches your reflection for a second."},
+			{"speaker": "NARRATOR", "text": "."},
+			{"speaker": "NARRATOR", "text": ".."},
+			{"speaker": "NARRATOR", "text": "..."}
+		]
+
+func _on_finished() -> void:
+	get_tree().change_scene_to_file("res://Scenes/home.tscn")
