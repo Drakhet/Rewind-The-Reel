@@ -4,10 +4,16 @@ extends Node2D
 @onready var alarm_off_button: Button = $AlarmOffButton
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
 @onready var dialog_box: DialogBox = $UI/DialogBox
+@onready var slideshow_image: TextureRect = $UI/SlideshowImage
+
+var slides: Array[Texture2D] = []
+var current_slide: int = 0
+var slideshow_active: bool = false
 
 func _ready() -> void:
 	alarm_off_button.visible = false
 	GameState.reset_day_toxicity()
+	slideshow_image.visible = false
 
 	dialog_box.dialog_finished.connect(_on_intro_dialog_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(_get_intro_lines())
@@ -64,14 +70,39 @@ func _on_morning_choice_made(option_id: String) -> void:
 			])
 		"C":
 			GameState.modify_toxicity(2)
-			_show_result_dialog([
+			_start_slideshow()
+			
+
+func _start_slideshow() -> void:
+	slides.clear()
+	for i in range(1, 5):
+		slides.append(load("res://Art/Slide Shows/Day2/%d.png" % i))
+
+	current_slide = 0
+	slideshow_active = true
+	slideshow_image.visible = true
+	slideshow_image.texture = slides[current_slide]
+
+func _input(event: InputEvent) -> void:
+	if slideshow_active and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_advance_slideshow()
+
+func _advance_slideshow() -> void:
+	current_slide += 1
+
+	if current_slide >= slides.size():
+		slideshow_active = false
+		slideshow_image.visible = false
+		_show_result_dialog([
 				{"speaker": "NARRATOR", "text": "An hour flies by."},
 				{"speaker": "NARRATOR", "text": "She's been 'busy' for three days. That's a test. Don't chase."},
 				{"speaker": "NARRATOR", "text": "The gym is the only relationship that never lets you down."},
 				{"speaker": "NARRATOR", "text": "Women are so performative at the gym, taking pictures and not having proper form."},
 				{"speaker": "NARRATOR", "text": "Instead of going to the gym, women should go to the kitchen."},
 				{"speaker": "NARRATOR", "text": "You close the app. You never texted Ana."}
-			])
+		])
+	else:
+		slideshow_image.texture = slides[current_slide]
 
 func _show_result_dialog(lines: Array[Dictionary]) -> void:
 	dialog_box.dialog_finished.connect(_on_result_dialog_finished, CONNECT_ONE_SHOT)

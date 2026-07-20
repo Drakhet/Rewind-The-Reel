@@ -4,10 +4,16 @@ extends Node2D
 @onready var alarm_off_button: Button = $AlarmOffButton
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
 @onready var dialog_box: DialogBox = $UI/DialogBox
+@onready var slideshow_image: TextureRect = $UI/SlideshowImage
+
+var slides: Array[Texture2D] = []
+var current_slide: int = 0
+var slideshow_active: bool = false
 
 func _ready() -> void:
-	alarm_off_button.visible = false
 	GameState.reset_day_toxicity()
+	alarm_off_button.visible = false
+	slideshow_image.visible = false
 
 	dialog_box.dialog_finished.connect(_on_intro_dialog_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(_get_intro_lines())
@@ -103,16 +109,36 @@ func _on_morning_choice_made(option_id: String) -> void:
 				])
 		"C":
 			GameState.modify_toxicity(2)
-			_show_result_dialog([
+			_start_slideshow()
+
+func _start_slideshow() -> void:
+	slides.clear()
+	for i in range(1, 5):
+		slides.append(load("res://Art/Slide Shows/Day2/%d.png" % i))
+
+	current_slide = 0
+	slideshow_active = true
+	slideshow_image.visible = true
+	slideshow_image.texture = slides[current_slide]
+
+func _input(event: InputEvent) -> void:
+	if slideshow_active and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_advance_slideshow()
+
+func _advance_slideshow() -> void:
+	current_slide += 1
+
+	if current_slide >= slides.size():
+		slideshow_active = false
+		slideshow_image.visible = false
+		_show_result_dialog([
 				{"speaker": "NARRATOR", "text": "You watch videos for 45 minutes. Alpha male content about the workplace, repackaged as professional advice."},
-				{"speaker": "NARRATOR", "text": "Your coworkers are your competition. Full stop."},
-				{"speaker": "NARRATOR", "text": "Stop being nice in meetings. Nice is invisible."},
-				{"speaker": "NARRATOR", "text": "If you're not taking credit, someone else will."},
-				{"speaker": "NARRATOR", "text": "The guys who get promoted aren't smarter than you. They're just less worried about being liked."},
-				{"speaker": "NARRATOR", "text": "Accountability is what they call it when they want someone to blame. Don't be that someone."},
-				{"speaker": "NARRATOR", "text": "You screenshot three of them."},
+				{"speaker": "NARRATOR", "text": "You screenshot three of these videos."},
+				{"speaker": "NARRATOR", "text": "Rushing out of bed you barely have the time to get dressed, you can't even think about grabbing breakfast!"},
 				{"speaker": "NARRATOR", "text": "You arrive at work ten minutes late."}
-			])
+		])
+	else:
+		slideshow_image.texture = slides[current_slide]
 
 func _show_result_dialog(lines: Array[Dictionary]) -> void:
 	dialog_box.dialog_finished.connect(_on_result_dialog_finished, CONNECT_ONE_SHOT)

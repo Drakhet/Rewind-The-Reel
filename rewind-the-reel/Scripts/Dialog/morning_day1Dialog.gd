@@ -4,10 +4,16 @@ extends Node2D
 @onready var alarm_off_button: Button = $AlarmOffButton
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
 @onready var dialog_box: DialogBox = $UI/DialogBox
+@onready var slideshow_image: TextureRect = $UI/SlideshowImage
+
+var slides: Array[Texture2D] = []
+var current_slide: int = 0
+var slideshow_active: bool = false
 
 func _ready() -> void:
 	GameState.reset_day_toxicity()
 	alarm_off_button.visible = false
+	slideshow_image.visible = false
 
 	dialog_box.dialog_finished.connect(_on_intro_dialog_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
@@ -49,14 +55,38 @@ func _on_morning_choice_made(option_id: String) -> void:
 			])
 		"C":
 			GameState.modify_toxicity(2)
-			_show_result_dialog([
-				{"speaker": "NARRATOR", "text": "You scroll through videos, minutes seem to pass without you realising it..."},
-				{"speaker": "NARRATOR", "text": "Videos about confidence. About not being available. About being the prize."},
-				{"speaker": "NARRATOR", "text": "High value men don't arrange their life for anyone."},
-				{"speaker": "NARRATOR", "text": "It's already been an hour and you have to rush to work, no morning coffee or breakfast"},
-				{"speaker": "NARRATOR", "text": "Your girlfriend's text sits there, unanswered."},
-				{"speaker": "ANA", "text": "Hello?"}
-			])
+			_start_slideshow()
+
+func _start_slideshow() -> void:
+	slides.clear()
+	for i in range(1, 5):
+		slides.append(load("res://Art/Slide Shows/Day1/%d.png" % i))
+
+	current_slide = 0
+	slideshow_active = true
+	slideshow_image.visible = true
+	slideshow_image.texture = slides[current_slide]
+
+func _input(event: InputEvent) -> void:
+	if slideshow_active and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_advance_slideshow()
+
+func _advance_slideshow() -> void:
+	current_slide += 1
+
+	if current_slide >= slides.size():
+		slideshow_active = false
+		slideshow_image.visible = false
+		_show_result_dialog([
+			{"speaker": "NARRATOR", "text": "You scroll through videos, minutes seem to pass without you realising it..."},
+			{"speaker": "NARRATOR", "text": "Videos about confidence. About not being available. About being the prize."},
+			{"speaker": "NARRATOR", "text": "High value men don't arrange their life for anyone."},
+			{"speaker": "NARRATOR", "text": "It's already been an hour and you have to rush to work, no morning coffee or breakfast"},
+			{"speaker": "NARRATOR", "text": "Your girlfriend's text sits there, unanswered."},
+			{"speaker": "ANA", "text": "Hello?"}
+		])
+	else:
+		slideshow_image.texture = slides[current_slide]
 
 func _show_result_dialog(lines: Array[Dictionary]) -> void:
 	dialog_box.dialog_finished.connect(_on_result_dialog_finished, CONNECT_ONE_SHOT)

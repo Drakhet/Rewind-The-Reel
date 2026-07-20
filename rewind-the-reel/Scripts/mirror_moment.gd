@@ -4,6 +4,7 @@ extends Node2D
 @onready var portrait: TextureRect = $Portrait
 @onready var background: Sprite2D = $Background
 
+
 func _ready() -> void:
 	portrait.texture = load(_get_portrait_path())
 

@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://d1vgb0bmfdom3"]
 
-[ext_resource type="Texture2D" uid="uid://bnfj7e4fsk6td" path="res://Art/Temporary/Diary.png" id="1_rwk67"]
 [ext_resource type="Script" uid="uid://5c6k6jfdkqho" path="res://Scripts/Dialog/diary.gd" id="1_tram6"]
+[ext_resource type="Texture2D" uid="uid://bp6harojtvp27" path="res://Art/Diary.png" id="2_rwk67"]
 
 [node name="Diary" type="Node2D" unique_id=1550957474]
 position = Vector2(639, 361)
 script = ExtResource("1_tram6")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=541284689]
-texture = ExtResource("1_rwk67")
+position = Vector2(-1, -1)
+texture = ExtResource("2_rwk67")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1239627759]
 
