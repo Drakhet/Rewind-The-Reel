@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dor5yamdnhtsp"
-path="res://.godot/imported/Tastatura.png-d3dd85ef1e945e87a43cbf4d91a88ddc.ctex"
+uid="uid://dpiffc8qvsjyp"
+path="res://.godot/imported/Frizider.png-0ca15bd9ad2f1393fe8c9cdbb94482d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Home/Tastatura.png"
-dest_files=["res://.godot/imported/Tastatura.png-d3dd85ef1e945e87a43cbf4d91a88ddc.ctex"]
+source_file="res://Art/Kitchen/Frizider.png"
+dest_files=["res://.godot/imported/Frizider.png-0ca15bd9ad2f1393fe8c9cdbb94482d0.ctex"]
 
 [params]
 

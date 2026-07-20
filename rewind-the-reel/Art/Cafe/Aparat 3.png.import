@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xijfch4h002l"
-path="res://.godot/imported/Krevet.png-77a7bd929e638f0279d2be429cd1dbbf.ctex"
+uid="uid://c27h140dsv1km"
+path="res://.godot/imported/Aparat 3.png-cfb80515098613f133e17a662e98e444.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Home/Krevet.png"
-dest_files=["res://.godot/imported/Krevet.png-77a7bd929e638f0279d2be429cd1dbbf.ctex"]
+source_file="res://Art/Cafe/Aparat 3.png"
+dest_files=["res://.godot/imported/Aparat 3.png-cfb80515098613f133e17a662e98e444.ctex"]
 
 [params]
 

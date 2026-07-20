@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hxqnemf11wkj"
-path="res://.godot/imported/Polica 40x64.png-7bbbb2b7c6b0cad0540e4f3d33b669b5.ctex"
+uid="uid://b08eos62lpx31"
+path="res://.godot/imported/Aparat 1.png-ce1d1319ba5ca4fa39442f1d6001075b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Polica 40x64.png"
-dest_files=["res://.godot/imported/Polica 40x64.png-7bbbb2b7c6b0cad0540e4f3d33b669b5.ctex"]
+source_file="res://Art/Cafe/Aparat 1.png"
+dest_files=["res://.godot/imported/Aparat 1.png-ce1d1319ba5ca4fa39442f1d6001075b.ctex"]
 
 [params]
 

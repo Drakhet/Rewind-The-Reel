@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dj1jowilmr3f6"
-path="res://.godot/imported/Olovke.png-3b78323477aaab8e403e027261040203.ctex"
+uid="uid://jubq7bl4xn7u"
+path="res://.godot/imported/Sto 48.png-87d9dec26c933c69cb2edfd037a5fa31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Home/Olovke.png"
-dest_files=["res://.godot/imported/Olovke.png-3b78323477aaab8e403e027261040203.ctex"]
+source_file="res://Art/Cafe/Sto 48.png"
+dest_files=["res://.godot/imported/Sto 48.png-87d9dec26c933c69cb2edfd037a5fa31.ctex"]
 
 [params]
 

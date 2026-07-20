@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxgsjyyknp8q6"
-path="res://.godot/imported/Šank 64x64.png-621f0c928aff0ba9f8e3aef1893182b7.ctex"
+uid="uid://bjuckhvag30sg"
+path="res://.godot/imported/Aparat 2.png-7d34513d13daa311ec17a5a301b66be5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Cafe/Šank 64x64.png"
-dest_files=["res://.godot/imported/Šank 64x64.png-621f0c928aff0ba9f8e3aef1893182b7.ctex"]
+source_file="res://Art/Cafe/Aparat 2.png"
+dest_files=["res://.godot/imported/Aparat 2.png-7d34513d13daa311ec17a5a301b66be5.ctex"]
 
 [params]
 

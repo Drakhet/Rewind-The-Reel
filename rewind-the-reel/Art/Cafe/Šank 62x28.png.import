@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db4kqf4f2j5pj"
-path="res://.godot/imported/Radni sto.png-59ac51fba08b9fadf238405fc8e642a0.ctex"
+uid="uid://c4xvrr83brqfy"
+path="res://.godot/imported/Šank 62x28.png-c3bb0a57954ee994fa16421263a1e10e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Home/Radni sto.png"
-dest_files=["res://.godot/imported/Radni sto.png-59ac51fba08b9fadf238405fc8e642a0.ctex"]
+source_file="res://Art/Cafe/Šank 62x28.png"
+dest_files=["res://.godot/imported/Šank 62x28.png-c3bb0a57954ee994fa16421263a1e10e.ctex"]
 
 [params]
 

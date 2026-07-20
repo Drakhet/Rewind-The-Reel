@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bljm3sslmsr72"
-path="res://.godot/imported/libassetpack-tiled.png-522c19f9897e2578286daed52541963d.ctex"
+uid="uid://p5dhi7ob35kk"
+path="res://.godot/imported/Šank.png-c0ae56b7f16acdfc0993b10b0755ab96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Tileset/libassetpack-tiled.png"
-dest_files=["res://.godot/imported/libassetpack-tiled.png-522c19f9897e2578286daed52541963d.ctex"]
+source_file="res://Art/Cafe/Šank.png"
+dest_files=["res://.godot/imported/Šank.png-c0ae56b7f16acdfc0993b10b0755ab96.ctex"]
 
 [params]
 

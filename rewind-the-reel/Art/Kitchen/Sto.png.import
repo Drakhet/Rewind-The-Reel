@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ciil1c2ed1pk1"
-path="res://.godot/imported/Sat.png-3c3d3bec33a3faaa83afb4f6583d8411.ctex"
+uid="uid://fwjclsu4soon"
+path="res://.godot/imported/Sto.png-22aee2584fef4339a1a935afc7fed2ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Home/Sat.png"
-dest_files=["res://.godot/imported/Sat.png-3c3d3bec33a3faaa83afb4f6583d8411.ctex"]
+source_file="res://Art/Kitchen/Sto.png"
+dest_files=["res://.godot/imported/Sto.png-22aee2584fef4339a1a935afc7fed2ab.ctex"]
 
 [params]
 

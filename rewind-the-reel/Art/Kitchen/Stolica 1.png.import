@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfy058dlf6ux0"
-path="res://.godot/imported/Polica.png-655c7d398ab6e67e3519b384e3294364.ctex"
+uid="uid://cgvw3qtevlb7v"
+path="res://.godot/imported/Stolica 1.png-e9afb7c9fdecc1d897fb7b2e2843e39d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Home/Polica.png"
-dest_files=["res://.godot/imported/Polica.png-655c7d398ab6e67e3519b384e3294364.ctex"]
+source_file="res://Art/Kitchen/Stolica 1.png"
+dest_files=["res://.godot/imported/Stolica 1.png-e9afb7c9fdecc1d897fb7b2e2843e39d.ctex"]
 
 [params]
 

@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="4_n3q4m"]
 [ext_resource type="Texture2D" uid="uid://2fdk2rttd0r4" path="res://Art/Office/Zid 32.png" id="4_xcjir"]
 [ext_resource type="Texture2D" uid="uid://bk27yxrwxvde3" path="res://Art/Office/Aparat za vodu.png" id="5_e0ecy"]
-[ext_resource type="Texture2D" uid="uid://b2g01v202fcw7" path="res://Art/Home/Biljka.png" id="6_5ri5y"]
 [ext_resource type="Texture2D" uid="uid://b6icxevbqrbtk" path="res://Art/Office/Tabla.png" id="7_e2wy3"]
 [ext_resource type="Texture2D" uid="uid://d1yt8xhqy1f7m" path="res://Art/Office/Sto Desni.png" id="8_1ev01"]
 [ext_resource type="Texture2D" uid="uid://dytjpxy1tv3uv" path="res://Art/Office/Sto Srednji.png" id="9_e48th"]
@@ -62,8 +61,11 @@ texture_region_size = Vector2i(32, 32)
 0:1/0 = 0
 1:1/0 = 0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p8tnp"]
+load_path = "res://.godot/imported/Biljka.png-d53260ce63f43294c1d046f38828478c.ctex"
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k6sam"]
-texture = ExtResource("6_5ri5y")
+texture = SubResource("CompressedTexture2D_p8tnp")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
@@ -302,6 +304,25 @@ sources/4 = SubResource("TileSetAtlasSource_43f2n")
 [node name="Office" type="Node2D" unique_id=780990016]
 script = ExtResource("1_a1jys")
 
+[node name="UI" type="CanvasLayer" parent="." unique_id=1242918456]
+
+[node name="ChoicePopup" parent="UI" unique_id=489198389 instance=ExtResource("2_qqf4f")]
+offset_top = -214.0
+
+[node name="ChoiceButton" parent="UI/ChoicePopup" unique_id=500869824 instance=ExtResource("3_rhsn3")]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+
+[node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("4_n3q4m")]
+
+[node name="ToxicityIndicator" type="ColorRect" parent="UI" unique_id=333769995]
+visible = false
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 41.0
+offset_bottom = 41.0
+
 [node name="Background_Tilemap" type="TileMapLayer" parent="." unique_id=2056242153]
 tile_map_data = PackedByteArray("AAD7//7/AAAAAAAAAAD8//7/AAAAAAAAAAD9//7/AAAAAAAAAAD+//7/AAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAABAP7/AAAAAAAAAAACAP7/AAAAAAAAAAADAP7/AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//AAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAABAAIAAAAAAAAAAAAAAAIAAAAAAAAAAAD//wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wEAAAAAAAAAAAD7/wEAAAAAAAAAAAD7/wAAAAAAAAAAAAD7/wIAAAAAAAAAAAD7////AAAAAAAAAAD8////AAAAAAAAAAD9////AAAAAAAAAAD+////AAAAAAAAAAD9/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAACAP//AAAAAAAAAAABAP//AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD+/wAAAAAAAAAAAAABAAAAAAAAAAAAAAD/////AAAAAAAAAAADAP//AAAAAAAAAAD7//3/AgAAAAAAAAD8//3/AgAAAAAAAAD9//3/AgAAAAAAAAD+//3/AgAAAAAAAAD///3/AgAAAAAAAAAAAP3/AgAAAAAAAAABAP3/AgAAAAAAAAACAP3/AgAAAAAAAAADAP3/AgAAAAAAAAAEAP3/AgAAAAAAAAAFAP7/AgAAAAAAAFAFAP//AgAAAAAAAFAFAAAAAgAAAAAAAFAFAAEAAgAAAAAAAFAFAAIAAgAAAAAAAFD6//7/AgAAAAAAAGD6////AgAAAAAAAGD6/wAAAgAAAAAAAGD6/wEAAgAAAAAAAGD6/wIAAgAAAAAAAGD7/wMAAgAAAAAAAAD8/wMAAgAAAAAAAAD9/wMAAgAAAAAAAAD+/wMAAgAAAAAAAAD//wMAAgAAAAAAAAAAAAMAAgAAAAAAAAABAAMAAgAAAAAAAAACAAMAAgAAAAAAAAADAAMAAgAAAAAAAAAEAAMAAgAAAAAAAAD6//3/AgAAAAAAAAAFAP3/AgAAAAAAAAA=")
 tile_set = SubResource("TileSet_tfs2h")
@@ -381,7 +402,7 @@ position = Vector2(-12, 5)
 tile_map_data = PackedByteArray("AAD8/wAAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_e5l04")
 
-[node name="Right_Chair" type="TileMapLayer" parent="Object_Tilemap" unique_id=418845271]
+[node name="Left_Chair" type="TileMapLayer" parent="Object_Tilemap" unique_id=418845271]
 position = Vector2(-5, 2)
 tile_map_data = PackedByteArray("AAD8//7/AAAAAAAAAAD8////AAAAAAEAAAA=")
 tile_set = SubResource("TileSet_fs0gr")
@@ -394,22 +415,3 @@ tile_set = SubResource("TileSet_dgo1r")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
 zoom = Vector2(4, 4)
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=1242918456]
-
-[node name="ChoicePopup" parent="UI" unique_id=489198389 instance=ExtResource("2_qqf4f")]
-offset_top = -214.0
-
-[node name="ChoiceButton" parent="UI/ChoicePopup" unique_id=500869824 instance=ExtResource("3_rhsn3")]
-layout_mode = 0
-offset_right = 80.0
-offset_bottom = 80.0
-
-[node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("4_n3q4m")]
-
-[node name="ToxicityIndicator" type="ColorRect" parent="UI" unique_id=333769995]
-visible = false
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 41.0
-offset_bottom = 41.0

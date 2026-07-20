@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bb6sft4emf5j3"
-path="res://.godot/imported/Miš.png-5f67fe492bccbaef1cbdb6e792507b9f.ctex"
+uid="uid://c6i84p5xepevv"
+path="res://.godot/imported/Šank 64x14.png-15ab4226a362abb613841eaf1dc87342.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Home/Miš.png"
-dest_files=["res://.godot/imported/Miš.png-5f67fe492bccbaef1cbdb6e792507b9f.ctex"]
+source_file="res://Art/Cafe/Šank 64x14.png"
+dest_files=["res://.godot/imported/Šank 64x14.png-15ab4226a362abb613841eaf1dc87342.ctex"]
 
 [params]
 

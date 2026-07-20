@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://44sxuj3acpf6"
-path="res://.godot/imported/Lampa.png-bd7c3e4ff31b9bf6860fa353b5299e4a.ctex"
+uid="uid://bmx77w00v8a1k"
+path="res://.godot/imported/Biljka 48x48.png-f42b52a96a179fa3375fd55aeffffa0a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Home/Lampa.png"
-dest_files=["res://.godot/imported/Lampa.png-bd7c3e4ff31b9bf6860fa353b5299e4a.ctex"]
+source_file="res://Art/Kitchen/Biljka 48x48.png"
+dest_files=["res://.godot/imported/Biljka 48x48.png-f42b52a96a179fa3375fd55aeffffa0a.ctex"]
 
 [params]
 
