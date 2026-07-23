@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://doyb27sa58rf4"]
+
+[ext_resource type="Script" uid="uid://dif6ku2mb4yvq" path="res://Scripts/pause.gd" id="1_l2mpd"]
+[ext_resource type="StyleBox" uid="uid://iayl88xih2dy" path="res://Buttons/Normal Button.tres" id="2_npdia"]
+[ext_resource type="StyleBox" uid="uid://dqii8m7uukfif" path="res://Buttons/new_style_box_flat.tres" id="3_twjov"]
+[ext_resource type="Script" uid="uid://t7tpnr4g652j" path="res://Scripts/audio_control.gd" id="4_yhuwj"]
+[ext_resource type="Script" uid="uid://dg5stq3ds70jn" path="res://Scripts/exit.gd" id="6_aypa6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82cuo"]
+bg_color = Color(0.6289966, 0.6039784, 0.47431636, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.66200006)
+shadow_size = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wsyy0"]
+color = Color(1, 1, 1, 1)
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_6om1g"]
+color = Color(1, 1, 0, 1)
+grow_end = 9.0
+thickness = 6
+
+[node name="Pause" type="Control" unique_id=2129747993]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l2mpd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=758517424]
+modulate = Color(1, 1, 1, 0.615)
+self_modulate = Color(1, 1, 1, 0.319)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1025352271]
+modulate = Color(1, 1, 1, 0.90900004)
+z_index = 110
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_82cuo")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=649102736]
+z_index = 111
+layout_mode = 2
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=871303996]
+z_index = 120
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("2_npdia")
+theme_override_styles/hover = ExtResource("3_twjov")
+text = "Resume
+"
+
+[node name="Options" type="Button" parent="PanelContainer/VBoxContainer" unique_id=582785158]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("2_npdia")
+theme_override_styles/hover = ExtResource("3_twjov")
+action_mode = 0
+text = "Options
+"
+
+[node name="QuitButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1487084485]
+z_index = 120
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("2_npdia")
+theme_override_styles/hover = ExtResource("3_twjov")
+text = "Quit
+"
+
+[node name="OptionsPanel" type="Panel" parent="." unique_id=1732157772]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.0
+offset_top = -263.0
+offset_right = 412.0
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="OptionsPanel" unique_id=1350463570]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 9.0
+offset_right = 9.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Audio Control" type="HSlider" parent="OptionsPanel" unique_id=765606663]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = -8.0
+offset_right = 151.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_wsyy0")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_6om1g")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_6om1g")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("4_yhuwj")
+
+[node name="Back" type="Button" parent="OptionsPanel" unique_id=1841339089]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -126.0
+offset_top = -97.0
+offset_right = 153.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_npdia")
+theme_override_styles/hover = ExtResource("3_twjov")
+text = "Back"
+
+[node name="ButtoneffectsModule4" type="Button" parent="OptionsPanel/Back" unique_id=713768303]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+flat = true
+script = ExtResource("6_aypa6")
+metadata/_custom_type_script = "uid://dg5stq3ds70jn"
+
+[node name="Label2" type="Label" parent="OptionsPanel" unique_id=1048261499]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -192.0
+offset_top = 206.0
+offset_right = -192.0
+offset_bottom = 314.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Volume:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="value_changed" from="OptionsPanel/Audio Control" to="OptionsPanel/Audio Control" method="_on_value_changed"]
+[connection signal="pressed" from="OptionsPanel/Back" to="." method="_on_back_pressed"]

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="13_dus1p"]
 [ext_resource type="Texture2D" uid="uid://c27h140dsv1km" path="res://Art/Cafe/Aparat 3.png" id="13_gnby8"]
 [ext_resource type="Texture2D" uid="uid://bjuckhvag30sg" path="res://Art/Cafe/Aparat 2.png" id="14_t2qwt"]
+[ext_resource type="PackedScene" uid="uid://doyb27sa58rf4" path="res://Scenes/Components/pause.tscn" id="18_cspnq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cspnq"]
 texture = ExtResource("3_23jp8")
@@ -234,6 +235,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="DialogBox" parent="Area2D/UI" unique_id=356462174 instance=ExtResource("4_25tsy")]
 metadata/_edit_use_anchors_ = true
+
+[node name="Pause" parent="Area2D/UI" unique_id=2129747993 instance=ExtResource("18_cspnq")]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=280696287]
 

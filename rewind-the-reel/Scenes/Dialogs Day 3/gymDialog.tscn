@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_64ktq"]
 [ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="3_ll3xw"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="4_s2ay6"]
+[ext_resource type="PackedScene" uid="uid://doyb27sa58rf4" path="res://Scenes/Components/pause.tscn" id="5_64ktq"]
 
 [node name="Gym" type="Node2D" unique_id=780990016]
 script = ExtResource("1_wqqss")
@@ -23,5 +24,7 @@ offset_right = 80.0
 offset_bottom = 80.0
 
 [node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("4_s2ay6")]
+
+[node name="Pause" parent="UI" unique_id=2129747993 instance=ExtResource("5_64ktq")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1450521652]

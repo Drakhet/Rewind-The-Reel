@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="1_uq2cn"]
 [ext_resource type="Texture2D" uid="uid://2o8gsrfqjgdi" path="res://Art/Home/Pod.png" id="3_12ycv"]
 [ext_resource type="Script" uid="uid://bykksslvwq8ia" path="res://Scripts/go_outside.gd" id="3_ibywg"]
-[ext_resource type="AudioStream" uid="uid://cm3fcb6bmjmqv" path="res://Audio/Music/mc bedroom ambience.wav" id="7_vkfas"]
 [ext_resource type="Texture2D" uid="uid://ck14fkcbn2mj8" path="res://Art/Home/Krevet.png" id="5_vkfas"]
 [ext_resource type="Texture2D" uid="uid://b2nls8dqsgufi" path="res://Art/Home/Ćebe.png" id="7_q1yq7"]
+[ext_resource type="AudioStream" uid="uid://cm3fcb6bmjmqv" path="res://Audio/Music/mc bedroom ambience.wav" id="7_vkfas"]
 [ext_resource type="Texture2D" uid="uid://bnanalxf4ax10" path="res://Art/Home/Stolčić.png" id="8_3crrv"]
 [ext_resource type="Texture2D" uid="uid://c2nf45uwo4214" path="res://Art/Home/Polica 64x64.png" id="8_nw1ns"]
 [ext_resource type="Texture2D" uid="uid://c4ka8100v8vyo" path="res://Art/Home/Orman.png" id="9_cykap"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://f0thklnvf72p" path="res://Art/Home/Radni sto.png" id="11_8riyq"]
 [ext_resource type="Texture2D" uid="uid://vq8rr87pubc5" path="res://Art/Home/Zidovi.png" id="11_iw3j6"]
 [ext_resource type="Texture2D" uid="uid://dilxt5nuwvug5" path="res://Art/Home/Stolica.png" id="12_gyiet"]
+[ext_resource type="PackedScene" uid="uid://doyb27sa58rf4" path="res://Scenes/Components/pause.tscn" id="14_t7s13"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_llnbm"]
 texture = ExtResource("10_krc7t")
@@ -218,6 +219,7 @@ tile_set = SubResource("TileSet_llnbm")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1473878812]
 stream = ExtResource("7_vkfas")
 autoplay = true
+
 [node name="Blanket" type="TileMapLayer" parent="." unique_id=1576662739]
 position = Vector2(-35, 18)
 tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAA=")
@@ -235,3 +237,8 @@ position = Vector2(38.068024, 34.169067)
 scale = Vector2(1.6220399, 1.6266984)
 tile_map_data = PackedByteArray("AAD4//j/AAABAAAAAAD4//n/AAABAAEAAAD4//r/AAABAAIAAAD4//v/AAABAAMAAAD5//j/AAACAAAAAAD5//n/AAACAAEAAAD5//r/AAACAAIAAAD5//v/AAACAAMAAAD6//r/AAADAAIAAAA=")
 tile_set = SubResource("TileSet_syxsr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1570431943]
+
+[node name="Pause" parent="CanvasLayer" unique_id=2129747993 instance=ExtResource("14_t7s13")]
+process_mode = 3
