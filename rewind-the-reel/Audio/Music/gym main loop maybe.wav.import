@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ubhivqaktck5"
+path="res://.godot/imported/gym main loop maybe.wav-fd2a5304e1b46d4c73c10e0bf9f71eb7.sample"
+
+[deps]
+
+source_file="res://Audio/Music/gym main loop maybe.wav"
+dest_files=["res://.godot/imported/gym main loop maybe.wav-fd2a5304e1b46d4c73c10e0bf9f71eb7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

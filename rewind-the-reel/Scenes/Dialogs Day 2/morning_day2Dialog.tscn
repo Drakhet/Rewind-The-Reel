@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://c1b3bqr04ir0f"]
 
 [ext_resource type="Script" uid="uid://6rcdh7yxi6al" path="res://Scripts/Dialog/morning_day2Dialog.gd" id="1_luoq5"]
-[ext_resource type="Texture2D" uid="uid://gul61vuwbd02" path="res://Art/Temporary/room-background.jpg" id="2_f3jmy"]
+[ext_resource type="Texture2D" uid="uid://cs34jrqngryeo" path="res://Art/Dialog Background/Bedroom.png" id="2_f3jmy"]
 [ext_resource type="AudioStream" uid="uid://cap00wkw1qgwo" path="res://Audio/Effects/mixkit-morning-clock-alarm-1003.wav" id="3_3xa8p"]
 [ext_resource type="Texture2D" uid="uid://cjau13b5pqie8" path="res://Art/Phone.png" id="4_luoq5"]
 [ext_resource type="Script" uid="uid://b7punyascmpfg" path="res://Scripts/ButtoneffectsModule.gd" id="5_i0k7d"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="6_dtksa"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="7_rs4yx"]
 [ext_resource type="Texture2D" uid="uid://dbkn67kvr1ccf" path="res://Art/Slide Shows/Day1/1.png" id="8_luoq5"]
+[ext_resource type="AudioStream" uid="uid://cm3fcb6bmjmqv" path="res://Audio/Music/mc bedroom ambience.wav" id="9_f3jmy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5vuhp"]
 size = Vector2(221, 305)
@@ -17,11 +18,12 @@ position = Vector2(645, 360)
 script = ExtResource("1_luoq5")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1763307228]
-position = Vector2(-0.49998188, 0.5000263)
-scale = Vector2(0.8352865, 1.1234376)
+position = Vector2(-4.49992, 22.468807)
+scale = Vector2(1.0070866, 1.0624133)
 texture = ExtResource("2_f3jmy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1923802916]
+zoom = Vector2(1.1, 1.1)
 
 [node name="AlarmClock" type="AudioStreamPlayer2D" parent="." unique_id=83545340]
 stream = ExtResource("3_3xa8p")
@@ -65,3 +67,7 @@ mouse_filter = 0
 texture = ExtResource("8_luoq5")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=441750296]
+stream = ExtResource("9_f3jmy")
+autoplay = true

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="1_uq2cn"]
 [ext_resource type="Texture2D" uid="uid://2o8gsrfqjgdi" path="res://Art/Home/Pod.png" id="3_12ycv"]
 [ext_resource type="Script" uid="uid://bykksslvwq8ia" path="res://Scripts/go_outside.gd" id="3_ibywg"]
+[ext_resource type="AudioStream" uid="uid://cm3fcb6bmjmqv" path="res://Audio/Music/mc bedroom ambience.wav" id="7_vkfas"]
 [ext_resource type="Texture2D" uid="uid://bnanalxf4ax10" path="res://Art/Home/Stolčić.png" id="8_3crrv"]
 [ext_resource type="Texture2D" uid="uid://bs64oqiaicrjq" path="res://Art/Home/Tepih.png" id="10_krc7t"]
 [ext_resource type="Texture2D" uid="uid://vq8rr87pubc5" path="res://Art/Home/Zidovi.png" id="11_iw3j6"]
@@ -86,3 +87,7 @@ shape = SubResource("RectangleShape2D_sjx60")
 position = Vector2(63, -171)
 tile_map_data = PackedByteArray("AAD+/wIADAAAAAAAAAA=")
 tile_set = SubResource("TileSet_llnbm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1473878812]
+stream = ExtResource("7_vkfas")
+autoplay = true

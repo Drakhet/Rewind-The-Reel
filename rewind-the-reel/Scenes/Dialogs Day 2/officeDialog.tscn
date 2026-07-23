@@ -408,3 +408,5 @@ tile_set = SubResource("TileSet_dgo1r")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
 zoom = Vector2(4, 4)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=909508252]

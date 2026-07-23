@@ -1,9 +1,22 @@
 extends Node2D
 
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var dialog_box: DialogBox = $UI/DialogBox
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
+const HEALTHY_TRACK = preload("res://Audio/Music/gf apartment.wav")
+const TOXIC_TRACK = preload("res://Audio/Music/gf apartment toxic.wav")
 
 func _ready() -> void:
+	var choice: AudioStream
+	if GameState.toxicity <= -2:
+		choice=HEALTHY_TRACK
+	else: 
+		choice = TOXIC_TRACK
+		
+	if audio_stream_player.stream != choice:
+		audio_stream_player.stream = choice
+		audio_stream_player.play()
+		
 	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "You get a message. Dinner at Ana's place."},

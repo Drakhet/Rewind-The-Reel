@@ -5,12 +5,17 @@ extends Node2D
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
 @onready var dialog_box: DialogBox = $UI/DialogBox
 @onready var slideshow_image: TextureRect = $UI/SlideshowImage
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+
+
 
 var slides: Array[Texture2D] = []
 var current_slide: int = 0
 var slideshow_active: bool = false
 
 func _ready() -> void:
+
+	audio_stream_player.play()
 	GameState.reset_day_toxicity()
 	alarm_off_button.visible = false
 	slideshow_image.visible = false

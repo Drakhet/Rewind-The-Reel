@@ -9,17 +9,17 @@ position = Vector2(639, 360)
 script = ExtResource("1_gldfw")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=376729950]
-position = Vector2(3.0994415e-05, -74.99999)
+position = Vector2(-3.0040748e-05, -46.999992)
 scale = Vector2(0.50112534, 0.32733703)
 texture = ExtResource("2_ovh4a")
 offset = Vector2(21, 65)
 
 [node name="Portrait" type="TextureRect" parent="." unique_id=1097839161]
 modulate = Color(0.9529412, 0.9764706, 1, 0.6745098)
-offset_left = -136.0
-offset_top = -137.0
-offset_right = 165.0
-offset_bottom = 191.0
+offset_left = -167.0
+offset_top = -104.0
+offset_right = 134.0
+offset_bottom = 224.0
 expand_mode = 1
 stretch_mode = 5
 flip_h = true

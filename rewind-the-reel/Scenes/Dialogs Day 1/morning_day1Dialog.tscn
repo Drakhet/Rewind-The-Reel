@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="6_ptsuy"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="7_3kkrf"]
 [ext_resource type="Texture2D" uid="uid://dbkn67kvr1ccf" path="res://Art/Slide Shows/Day1/1.png" id="8_uvx8c"]
+[ext_resource type="AudioStream" uid="uid://cm3fcb6bmjmqv" path="res://Audio/Music/mc bedroom ambience.wav" id="9_yrona"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5vuhp"]
 size = Vector2(212, 345)
@@ -67,3 +68,6 @@ mouse_filter = 0
 texture = ExtResource("8_uvx8c")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1645147616]
+stream = ExtResource("9_yrona")

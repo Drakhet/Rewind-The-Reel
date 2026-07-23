@@ -242,3 +242,5 @@ zoom = Vector2(4, 4)
 
 [node name="Player" parent="." unique_id=647053526 instance=ExtResource("13_dus1p")]
 position = Vector2(-23, 80)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1907330639]

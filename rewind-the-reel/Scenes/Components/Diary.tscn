@@ -2,13 +2,20 @@
 
 [ext_resource type="Script" uid="uid://5c6k6jfdkqho" path="res://Scripts/Dialog/diary.gd" id="1_tram6"]
 [ext_resource type="Texture2D" uid="uid://bp6harojtvp27" path="res://Art/Diary.png" id="2_rwk67"]
+[ext_resource type="Texture2D" uid="uid://jubq7bl4xn7u" path="res://Art/Cafe/Sto 48.png" id="2_tram6"]
 
 [node name="Diary" type="Node2D" unique_id=1550957474]
 position = Vector2(639, 361)
 script = ExtResource("1_tram6")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=541284689]
-position = Vector2(-1, -1)
+[node name="Background" type="Sprite2D" parent="." unique_id=904399214]
+position = Vector2(-32.99997, 183.99994)
+scale = Vector2(116.932304, 58.807293)
+texture = ExtResource("2_tram6")
+
+[node name="Diary" type="Sprite2D" parent="." unique_id=541284689]
+position = Vector2(38.62498, -4.6249766)
+scale = Vector2(0.88725007, 0.81075007)
 texture = ExtResource("2_rwk67")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1239627759]
@@ -20,13 +27,13 @@ layer = 3
 custom_minimum_size = Vector2(300, 300)
 anchors_preset = -1
 anchor_left = 0.2828125
-anchor_top = 0.5152778
+anchor_top = 0.52638894
 anchor_right = 0.5171875
 anchor_bottom = 1.0
-offset_left = -56.0
-offset_top = -119.00003
-offset_right = -56.0
-offset_bottom = -119.0
+offset_left = -3.0
+offset_top = -202.00003
+offset_right = -3.0
+offset_bottom = -202.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
