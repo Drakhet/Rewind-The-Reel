@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dl6huwhhssi0g"]
 
 [ext_resource type="Script" uid="uid://yf30vuduub1t" path="res://Scripts/Dialog/morning_day1Dialog.gd" id="1_uvx8c"]
-[ext_resource type="Texture2D" uid="uid://gul61vuwbd02" path="res://Art/Temporary/room-background.jpg" id="2_yrona"]
+[ext_resource type="Texture2D" uid="uid://cs34jrqngryeo" path="res://Art/Dialog Background/Bedroom.png" id="2_uvx8c"]
 [ext_resource type="AudioStream" uid="uid://cap00wkw1qgwo" path="res://Audio/Effects/mixkit-morning-clock-alarm-1003.wav" id="3_wmtxw"]
 [ext_resource type="Texture2D" uid="uid://cjau13b5pqie8" path="res://Art/Phone.png" id="4_uvx8c"]
 [ext_resource type="Script" uid="uid://b7punyascmpfg" path="res://Scripts/ButtoneffectsModule.gd" id="5_wk3s1"]
@@ -17,11 +17,12 @@ position = Vector2(645, 360)
 script = ExtResource("1_uvx8c")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1763307228]
-position = Vector2(-1.0251999e-05, 8.000013)
-scale = Vector2(0.8346355, 1.1234376)
-texture = ExtResource("2_yrona")
+position = Vector2(-1.5258789e-05, -9.536743e-06)
+scale = Vector2(1.007874, 1)
+texture = ExtResource("2_uvx8c")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1923802916]
+zoom = Vector2(1.05, 1.05)
 
 [node name="AlarmClock" type="AudioStreamPlayer2D" parent="." unique_id=83545340]
 stream = ExtResource("3_wmtxw")
@@ -58,6 +59,8 @@ offset_top = -209.0
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://i6ivhx02c4cl"]
 
-[ext_resource type="Script" uid="uid://cbu1pq56a833f" path="res://Scripts/Dialog/cafeDialog.gd" id="1_4f5k3"]
+[ext_resource type="Script" uid="uid://cbu1pq56a833f" path="res://Scripts/cafeScene.gd" id="1_4f5k3"]
 [ext_resource type="Texture2D" uid="uid://lqqmupnrl7sf" path="res://Art/Cafe/Meni tabla.png" id="2_78f8o"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_ba37f"]
 [ext_resource type="Texture2D" uid="uid://bftx8tna0k37" path="res://Art/Cafe/Pod.png" id="3_23jp8"]
@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://r327030n5xj" path="res://Art/Cafe/Stolica 32x32.png" id="5_aahv7"]
 [ext_resource type="Texture2D" uid="uid://dlqqa1j2sifqf" path="res://Art/Cafe/Svetlo 32x32.png" id="6_gnby8"]
 [ext_resource type="Texture2D" uid="uid://dwhgeach40vtd" path="res://Art/Cafe/Zid.png" id="7_t2qwt"]
-[ext_resource type="Script" uid="uid://73gxlelxr5pa" path="res://Scripts/Chair.gd" id="9_23jp8"]
+[ext_resource type="Script" uid="uid://73gxlelxr5pa" path="res://Scripts/Dialog/cafeDialog.gd" id="9_23jp8"]
 [ext_resource type="Texture2D" uid="uid://c6i84p5xepevv" path="res://Art/Cafe/Šank 64x14.png" id="10_dus1p"]
 [ext_resource type="Texture2D" uid="uid://p5dhi7ob35kk" path="res://Art/Cafe/Šank.png" id="11_aahv7"]
 [ext_resource type="Texture2D" uid="uid://b08eos62lpx31" path="res://Art/Cafe/Aparat 1.png" id="11_t2qwt"]
@@ -233,14 +233,6 @@ offset_bottom = 80.0
 metadata/_edit_use_anchors_ = true
 
 [node name="DialogBox" parent="Area2D/UI" unique_id=356462174 instance=ExtResource("4_25tsy")]
-metadata/_edit_use_anchors_ = true
-
-[node name="ToxicityIndicator" type="ColorRect" parent="Area2D/UI" unique_id=333769995]
-visible = false
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 41.0
-offset_bottom = 41.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Background" type="Sprite2D" parent="." unique_id=280696287]

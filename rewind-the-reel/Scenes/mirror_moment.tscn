@@ -2,26 +2,24 @@
 
 [ext_resource type="Script" uid="uid://c423loup5y55n" path="res://Scripts/mirror_moment.gd" id="1_gldfw"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="2_jpyxj"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ovh4a"]
-load_path = "res://.godot/imported/Mirror.png-04bfe3e2346fa81c4b982945125aef22.ctex"
+[ext_resource type="Texture2D" uid="uid://3ocee8eagkd" path="res://Art/Mirror.png" id="2_ovh4a"]
 
 [node name="MirrorMoment" type="Node2D" unique_id=1062796097]
 position = Vector2(639, 360)
 script = ExtResource("1_gldfw")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=376729950]
-position = Vector2(-23.99997, -38.999992)
-scale = Vector2(1.279, 0.6675926)
-texture = SubResource("CompressedTexture2D_ovh4a")
+position = Vector2(3.0994415e-05, -74.99999)
+scale = Vector2(0.50112534, 0.32733703)
+texture = ExtResource("2_ovh4a")
 offset = Vector2(21, 65)
 
 [node name="Portrait" type="TextureRect" parent="." unique_id=1097839161]
 modulate = Color(0.9529412, 0.9764706, 1, 0.6745098)
-offset_left = -155.0
-offset_top = -154.0
-offset_right = 146.0
-offset_bottom = 174.0
+offset_left = -136.0
+offset_top = -137.0
+offset_right = 165.0
+offset_bottom = 191.0
 expand_mode = 1
 stretch_mode = 5
 flip_h = true
