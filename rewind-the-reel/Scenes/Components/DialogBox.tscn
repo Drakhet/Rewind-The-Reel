@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxykumprq6nfd"]
 
 [ext_resource type="Script" uid="uid://c20lkdx8lt5ny" path="res://Scripts/Components/DialogBox.gd" id="1_futv4"]
+[ext_resource type="Texture2D" uid="uid://c3a54j8yxaa7p" path="res://Art/DialogueBox.png" id="2_58110"]
 
 [node name="DialogBox" type="Control" unique_id=356462174]
 layout_mode = 3
@@ -14,26 +15,11 @@ grow_vertical = 0
 script = ExtResource("1_futv4")
 metadata/_custom_type_script = "uid://c20lkdx8lt5ny"
 
-[node name="PanelBackground" type="Panel" parent="." unique_id=896048238]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ContinueHint" type="Label" parent="." unique_id=1559734542]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -135.0
-offset_top = -33.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "Continue"
+[node name="Background" type="Sprite2D" parent="." unique_id=742230222]
+modulate = Color(1, 1, 1, 0.50600004)
+position = Vector2(638.00006, 79.99999)
+scale = Vector2(2.2758038, 1.0663717)
+texture = ExtResource("2_58110")
 
 [node name="DialogText" type="RichTextLabel" parent="." unique_id=45661297]
 layout_mode = 1
@@ -41,10 +27,12 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 42.0
-offset_right = -46.0
+offset_right = -136.0
+offset_bottom = -33.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 24
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/normal_font_size = 28
 
 [node name="SpeakerIcon" type="TextureRect" parent="." unique_id=1088803720]
 custom_minimum_size = Vector2(80, 80)

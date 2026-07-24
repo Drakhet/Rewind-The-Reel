@@ -1,7 +1,6 @@
 extends Area2D
 @onready var dialog_box: DialogBox = $UI/DialogBox
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
-@onready var background: Sprite2D = $"../Background"
 @export var next_scene: StringName = "&"
 
 func _ready():

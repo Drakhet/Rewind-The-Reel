@@ -74,7 +74,7 @@ func _day3_entry() -> String:
 	elif GameState.day_toxicity <= 2:
 		return "The gym was fine. Ana called, something's off. We talked tonight. I hope we're okay. I've had a hard week."
 	else:
-		return ""
+		return "..."
 
 func _on_diary_finished() -> void:
 	match GameState.current_day:
@@ -85,4 +85,4 @@ func _on_diary_finished() -> void:
 			GameState.current_day = 3
 			get_tree().change_scene_to_file("res://Scenes/Dialogs Day 3/morning_day3Dialog.tscn")
 		3:
-			get_tree().change_scene_to_file("res://Scenes/ending.tscn")
+			get_tree().change_scene_to_file("res://Scenes/Dialogs Day 3/ending.tscn")

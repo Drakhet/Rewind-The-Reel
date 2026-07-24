@@ -238,8 +238,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Pause" parent="Area2D/UI" unique_id=2129747993 instance=ExtResource("18_cspnq")]
 
-[node name="Background" type="Sprite2D" parent="." unique_id=280696287]
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
 zoom = Vector2(4, 4)
 

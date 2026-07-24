@@ -407,8 +407,6 @@ tile_set = SubResource("TileSet_fs0gr")
 tile_map_data = PackedByteArray("AAADAP7/AwAAAAAAAAD9//7/AwAAAAAAAAAEAP7/BAAAAAAAAAA=")
 tile_set = SubResource("TileSet_dgo1r")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=280696287]
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
 zoom = Vector2(4, 4)
 

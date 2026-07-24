@@ -2,8 +2,79 @@
 
 [ext_resource type="Script" uid="uid://cygiaqb3pmjej" path="res://Scripts/Dialog/ending.gd" id="1_4ft77"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="2_sts65"]
+[ext_resource type="Texture2D" uid="uid://bwyno52row20s" path="res://Art/Letters/YES.png" id="3_eousx"]
+[ext_resource type="Texture2D" uid="uid://c4i3m8h28pusi" path="res://Art/Letters/NO.png" id="4_e21ds"]
+[ext_resource type="Texture2D" uid="uid://d3qmr603ivcew" path="res://Art/Kitchen/Zid.png" id="4_uy5sy"]
+[ext_resource type="Texture2D" uid="uid://3ocee8eagkd" path="res://Art/Mirror.png" id="5_eousx"]
 
 [node name="Ending" type="Node2D" unique_id=506834414]
 script = ExtResource("1_4ft77")
 
-[node name="DialogBox" parent="." unique_id=356462174 instance=ExtResource("2_sts65")]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1999205118]
+
+[node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("2_sts65")]
+offset_left = 24.0
+offset_top = -215.0
+offset_right = 24.0
+offset_bottom = -2.0
+
+[node name="RewindPopup" type="Control" parent="UI" unique_id=1209328533]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -419.0
+offset_top = -232.5
+offset_right = 419.0
+offset_bottom = 232.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="YesButton" type="TextureButton" parent="UI/RewindPopup" unique_id=1144921158]
+custom_minimum_size = Vector2(0.3, 0.3)
+custom_maximum_size = Vector2(140, 140)
+layout_mode = 0
+offset_top = 254.5
+offset_right = 140.0
+offset_bottom = 394.5
+texture_normal = ExtResource("3_eousx")
+stretch_mode = 5
+
+[node name="NoButton" type="TextureButton" parent="UI/RewindPopup" unique_id=2131892695]
+custom_maximum_size = Vector2(140, 140)
+layout_mode = 0
+offset_left = 786.0
+offset_top = 254.5
+offset_right = 926.0
+offset_bottom = 394.5
+texture_normal = ExtResource("4_e21ds")
+stretch_mode = 5
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1277905250]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1003919563]
+position = Vector2(-166.5, 0.25)
+scale = Vector2(73.34374, 29.859375)
+texture = ExtResource("4_uy5sy")
+
+[node name="Mirror" type="Sprite2D" parent="." unique_id=1499406715]
+position = Vector2(-3.0040748e-05, -46.999992)
+scale = Vector2(0.50112534, 0.32733703)
+texture = ExtResource("5_eousx")
+offset = Vector2(21, 65)
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=1687111868]
+modulate = Color(0.9529412, 0.9764706, 1, 0.6745098)
+offset_left = -167.0
+offset_top = -104.0
+offset_right = 134.0
+offset_bottom = 224.0
+expand_mode = 1
+stretch_mode = 5
+flip_h = true

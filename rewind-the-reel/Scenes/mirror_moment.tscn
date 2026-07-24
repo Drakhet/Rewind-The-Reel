@@ -3,14 +3,19 @@
 [ext_resource type="Script" uid="uid://c423loup5y55n" path="res://Scripts/mirror_moment.gd" id="1_gldfw"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="2_jpyxj"]
 [ext_resource type="Texture2D" uid="uid://3ocee8eagkd" path="res://Art/Mirror.png" id="2_ovh4a"]
-[ext_resource type="Script" uid="uid://dif6ku2mb4yvq" path="res://Scripts/pause.gd" id="3_26e3d"]
+[ext_resource type="Texture2D" uid="uid://d3qmr603ivcew" path="res://Art/Kitchen/Zid.png" id="2_trfcx"]
 [ext_resource type="PackedScene" uid="uid://doyb27sa58rf4" path="res://Scenes/Components/pause.tscn" id="5_trfcx"]
 
 [node name="MirrorMoment" type="Node2D" unique_id=1062796097]
 position = Vector2(639, 360)
 script = ExtResource("1_gldfw")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=376729950]
+[node name="Background" type="Sprite2D" parent="." unique_id=724356758]
+position = Vector2(-166.5, 0.25)
+scale = Vector2(73.34374, 29.859375)
+texture = ExtResource("2_trfcx")
+
+[node name="Mirror" type="Sprite2D" parent="." unique_id=376729950]
 position = Vector2(-3.0040748e-05, -46.999992)
 scale = Vector2(0.50112534, 0.32733703)
 texture = ExtResource("2_ovh4a")
@@ -29,10 +34,11 @@ flip_h = true
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2065906000]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=180599615]
-script = ExtResource("3_26e3d")
 
 [node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("2_jpyxj")]
 offset_top = -133.0
 offset_bottom = 1.0
 
 [node name="Pause" parent="UI" unique_id=2129747993 instance=ExtResource("5_trfcx")]
+offset_top = 587.0
+offset_bottom = 587.0

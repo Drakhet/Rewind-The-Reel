@@ -1,10 +1,10 @@
 extends Control
 @onready var exit: ButtoneffectsModule3 = $Exit
-@onready var game_name: Label = $GameName
 @export var play_button: Button
 @export var initial_scene: StringName = &""
 @onready var options: ButtoneffectsModule2 = $Options
 @onready var options_panel: Panel = $OptionsPanel
+@onready var game_name: Sprite2D = $game_name
 
 
 func _ready():

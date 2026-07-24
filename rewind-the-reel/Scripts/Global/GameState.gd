@@ -14,3 +14,8 @@ func modify_toxicity(amount: int) -> void:
 
 func reset_day_toxicity() -> void:
 	day_toxicity = 0
+
+func reset_game() -> void:
+	toxicity = 0
+	day_toxicity = 0
+	current_day = 1
