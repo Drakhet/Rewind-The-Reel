@@ -1,17 +1,274 @@
-[gd_scene format=3 uid="uid://cjyf335ko4l2x"]
+[gd_scene format=4 uid="uid://cjyf335ko4l2x"]
 
 [ext_resource type="Script" uid="uid://6j4bq3r43xvn" path="res://Scripts/Dialog/gymDialog.gd" id="1_wqqss"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_64ktq"]
 [ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="3_ll3xw"]
+[ext_resource type="Texture2D" uid="uid://ke47yxopl23" path="res://Art/Gym/Tatami.png" id="4_73nup"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="4_s2ay6"]
 [ext_resource type="PackedScene" uid="uid://doyb27sa58rf4" path="res://Scenes/Components/pause.tscn" id="5_64ktq"]
+[ext_resource type="Texture2D" uid="uid://lvkwoyge0odx" path="res://Art/Gym/Pilates lopta.png" id="5_a51ol"]
+[ext_resource type="Texture2D" uid="uid://bkehuog6tc6e3" path="res://Art/Gym/Ogledalo.png" id="6_mxoth"]
+[ext_resource type="Texture2D" uid="uid://ojt1scvrvom8" path="res://Art/Gym/Pod.png" id="6_s2ay6"]
+[ext_resource type="Texture2D" uid="uid://e2ye7hi2knut" path="res://Art/Gym/Zid.png" id="7_73nup"]
+[ext_resource type="Texture2D" uid="uid://b1gdiublsyp7o" path="res://Art/Gym/Teg 1.png" id="7_gff3s"]
+[ext_resource type="Texture2D" uid="uid://dwx1tfen4kktx" path="res://Art/Gym/Rack 1.png" id="8_xsf2a"]
+[ext_resource type="Texture2D" uid="uid://d25njlxqsud4t" path="res://Art/Gym/Rack_2.png" id="9_ghwnh"]
+[ext_resource type="Texture2D" uid="uid://dusb6w762y4ma" path="res://Art/Gym/Plates_1.png" id="9_idqf4"]
+[ext_resource type="Texture2D" uid="uid://c8x546poe0whh" path="res://Art/Gym/Plates_3.png" id="10_enout"]
+[ext_resource type="Texture2D" uid="uid://b1bn6n8sr7y53" path="res://Art/Gym/Mini_Rack.png" id="10_idqf4"]
+[ext_resource type="Texture2D" uid="uid://c3qum6ehei3wi" path="res://Art/Gym/Plates_2.png" id="11_cjogx"]
+[ext_resource type="Texture2D" uid="uid://cw0tespuvqrc3" path="res://Art/Gym/Dumbell_2.png" id="11_s4f4x"]
+[ext_resource type="Texture2D" uid="uid://dgc1r2n7lffq4" path="res://Art/Gym/Treadmill.png" id="12_ppv4s"]
+[ext_resource type="Texture2D" uid="uid://cquu06tu61amw" path="res://Art/Gym/Bike.png" id="13_u77x6"]
+[ext_resource type="Texture2D" uid="uid://bn16u014f4qnv" path="res://Art/Gym/Mat.png" id="14_qlkje"]
+[ext_resource type="Texture2D" uid="uid://cep5hjt53y4rr" path="res://Art/Gym/Ball.png" id="15_dobnc"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a51ol"]
+texture = ExtResource("6_s2ay6")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mxoth"]
+texture = ExtResource("7_73nup")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_tfs2h"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_a51ol")
+sources/1 = SubResource("TileSetAtlasSource_mxoth")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gff3s"]
+texture = ExtResource("4_73nup")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_s2ay6"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_gff3s")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xsf2a"]
+texture = ExtResource("6_mxoth")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_iiwu5"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_xsf2a")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o3nmx"]
+texture = ExtResource("5_a51ol")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_sjx60"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_o3nmx")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_idqf4"]
+texture = ExtResource("7_gff3s")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fte36"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_idqf4")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s4f4x"]
+texture = ExtResource("8_xsf2a")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_s4f4x"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_s4f4x")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g4ml5"]
+texture = ExtResource("9_ghwnh")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_k4tbi"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_g4ml5")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_824m5"]
+texture = ExtResource("10_enout")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_246ln"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_824m5")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eyf3i"]
+texture = ExtResource("11_cjogx")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_kjrbh"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_eyf3i")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppv4s"]
+texture = ExtResource("9_idqf4")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_l7xin"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_ppv4s")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u77x6"]
+texture = ExtResource("10_idqf4")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_wh8c7"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_u77x6")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qlkje"]
+texture = ExtResource("11_s4f4x")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_syxsr"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_qlkje")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dobnc"]
+texture = ExtResource("12_ppv4s")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_dobnc"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_dobnc")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_npt2d"]
+texture = ExtResource("13_u77x6")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ewops"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_npt2d")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2tkp1"]
+texture = ExtResource("14_qlkje")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_gwfa0"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_2tkp1")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ghwnh"]
+texture = ExtResource("15_dobnc")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_y8ro8"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_ghwnh")
 
 [node name="Gym" type="Node2D" unique_id=780990016]
 script = ExtResource("1_wqqss")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=280696287]
 
+[node name="Background_Tiles" type="TileMapLayer" parent="." unique_id=1253406252]
+position = Vector2(0, 17)
+tile_map_data = PackedByteArray("AAD8////AAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAACAP3/AQAAAAAAAAABAP3/AQAAAAAAAAAAAP3/AQAAAAAAAAD///3/AQAAAAAAAAD+//3/AQAAAAAAAAD9//3/AQAAAAAAAAD8//3/AQAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAP//AAAAAAAAAAADAAEAAAAAAAAAAAACAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD+////AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_tfs2h")
+
+[node name="Tatami" type="TileMapLayer" parent="Background_Tiles" unique_id=1180617400]
+position = Vector2(-52.000004, 44)
+scale = Vector2(2.5, 2.5)
+tile_map_data = PackedByteArray("AAABAP//AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_s2ay6")
+
+[node name="Mirror" type="TileMapLayer" parent="Background_Tiles" unique_id=304498750]
+position = Vector2(-108, 58)
+scale = Vector2(2.2, 2.2)
+tile_map_data = PackedByteArray("AAACAP7/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_iiwu5")
+
+[node name="Pilates_Ball" type="TileMapLayer" parent="Background_Tiles" unique_id=1124013581]
+position = Vector2(25.000002, -3.9999995)
+scale = Vector2(1.25, 1.25)
+tile_map_data = PackedByteArray("AAABAP//AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_sjx60")
+
+[node name="Dumbell_1" type="TileMapLayer" parent="Background_Tiles" unique_id=113270888]
+position = Vector2(-4, -7)
+tile_map_data = PackedByteArray("AAABAP//AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_fte36")
+
+[node name="Rack_1" type="TileMapLayer" parent="Background_Tiles" unique_id=1242850384]
+position = Vector2(21, -24)
+tile_map_data = PackedByteArray("AAD+////AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_s4f4x")
+
+[node name="Rack_2" type="TileMapLayer" parent="Background_Tiles" unique_id=1570714836]
+position = Vector2(-4, -24)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_k4tbi")
+
+[node name="Plates_3" type="TileMapLayer" parent="Background_Tiles" unique_id=785488790]
+position = Vector2(18, 4)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_246ln")
+
+[node name="Plates_2" type="TileMapLayer" parent="Background_Tiles" unique_id=1299022080]
+position = Vector2(4, -6)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_kjrbh")
+
+[node name="Plates_1" type="TileMapLayer" parent="Background_Tiles" unique_id=414456422]
+position = Vector2(11, 7)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_l7xin")
+
+[node name="Mini_Rack" type="TileMapLayer" parent="Background_Tiles" unique_id=1680337534]
+position = Vector2(-8, -32)
+scale = Vector2(1.3, 1.3)
+tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_wh8c7")
+
+[node name="Dumbell_2" type="TileMapLayer" parent="Background_Tiles" unique_id=616183843]
+position = Vector2(27.999998, 6.999999)
+rotation = -0.49741885
+scale = Vector2(0.7, 0.7)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_syxsr")
+
+[node name="Treadmill" type="TileMapLayer" parent="Background_Tiles" unique_id=1162434246]
+position = Vector2(9, 30)
+scale = Vector2(1.3, 1.3)
+tile_map_data = PackedByteArray("AAD+//7/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_dobnc")
+
+[node name="Bike" type="TileMapLayer" parent="Background_Tiles" unique_id=2116573797]
+position = Vector2(17, 29)
+scale = Vector2(1.3, 1.3)
+tile_map_data = PackedByteArray("AAD9//7/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ewops")
+
+[node name="Mat" type="TileMapLayer" parent="Background_Tiles" unique_id=1884278060]
+position = Vector2(82, 1.1920929e-07)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD9/wAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_gwfa0")
+
+[node name="Ball" type="TileMapLayer" parent="Background_Tiles" unique_id=1701998048]
+position = Vector2(2, 18)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_y8ro8")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
+zoom = Vector2(6, 6)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1242918456]
 

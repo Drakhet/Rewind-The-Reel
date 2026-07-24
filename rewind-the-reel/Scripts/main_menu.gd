@@ -4,8 +4,7 @@ extends Control
 @export var initial_scene: StringName = &""
 @onready var options: ButtoneffectsModule2 = $Options
 @onready var options_panel: Panel = $OptionsPanel
-@onready var game_name: Sprite2D = $game_name
-
+@onready var title_panel: Panel = $TitlePanel
 
 func _ready():
 	$AudioStreamPlayer.play()
@@ -21,7 +20,7 @@ func _on_button_pressed() -> void:
 func _on_options_pressed() -> void:
 	play_button.visible = false
 	options.visible = false
-	game_name.visible = false
+	title_panel.visible = false
 	exit.visible = false
 	options_panel.visible = true
 
@@ -30,5 +29,5 @@ func _on_back_pressed() -> void:
 	options_panel.visible = false
 	play_button.visible = true
 	options.visible = true
-	game_name.visible = true
+	title_panel.visible = true
 	exit.visible = true

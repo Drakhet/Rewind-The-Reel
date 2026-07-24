@@ -27,12 +27,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("1_ce3w2")
 play_button = NodePath("Start")
 initial_scene = &"uid://dl6huwhhssi0g"
+metadata/_edit_use_anchors_ = true
 
 [node name="top" type="ColorRect" parent="." unique_id=1639029622]
-layout_mode = 0
+layout_mode = 1
 offset_right = 1280.0
 offset_bottom = 98.0
 color = Color(0, 0, 0, 1)
@@ -111,10 +114,13 @@ offset_right = 189.0
 offset_bottom = 75.0
 
 [node name="bottom" type="ColorRect" parent="." unique_id=1809550111]
-layout_mode = 0
-offset_top = 622.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -98.0
 offset_right = 1280.0
-offset_bottom = 720.0
+grow_vertical = 0
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="bottom" unique_id=1068753760]
@@ -211,22 +217,32 @@ offset_right = 8.0
 offset_bottom = 720.0
 color = Color(0, 0, 0, 1)
 
-[node name="game_name" type="Sprite2D" parent="." unique_id=775174922]
-position = Vector2(657.99994, 240.99998)
+[node name="TitlePanel" type="Panel" parent="." unique_id=1892997893]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 300.0
+offset_top = 120.0
+offset_right = 340.0
+offset_bottom = 160.0
+
+[node name="game_name" type="Sprite2D" parent="TitlePanel" unique_id=775174922]
+position = Vector2(340, 127.999985)
 scale = Vector2(0.71549994, 0.47600004)
 texture = ExtResource("2_16hvj")
 
 [node name="Start" type="Button" parent="." unique_id=1728228862]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.51100004
-anchor_top = 0.492
-anchor_right = 0.51100004
-anchor_bottom = 0.492
-offset_left = -140.08008
-offset_top = -1.2400208
-offset_right = 138.91992
-offset_bottom = 73.75998
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -139.0
+offset_top = -8.0
+offset_right = 140.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
@@ -247,13 +263,17 @@ metadata/_custom_type_script = "uid://fm3xj2wc5ffc"
 
 [node name="Options" type="Button" parent="." unique_id=1333955612]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -126.0
-offset_top = 441.0
-offset_right = 153.0
-offset_bottom = 516.0
+anchor_bottom = 0.5
+offset_left = -139.0
+offset_top = 80.0
+offset_right = 140.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
@@ -274,13 +294,17 @@ metadata/_custom_type_script = "uid://qbp6bglirls8"
 
 [node name="Exit" type="Button" parent="." unique_id=843182260]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -126.0
-offset_top = 528.0
-offset_right = 153.0
-offset_bottom = 603.0
+anchor_bottom = 0.5
+offset_left = -139.0
+offset_top = 168.0
+offset_right = 140.0
+offset_bottom = 243.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
@@ -306,7 +330,6 @@ position = Vector2(640, 360)
 stream = ExtResource("3_1ehe0")
 
 [node name="OptionsPanel" type="Panel" parent="." unique_id=1146730119]
-visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -325,9 +348,8 @@ grow_vertical = 2
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 9.0
-offset_right = 9.0
-offset_bottom = 108.0
+offset_top = -1.0
+offset_bottom = 107.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 10
@@ -364,9 +386,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -126.0
+offset_left = -139.0
 offset_top = -97.0
-offset_right = 153.0
+offset_right = 140.0
 offset_bottom = -22.0
 grow_horizontal = 2
 grow_vertical = 0
