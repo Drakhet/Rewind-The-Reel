@@ -1,7 +1,23 @@
 [gd_scene format=3 uid="uid://cgs18woluiqqj"]
 
-[ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="1_a5lob"]
+[ext_resource type="Texture2D" uid="uid://vop53uk0eadw" path="res://Art/map day.png" id="1_a5lob"]
 
 [node name="Outside" type="Node2D" unique_id=1151991355]
 
-[node name="Player" parent="." unique_id=647053526 instance=ExtResource("1_a5lob")]
+[node name="Panel" type="Panel" parent="." unique_id=31530933]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="MapDay" type="Sprite2D" parent="Panel" unique_id=168320968]
+position = Vector2(320, 177.99998)
+scale = Vector2(1.2905811, 1.6380092)
+texture = ExtResource("1_a5lob")
+
+[node name="Camera2D" type="Camera2D" parent="Panel/MapDay" unique_id=2045241819]
+scale = Vector2(0.7809077, 0.61731845)
+zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 639
+limit_bottom = 358

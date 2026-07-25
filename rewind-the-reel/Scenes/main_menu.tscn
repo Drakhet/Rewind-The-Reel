@@ -325,6 +325,10 @@ metadata/_custom_type_script = "uid://dg5stq3ds70jn"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1526097962]
 position = Vector2(640, 360)
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 720
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=337412443]
 stream = ExtResource("3_1ehe0")

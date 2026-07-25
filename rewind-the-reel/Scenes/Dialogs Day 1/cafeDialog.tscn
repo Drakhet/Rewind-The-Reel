@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://jubq7bl4xn7u" path="res://Art/Cafe/Sto 48.png" id="4_85vp6"]
 [ext_resource type="Texture2D" uid="uid://r327030n5xj" path="res://Art/Cafe/Stolica 32x32.png" id="5_aahv7"]
 [ext_resource type="Texture2D" uid="uid://dlqqa1j2sifqf" path="res://Art/Cafe/Svetlo 32x32.png" id="6_gnby8"]
+[ext_resource type="Texture2D" uid="uid://crwogos3byv0g" path="res://Art/Character/Icons/gf_icon.png" id="6_h5eui"]
+[ext_resource type="Texture2D" uid="uid://dwk08ngqieyjy" path="res://Art/Character/Icons/yelena .png" id="6_sl303"]
+[ext_resource type="Texture2D" uid="uid://b7ytthsr1wkcc" path="res://Art/Character/Icons/sara.png" id="7_d2b1o"]
 [ext_resource type="Texture2D" uid="uid://dwhgeach40vtd" path="res://Art/Cafe/Zid.png" id="7_t2qwt"]
 [ext_resource type="Script" uid="uid://73gxlelxr5pa" path="res://Scripts/Dialog/cafeDialog.gd" id="9_23jp8"]
 [ext_resource type="Texture2D" uid="uid://c6i84p5xepevv" path="res://Art/Cafe/Šank 64x14.png" id="10_dus1p"]
@@ -45,6 +48,24 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_246ln"]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_t34ik")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e110w"]
+texture = ExtResource("7_d2b1o")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_iiwu5"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_e110w")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5lgmo"]
+texture = ExtResource("6_sl303")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_jvi3d"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_5lgmo")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l80n5"]
 texture = ExtResource("4_85vp6")
@@ -94,7 +115,7 @@ sources/0 = SubResource("TileSetAtlasSource_sl303")
 texture = ExtResource("11_aahv7")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -16, 32, -16, 32, 0, 32, 16, -32, 16)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -16, 32, -16, 32, 0, 32, 15.73764, -32, 15.737638)
 
 [sub_resource type="TileSet" id="TileSet_l7xin"]
 tile_size = Vector2i(64, 64)
@@ -105,7 +126,7 @@ sources/1 = SubResource("TileSetAtlasSource_76dmh")
 texture = ExtResource("12_gnby8")
 texture_region_size = Vector2i(62, 28)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-31, -14, 31, -14, 31, 14, -31, 14)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-31, -14, 31, -14, 28.358124, 10.9927635, -28.358137, 10.514816)
 
 [sub_resource type="TileSet" id="TileSet_wh8c7"]
 tile_size = Vector2i(62, 28)
@@ -137,7 +158,7 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_uqe1c")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sjx60"]
-size = Vector2(41, 19)
+size = Vector2(15.5, 7)
 
 [node name="Cafe" type="Node2D" unique_id=780990016]
 script = ExtResource("1_4f5k3")
@@ -151,6 +172,11 @@ position = Vector2(44, -19)
 tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAACAAIAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_246ln")
 
+[node name="Sara" type="TileMapLayer" parent="Background_Tiles" unique_id=1783409628]
+position = Vector2(78, -62)
+tile_map_data = PackedByteArray("AAABAAAAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_iiwu5")
+
 [node name="Chair_Top" type="TileMapLayer" parent="Background_Tiles" unique_id=1634247266]
 position = Vector2(20, -36)
 tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAACAAIAAAAAAAAAAAA=")
@@ -161,8 +187,13 @@ position = Vector2(-5, -20)
 tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAACAAIAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_246ln")
 
+[node name="Yelena" type="TileMapLayer" parent="Background_Tiles/Chair_Left" unique_id=26127367]
+position = Vector2(98, -42)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_jvi3d")
+
 [node name="Table" type="TileMapLayer" parent="Background_Tiles" unique_id=374134072]
-z_index = 10
+z_index = 1
 position = Vector2(-21, -12)
 tile_map_data = PackedByteArray("AAACAAEAAAAAAAAAAAACAP//AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_gwfa0")
@@ -171,6 +202,11 @@ tile_set = SubResource("TileSet_gwfa0")
 position = Vector2(41, 5)
 tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAACAAIAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_246ln")
+
+[node name="Girlfriend" type="Sprite2D" parent="Background_Tiles" unique_id=1349315377]
+position = Vector2(102, -59.999996)
+scale = Vector2(0.028, 0.028)
+texture = ExtResource("6_h5eui")
 
 [node name="Lights_and_Menu" type="TileMapLayer" parent="." unique_id=1041226104]
 position = Vector2(-17, 1)
@@ -188,8 +224,9 @@ tile_map_data = PackedByteArray("AAD///3/AAAAAAAAAGA=")
 tile_set = SubResource("TileSet_fte36")
 
 [node name="Idk" type="TileMapLayer" parent="Lights_and_Menu/Counter_Side" unique_id=1375044777]
-position = Vector2(-17, -2)
-tile_map_data = PackedByteArray("AAD///7/AAAAAAAAAFA=")
+position = Vector2(-22, -3)
+scale = Vector2(0.9, 0.9)
+tile_map_data = PackedByteArray("AAD///7/AAAAAAAAAEA=")
 tile_set = SubResource("TileSet_ewops")
 
 [node name="Counter" type="TileMapLayer" parent="Lights_and_Menu" unique_id=1221758360]
@@ -208,7 +245,7 @@ tile_map_data = PackedByteArray("AAD6//7/AQAAAAAAAAD7//7/AgAAAAAAAAA=")
 tile_set = SubResource("TileSet_syxsr")
 
 [node name="Chairs" type="TileMapLayer" parent="Lights_and_Menu/Counter/Coffe_Machines" unique_id=1545605204]
-position = Vector2(-6, -36)
+position = Vector2(-6, -28)
 tile_map_data = PackedByteArray("AAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_y8ro8")
 
@@ -218,7 +255,7 @@ script = ExtResource("9_23jp8")
 next_scene = &"uid://dl8bnvdnj5hyq"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1266775634]
-position = Vector2(117, -39)
+position = Vector2(118, -27)
 shape = SubResource("RectangleShape2D_sjx60")
 
 [node name="UI" type="CanvasLayer" parent="Area2D" unique_id=1242918456]
@@ -242,6 +279,7 @@ metadata/_edit_use_anchors_ = true
 zoom = Vector2(4, 4)
 
 [node name="Player" parent="." unique_id=647053526 instance=ExtResource("13_dus1p")]
+z_index = 2
 position = Vector2(-23, 80)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1907330639]

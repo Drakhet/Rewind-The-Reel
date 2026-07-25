@@ -1,5 +1,5 @@
 extends Node2D
-
+@export var next_scene: StringName = &""
 @onready var dialog_box: DialogBox = $UI/DialogBox
 @onready var portrait: TextureRect = $Portrait
 @onready var background: Sprite2D = $Background
@@ -38,4 +38,4 @@ func _get_mirror_lines() -> Array[Dictionary]:
 		]
 
 func _on_finished() -> void:
-	get_tree().change_scene_to_file("res://Scenes/home.tscn")
+	SceneLoader.load_scene(next_scene)

@@ -3,8 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="1_uq2cn"]
 [ext_resource type="Texture2D" uid="uid://2o8gsrfqjgdi" path="res://Art/Home/Pod.png" id="3_12ycv"]
 [ext_resource type="Script" uid="uid://bykksslvwq8ia" path="res://Scripts/go_outside.gd" id="3_ibywg"]
-[ext_resource type="Script" uid="uid://btx3y02uieukc" path="res://Scenes/Mirror.gd" id="4_3crrv"]
+[ext_resource type="Script" uid="uid://b5n728l3bpxdf" path="res://Scripts/Interactables/Mirror.gd" id="4_iw3j6"]
 [ext_resource type="Texture2D" uid="uid://b2adbunpcipo" path="res://Art/Home/Prozor.png" id="5_ayluw"]
+[ext_resource type="PackedScene" uid="uid://cdgwbq4xyqxy2" path="res://Scenes/Components/interactable.tscn" id="5_hk3dx"]
 [ext_resource type="Texture2D" uid="uid://ck14fkcbn2mj8" path="res://Art/Home/Krevet.png" id="5_vkfas"]
 [ext_resource type="Texture2D" uid="uid://cr55ngcrevwbl" path="res://Art/Home/Lampa.png" id="6_7wmtr"]
 [ext_resource type="Texture2D" uid="uid://b2nls8dqsgufi" path="res://Art/Home/Ćebe.png" id="7_q1yq7"]
@@ -64,6 +65,8 @@ texture_region_size = Vector2i(48, 48)
 tile_size = Vector2i(48, 48)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_wflhj")
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tfs2h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tfs2h"]
 size = Vector2(18.571426, 14.285716)
@@ -312,7 +315,8 @@ tile_set = SubResource("TileSet_syxsr")
 
 [node name="Player" parent="." unique_id=647053526 instance=ExtResource("1_uq2cn")]
 z_index = 1
-position = Vector2(41, -43)
+position = Vector2(41, -45)
+collision_mask = 3
 
 [node name="Mirror" type="TileMapLayer" parent="." unique_id=1420480349]
 z_index = 1
@@ -322,14 +326,25 @@ scale = Vector2(1.4, 1.4)
 tile_map_data = PackedByteArray("AAD9////AAAAAAAAABA=")
 tile_set = SubResource("TileSet_ulhho")
 
-[node name="Area2D" type="Area2D" parent="Mirror" unique_id=1850545972]
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("4_3crrv")
+[node name="Mirror" type="StaticBody2D" parent="Mirror" unique_id=760544086]
+position = Vector2(-40.000004, -20)
+scale = Vector2(0.7142857, 0.7142857)
+physics_material_override = SubResource("PhysicsMaterial_tfs2h")
+script = ExtResource("4_iw3j6")
+next_scene = &"uid://dka6coq1kmgs6"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror/Area2D" unique_id=1217089133]
-position = Vector2(-104.285736, -13.571433)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror/Mirror" unique_id=1217089133]
+position = Vector2(-111.00001, 7.999999)
+scale = Vector2(1.3999997, 1.3999997)
 shape = SubResource("RectangleShape2D_tfs2h")
 debug_color = Color(2.0214916e-06, 0.4884994, 0.57310337, 0.41960785)
+
+[node name="Interactable" parent="Mirror/Mirror" unique_id=1222021520 instance=ExtResource("5_hk3dx")]
+position = Vector2(-105.00001, 4.9999986)
+scale = Vector2(1.3999997, 1.3999997)
+collision_layer = 2
+collision_mask = 2
+interact_name = "Look in the Mirror"
 
 [node name="Rug" type="TileMapLayer" parent="." unique_id=157237970]
 position = Vector2(178, -171.00002)

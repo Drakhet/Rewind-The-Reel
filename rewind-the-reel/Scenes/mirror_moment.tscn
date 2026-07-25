@@ -9,6 +9,7 @@
 [node name="MirrorMoment" type="Node2D" unique_id=1062796097]
 position = Vector2(639, 360)
 script = ExtResource("1_gldfw")
+next_scene = &"uid://brodb8qfh6w7i"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=724356758]
 position = Vector2(-166.5, 0.25)

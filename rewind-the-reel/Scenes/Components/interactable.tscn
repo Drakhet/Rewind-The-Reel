@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cdgwbq4xyqxy2"]
+
+[ext_resource type="Script" uid="uid://cqpq4klsi4c6y" path="res://Scripts/Interactable.gd" id="1_iwnww"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tfs2h"]
+
+[node name="Interactable" type="Area2D" unique_id=1778192762]
+script = ExtResource("1_iwnww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1222848483]
+shape = SubResource("CircleShape2D_tfs2h")

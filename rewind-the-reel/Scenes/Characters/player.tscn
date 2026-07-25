@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://km58qjcbabgs" path="res://Art/Character/MC_Animations/Walk right.png" id="4_utp2y"]
 [ext_resource type="Texture2D" uid="uid://04bfh8l4qlte" path="res://Art/Character/MC_Animations/Walk back.png" id="5_gdgf0"]
 [ext_resource type="Texture2D" uid="uid://dn5erk6osk67j" path="res://Art/Character/MC_Animations/Walk left.png" id="6_xo8ps"]
+[ext_resource type="PackedScene" uid="uid://b7ygcba4ysnai" path="res://Scenes/Components/interacting_component.tscn" id="7_utp2y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12ycv"]
 size = Vector2(13, 9.5)
@@ -136,7 +137,7 @@ animations = [{
 "speed": 2.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=647053526]
+[node name="Player" type="CharacterBody2D" unique_id=647053526 groups=["player"]]
 position = Vector2(1, -15)
 script = ExtResource("1_40svl")
 
@@ -144,11 +145,11 @@ script = ExtResource("1_40svl")
 position = Vector2(-1.5, 10.25)
 shape = SubResource("RectangleShape2D_12ycv")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1820373218]
-zoom = Vector2(3, 3)
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1366681824]
 position = Vector2(-1, 1.0000002)
 scale = Vector2(0.03, 0.03)
 sprite_frames = SubResource("SpriteFrames_tfs2h")
 animation = &"Walk_Left"
+
+[node name="InteractingComponent" parent="." unique_id=1111895842 instance=ExtResource("7_utp2y")]
+position = Vector2(-2, 10)
