@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b18uv5ypjc8p0"]
+
+[ext_resource type="Script" uid="uid://demsbddgxcff2" path="res://Scripts/Components/fade_overlay.gd" id="1_lhaae"]
+
+[node name="FadeOverlay" type="CanvasLayer" unique_id=149413908]
+script = ExtResource("1_lhaae")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1952717801]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)

@@ -33,10 +33,10 @@ var speakers: Dictionary = {
 	"color": Color(0.9, 0.6, 0.6),
 	"icon": null
 	},
-	"DIARY": {
-	"color": Color(0.75, 0.65, 0.45),
-	"icon": null
-}
+	"STEVE": {
+	"color": Color(0.656, 0.7, 0.266, 1.0),
+	"icon": "res://Art/Character/Icons/steve_icon.png"
+	}
 }
 
 func get_color(speaker: String) -> Color:

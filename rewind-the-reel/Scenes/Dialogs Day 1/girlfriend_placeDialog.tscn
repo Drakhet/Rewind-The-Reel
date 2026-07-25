@@ -1,10 +1,13 @@
 [gd_scene format=4 uid="uid://dl8bnvdnj5hyq"]
 
 [ext_resource type="Script" uid="uid://d0vcqt6cq4sn" path="res://Scripts/Dialog/girlfriend_placeDialog.gd" id="1_gmyp8"]
+[ext_resource type="PackedScene" uid="uid://bg3ncodtblwc0" path="res://Scenes/Components/CharacterDisplay.tscn" id="2_b0a12"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_ck1st"]
 [ext_resource type="Texture2D" uid="uid://l41f3v4xbeyg" path="res://Art/Kitchen/Pod.png" id="2_jkat1"]
 [ext_resource type="Texture2D" uid="uid://d3qmr603ivcew" path="res://Art/Kitchen/Zid.png" id="3_e84vn"]
 [ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="3_u7mu0"]
+[ext_resource type="Texture2D" uid="uid://bqx2d511pvnus" path="res://Art/Character/MC Faces/MC NORMAL.png" id="3_yr448"]
+[ext_resource type="Texture2D" uid="uid://b0ys1jvx3unyq" path="res://Art/Character/GF Faces/GF NORMAL.png" id="4_40ocv"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="4_jkat1"]
 [ext_resource type="Texture2D" uid="uid://dwhgeach40vtd" path="res://Art/Cafe/Zid.png" id="4_q424r"]
 [ext_resource type="Texture2D" uid="uid://cgvw3qtevlb7v" path="res://Art/Kitchen/Stolica 1.png" id="5_ydpws"]
@@ -21,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://dpiffc8qvsjyp" path="res://Art/Kitchen/Frizider.png" id="16_ydpws"]
 [ext_resource type="Texture2D" uid="uid://c6lxyhkkbppaw" path="res://Art/Kitchen/pribor.png" id="17_t6mti"]
 [ext_resource type="PackedScene" uid="uid://doyb27sa58rf4" path="res://Scenes/Components/pause.tscn" id="21_vyn2p"]
+[ext_resource type="PackedScene" uid="uid://b18uv5ypjc8p0" path="res://Scenes/Components/FadeOverlay.tscn" id="21_yr448"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tbsv7"]
 texture = ExtResource("2_jkat1")
@@ -152,6 +156,20 @@ sources/1 = SubResource("TileSetAtlasSource_7wles")
 [node name="GirlfriendsPlace" type="Node2D" unique_id=780990016]
 script = ExtResource("1_gmyp8")
 
+[node name="MarkDisplay" parent="." unique_id=572161932 instance=ExtResource("2_b0a12")]
+offset_left = 75.0
+offset_top = -34.0
+offset_right = 100.0
+offset_bottom = -9.0
+texture = ExtResource("3_yr448")
+
+[node name="AnaDisplay" parent="." unique_id=251604607 instance=ExtResource("2_b0a12")]
+offset_left = 52.0
+offset_top = -34.0
+offset_right = 77.0
+offset_bottom = -9.0
+texture = ExtResource("4_40ocv")
+
 [node name="Background_Tiles" type="TileMapLayer" parent="." unique_id=1130343122]
 tile_map_data = PackedByteArray("AAD7//3/AwAAAAAAAAD8//3/AwAAAAAAAAD9//3/AwAAAAAAAAD+//3/AwAAAAAAAAD///3/AwAAAAAAAAAAAP3/AwAAAAAAAAABAP3/AwAAAAAAAAACAP3/AwAAAAAAAAADAP3/AwAAAAAAAAAEAP3/AwAAAAAAAAAEAAIAAgAAAAAAAAADAAIAAgAAAAAAAAADAAEAAgAAAAAAAAAEAAEAAgAAAAAAAAAEAAAAAgAAAAAAAAAEAP//AgAAAAAAAAAEAP7/AgAAAAAAAAADAAAAAgAAAAAAAAACAAEAAgAAAAAAAAACAAIAAgAAAAAAAAADAP//AgAAAAAAAAADAP7/AgAAAAAAAAACAAAAAgAAAAAAAAACAP//AgAAAAAAAAACAP7/AgAAAAAAAAABAAEAAgAAAAAAAAAAAAEAAgAAAAAAAAD//wEAAgAAAAAAAAD//wAAAgAAAAAAAAD+/wAAAgAAAAAAAAD+////AgAAAAAAAAD///7/AgAAAAAAAAAAAP7/AgAAAAAAAAABAP7/AgAAAAAAAAABAAAAAgAAAAAAAAAAAAAAAgAAAAAAAAD9/wAAAgAAAAAAAAD9////AgAAAAAAAAD8////AgAAAAAAAAD9//7/AgAAAAAAAAD+//7/AgAAAAAAAAABAP//AgAAAAAAAAD/////AgAAAAAAAAAAAP//AgAAAAAAAAD8//7/AgAAAAAAAAD7//7/AgAAAAAAAAD7////AgAAAAAAAAD7/wAAAgAAAAAAAAD7/wEAAgAAAAAAAAD8/wEAAgAAAAAAAAD8/wAAAgAAAAAAAAD7/wIAAgAAAAAAAAD9/wEAAgAAAAAAAAD+/wEAAgAAAAAAAAD8/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD//wIAAgAAAAAAAAAAAAIAAgAAAAAAAAABAAIAAgAAAAAAAAD6//7/AwAAAAAAAAD6////AwAAAAAAAAD6/wAAAwAAAAAAAAD6/wEAAwAAAAAAAAD6/wIAAwAAAAAAAAAFAP7/AwAAAAAAAAAFAP//AwAAAAAAAAAFAAAAAwAAAAAAAAAFAAEAAwAAAAAAAAAFAAIAAwAAAAAAAAAEAAMAAwAAAAAAAAADAAMAAwAAAAAAAAACAAMAAwAAAAAAAAABAAMAAwAAAAAAAAAAAAMAAwAAAAAAAAD//wMAAwAAAAAAAAD+/wMAAwAAAAAAAAD9/wMAAwAAAAAAAAD8/wMAAwAAAAAAAAD7/wMAAwAAAAAAAAAFAP3/AwAAAAAAAAD6//3/AwAAAAAAAAA=")
 tile_set = SubResource("TileSet_tfs2h")
@@ -202,6 +220,8 @@ tile_set = SubResource("TileSet_fte36")
 zoom = Vector2(4, 4)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1242918456]
+
+[node name="FadeOverlay" parent="UI" unique_id=1081276884 instance=ExtResource("21_yr448")]
 
 [node name="ChoicePopup" parent="UI" unique_id=489198389 instance=ExtResource("2_ck1st")]
 offset_top = -214.0

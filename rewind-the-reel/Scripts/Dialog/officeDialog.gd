@@ -3,6 +3,10 @@ extends Node2D
 @onready var dialog_box: DialogBox = $UI/DialogBox
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var fade_overlay: FadeOverlay = $UI/FadeOverlay
+@onready var intern_display: CharacterDisplay = $InternDisplay
+@onready var mark_display: TextureRect = $MarkDisplay
+
 const HEALTHY_TRACK = preload("res://Audio/Music/office main loop.wav")
 const TOXIC_TRACK = preload("res://Audio/Music/office toxic.wav")
 var intern_choice_was_toxic: bool = false
@@ -10,12 +14,17 @@ var intern_choice_was_toxic: bool = false
 func _ready() -> void:
 	var choice: AudioStream
 	if GameState.toxicity <= -2:
-		choice=HEALTHY_TRACK
-	else: choice = TOXIC_TRACK
-		
+		choice = HEALTHY_TRACK
+	else:
+		choice = TOXIC_TRACK
+
 	if audio_stream_player.stream != choice:
 		audio_stream_player.stream = choice
 		audio_stream_player.play()
+
+	mark_display.setup("MC", "normal")
+	intern_display.setup("INTERN", "sad")
+
 	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "The new intern made a mistake and no one had caught it."},
@@ -37,6 +46,9 @@ func _on_intern_choice_made(option_id: String) -> void:
 		"A":
 			GameState.modify_toxicity(-2)
 			intern_choice_was_toxic = false
+			intern_display.set_expression("smile")
+			mark_display.set_expression("smirk")
+			await fade_overlay.quick_fade()
 			_show_intern_result([
 				{"speaker": "MARK", "text": "Everyone makes mistakes. I sent the wrong proposal to the client when I started working. You'll be fine."},
 				{"speaker": "NARRATOR", "text": "The intern smiles for the first time. You talk. You laugh."}
@@ -44,6 +56,7 @@ func _on_intern_choice_made(option_id: String) -> void:
 		"B":
 			GameState.modify_toxicity(-1)
 			intern_choice_was_toxic = false
+			await fade_overlay.quick_fade()
 			_show_intern_result([
 				{"speaker": "NARRATOR", "text": "The intern sits alone. He gets through the day by himself."},
 				{"speaker": "NARRATOR", "text": "You notice he has a disappointed look on his face."}
@@ -51,6 +64,8 @@ func _on_intern_choice_made(option_id: String) -> void:
 		"C":
 			GameState.modify_toxicity(2)
 			intern_choice_was_toxic = true
+			intern_display.set_expression("sad")
+			await fade_overlay.quick_fade()
 			_show_intern_result([
 				{"speaker": "NARRATOR", "text": "Walking past him later you notice his eyes are red from crying."},
 				{"speaker": "NARRATOR", "text": "He isn't making eye contact with anyone and is barely able to do any work."},
@@ -83,17 +98,20 @@ func _on_chat_choice_made(option_id: String) -> void:
 	match option_id:
 		"A":
 			GameState.modify_toxicity(-2)
+			await fade_overlay.quick_fade()
 			_show_chat_result([
 				{"speaker": "NARRATOR", "text": "The chat goes quiet."}
 			])
 		"B":
 			GameState.modify_toxicity(1)
+			await fade_overlay.quick_fade()
 			_show_chat_result([
 				{"speaker": "NARRATOR", "text": "The chat continues to explode. You're not part of it, but you're not outside of it either."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
 			intern_choice_was_toxic = true
+			await fade_overlay.quick_fade()
 			_show_chat_result([
 				{"speaker": "NARRATOR", "text": "The chat reacts. Laughing emojis. Agreement."},
 				{"speaker": "NARRATOR", "text": "You became part of something that tore a person down."}
@@ -130,22 +148,26 @@ func _on_final_choice_made(option_id: String) -> void:
 		"A":
 			if intern_choice_was_toxic:
 				GameState.modify_toxicity(1)
+				await fade_overlay.quick_fade()
 				_show_final_result([
 					{"speaker": "NARRATOR", "text": "You tell her what you said to the intern, expecting her to agree."},
 					{"speaker": "ANA", "text": "Wait, you said that to him? Why would you do something like that?"}
 				])
 			else:
 				GameState.modify_toxicity(-2)
+				await fade_overlay.quick_fade()
 				_show_final_result([
 					{"speaker": "ANA", "text": "You are so amazing, babe. I'm proud of you. Get home safe!"}
 				])
 		"B":
 			GameState.modify_toxicity(-1)
+			await fade_overlay.quick_fade()
 			_show_final_result([
 				{"speaker": "ANA", "text": "Okay, good."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
+			await fade_overlay.quick_fade()
 			_show_final_result([
 				{"speaker": "ANA", "text": "What is wrong with you?"}
 			])

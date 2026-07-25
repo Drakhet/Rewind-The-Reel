@@ -3,20 +3,28 @@ extends Node2D
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var dialog_box: DialogBox = $UI/DialogBox
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
+@onready var fade_overlay: FadeOverlay = $UI/FadeOverlay
+@onready var mark_display: TextureRect = $MarkDisplay
+@onready var ana_display: TextureRect = $AnaDisplay
+
+
 const HEALTHY_TRACK = preload("res://Audio/Music/gf apartment.wav")
 const TOXIC_TRACK = preload("res://Audio/Music/gf apartment toxic.wav")
 
 func _ready() -> void:
 	var choice: AudioStream
 	if GameState.toxicity <= -2:
-		choice=HEALTHY_TRACK
-	else: 
+		choice = HEALTHY_TRACK
+	else:
 		choice = TOXIC_TRACK
-		
+
 	if audio_stream_player.stream != choice:
 		audio_stream_player.stream = choice
 		audio_stream_player.play()
-		
+
+	mark_display.setup("MC", "normal")
+	ana_display.setup("GF", "normal")
+
 	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "You get a message. Dinner at Ana's place."},
@@ -48,16 +56,21 @@ func _on_chopping_choice_made(option_id: String) -> void:
 	match option_id:
 		"A":
 			GameState.modify_toxicity(-2)
+			ana_display.set_expression("smile")
+			await fade_overlay.quick_fade()
 			_show_dinner_intro([
 				{"speaker": "NARRATOR", "text": "Ana laughs. She shows you again and you improve."}
 			])
 		"B":
 			GameState.modify_toxicity(0)
+			await fade_overlay.quick_fade()
 			_show_dinner_intro([
 				{"speaker": "NARRATOR", "text": "You keep cooking together"}
 			])
 		"C":
 			GameState.modify_toxicity(2)
+			ana_display.set_expression("angry")
+			await fade_overlay.quick_fade()
 			_show_dinner_intro([
 				{"speaker": "NARRATOR", "text": "Ana doesn't push it."},
 				{"speaker": "NARRATOR", "text": "She looks like she's about to cry, but she doesn't."}
@@ -89,16 +102,21 @@ func _on_phone_choice_made(option_id: String) -> void:
 	match option_id:
 		"A":
 			GameState.modify_toxicity(-2)
+			ana_display.set_expression("smile")
+			await fade_overlay.quick_fade()
 			_show_night_end([
 				{"speaker": "NARRATOR", "text": "Ana lights up. She excitedly talks about the job. You both talk about your dream jobs."}
 			])
 		"B":
 			GameState.modify_toxicity(-1)
+			await fade_overlay.quick_fade()
 			_show_night_end([
 				{"speaker": "NARRATOR", "text": "She tells you about the role. She feels like you aren't really interested in what she's saying."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
+			ana_display.set_expression("sad")
+			await fade_overlay.quick_fade()
 			_show_night_end([
 				{"speaker": "NARRATOR", "text": "Ana stops talking. The mood shifts. You eat without having a conversation, just a few words here and there..."}
 			])

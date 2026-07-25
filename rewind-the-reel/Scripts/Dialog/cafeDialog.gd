@@ -1,13 +1,19 @@
 extends Area2D
+
 @onready var dialog_box: DialogBox = $UI/DialogBox
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
+@onready var fade_overlay: FadeOverlay = $UI/FadeOverlay
 @export var next_scene: StringName = "&"
+
+@onready var yelena: TileMapLayer = $"../Background_Tiles/Chair_Left/Yelena"
+@onready var sara: TileMapLayer = $"../Background_Tiles/Sara"
 
 func _ready():
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(player):
-	player.speed = 0 
+	player.speed = 0
+
 	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "You stop for coffee in the morning"},
@@ -54,23 +60,30 @@ func _show_result(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_result_finished() -> void:
+	await fade_overlay.quick_fade()
+	_hide_friends()
+
 	dialog_box.dialog_finished.connect(_on_walkout_dialog_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(_get_walkout_lines())
+
+func _hide_friends() -> void:
+	yelena.visible = false
+	sara.visible = false
 
 func _get_walkout_lines() -> Array[Dictionary]:
 	if GameState.day_toxicity <= -2:
 		return [
-			{"speaker": "NARRATOR", "text": "You two leave together, laughing about something Sarah said."},
+			{"speaker": "NARRATOR", "text": "Ana's friends leave, laughing and waving goodbye."},
 			{"speaker": "ANA", "text": "I'm really glad you came this morning. I know it's been a stressful period for you how have you been?"}
 		]
 	elif GameState.day_toxicity <= 1:
 		return [
-			{"speaker": "NARRATOR", "text": "Ana walks out with you."},
+			{"speaker": "NARRATOR", "text": "Ana's friends leave."},
 			{"speaker": "ANA", "text": "You okay?"}
 		]
 	else:
 		return [
-			{"speaker": "NARRATOR", "text": "Ana walks you out, quieter than usual."},
+			{"speaker": "NARRATOR", "text": "Ana's friends storm out, insulted and disappointed."},
 			{"speaker": "ANA", "text": "You okay? You seem a little off today."}
 		]
 
@@ -86,11 +99,13 @@ func _on_second_choice_made(option_id: String) -> void:
 	match option_id:
 		"A":
 			GameState.modify_toxicity(-2)
+			await fade_overlay.quick_fade()
 			_show_final_result([
 				{"speaker": "ANA", "text": "Thank you for opening up, I'm here if you need anything."}
 			])
 		"B":
 			GameState.modify_toxicity(0)
+			await fade_overlay.quick_fade()
 			_show_final_result([
 				{"speaker": "NARRATOR", "text": "Ana accepts it."},
 				{"speaker": "ANA", "text": "Take some rest, I'm here if you need anything."},
@@ -98,6 +113,7 @@ func _on_second_choice_made(option_id: String) -> void:
 			])
 		"C":
 			GameState.modify_toxicity(2)
+			await fade_overlay.quick_fade()
 			_show_final_result([
 				{"speaker": "ANA", "text": "Okay."},
 				{"speaker": "NARRATOR", "text": "She leaves disappointed. Her words loom over you for a while..."}

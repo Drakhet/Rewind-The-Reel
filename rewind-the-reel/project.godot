@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GameState="*uid://cjdwdx3hu4o33"
 SpeakerData="*uid://cjd23lrc7ty8o"
 SceneLoader="*uid://dpe6ks4b1r3dr"
+CharacterData="*uid://biedi8yl6lr0c"
 
 [display]
 

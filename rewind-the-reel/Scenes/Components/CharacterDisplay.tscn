@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bg3ncodtblwc0"]
+
+[ext_resource type="Script" uid="uid://b1g8l5iqhxab8" path="res://Scripts/Components/character_display.gd" id="1_s418n"]
+
+[node name="CharacterDisplay" type="TextureRect" unique_id=572161932]
+z_index = 500
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1_s418n")
