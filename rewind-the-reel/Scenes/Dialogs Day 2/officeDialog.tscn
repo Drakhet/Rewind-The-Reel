@@ -67,7 +67,6 @@ texture_region_size = Vector2i(32, 32)
 1:1/0 = 0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p8tnp"]
-load_path = "res://.godot/imported/Biljka.png-d53260ce63f43294c1d046f38828478c.ctex"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k6sam"]
 texture = SubResource("CompressedTexture2D_p8tnp")
@@ -308,6 +307,7 @@ sources/4 = SubResource("TileSetAtlasSource_43f2n")
 
 [node name="Office" type="Node2D" unique_id=780990016]
 script = ExtResource("1_a1jys")
+next_scene = &"uid://cgs18woluiqqj"
 
 [node name="InternDisplay" parent="." unique_id=572161932 instance=ExtResource("2_6021e")]
 offset_right = 25.0

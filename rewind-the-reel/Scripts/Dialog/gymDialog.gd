@@ -8,6 +8,7 @@ extends Node2D
 @onready var david_display: CharacterDisplay = $DavidDisplay
 @onready var jane_display: CharacterDisplay = $JaneDisplay
 @onready var mark_display: TextureRect = $MarkDisplay
+@export var next_scene: StringName = &""
 
 const HEALTHY_TRACK = preload("res://Audio/Music/gym main loop maybe.wav")
 const TOXIC_TRACK = preload("res://Audio/Music/gym main loop maybe.wav")
@@ -174,4 +175,4 @@ func _show_call_result(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_scene_finished() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Components/Diary.tscn")
+	SceneLoader.load_scene(next_scene)

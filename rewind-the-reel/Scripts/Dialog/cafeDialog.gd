@@ -9,6 +9,7 @@ extends Area2D
 @onready var sara: TileMapLayer = $"../Background_Tiles/Sara"
 
 func _ready():
+	DayManager.change_time_night()
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(player):

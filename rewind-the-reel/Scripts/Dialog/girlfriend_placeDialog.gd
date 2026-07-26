@@ -6,12 +6,14 @@ extends Node2D
 @onready var fade_overlay: FadeOverlay = $UI/FadeOverlay
 @onready var mark_display: TextureRect = $MarkDisplay
 @onready var ana_display: TextureRect = $AnaDisplay
-
+@export var next_scene: StringName = &""
 
 const HEALTHY_TRACK = preload("res://Audio/Music/gf apartment.wav")
 const TOXIC_TRACK = preload("res://Audio/Music/gf apartment toxic.wav")
 
 func _ready() -> void:
+	DayManager.change_day2()
+	DayManager.change_time_day()
 	GlobalHome.set_marker_visible("Mirror", true)
 	var choice: AudioStream
 	if GameState.toxicity <= -2:
@@ -161,4 +163,4 @@ func _on_farewell_finished() -> void:
 	])
 
 func _on_scene_finished() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Components/Diary.tscn")
+	SceneLoader.load_scene(next_scene)

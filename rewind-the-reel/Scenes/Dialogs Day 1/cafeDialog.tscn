@@ -253,7 +253,7 @@ tile_set = SubResource("TileSet_y8ro8")
 [node name="Area2D" type="Area2D" parent="." unique_id=1299273293]
 position = Vector2(-17, 1)
 script = ExtResource("9_23jp8")
-next_scene = &"uid://dl8bnvdnj5hyq"
+next_scene = &"uid://cgs18woluiqqj"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1266775634]
 position = Vector2(118, -27)

@@ -17,6 +17,7 @@ size = Vector2(221, 305)
 [node name="morning_day3" type="Node2D" unique_id=2119752427]
 position = Vector2(645, 360)
 script = ExtResource("1_u5ftr")
+next_scene = &"uid://brodb8qfh6w7i"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1763307228]
 position = Vector2(-2.4999619, 3.0000057)

@@ -181,6 +181,7 @@ sources/0 = SubResource("TileSetAtlasSource_ghwnh")
 
 [node name="Gym" type="Node2D" unique_id=780990016]
 script = ExtResource("1_wqqss")
+next_scene = &"uid://o3vlburq6s8q"
 
 [node name="MarkDisplay" parent="." unique_id=572161932 instance=ExtResource("2_enout")]
 offset_left = -35.0

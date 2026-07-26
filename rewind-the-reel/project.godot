@@ -22,6 +22,7 @@ SpeakerData="*uid://cjd23lrc7ty8o"
 SceneLoader="*uid://dpe6ks4b1r3dr"
 CharacterData="*uid://biedi8yl6lr0c"
 GlobalHome="*uid://lxv2rjmhqo0u"
+DayManager="*uid://dfn3rmd4ruvuh"
 
 [display]
 

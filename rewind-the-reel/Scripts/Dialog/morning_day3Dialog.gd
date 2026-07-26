@@ -5,12 +5,14 @@ extends Node2D
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
 @onready var dialog_box: DialogBox = $UI/DialogBox
 @onready var slideshow_image: TextureRect = $UI/SlideshowImage
-
+@export var next_scene: StringName = &""
 var slides: Array[Texture2D] = []
 var current_slide: int = 0
 var slideshow_active: bool = false
 
 func _ready() -> void:
+	DayManager.change_day3()
+	DayManager.change_time_day()
 	alarm_off_button.visible = false
 	GameState.reset_day_toxicity()
 	slideshow_image.visible = false
@@ -109,4 +111,4 @@ func _show_result_dialog(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_result_dialog_finished() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Dialogs Day 3/gymDialog.tscn")
+	SceneLoader.load_scene(next_scene)

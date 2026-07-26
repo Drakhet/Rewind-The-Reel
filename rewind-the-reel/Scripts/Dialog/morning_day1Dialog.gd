@@ -14,7 +14,8 @@ var current_slide: int = 0
 var slideshow_active: bool = false
 
 func _ready() -> void:
-
+	DayManager.change_day1()
+	DayManager.change_time_day()
 	audio_stream_player.play()
 	GameState.reset_day_toxicity()
 	alarm_off_button.visible = false

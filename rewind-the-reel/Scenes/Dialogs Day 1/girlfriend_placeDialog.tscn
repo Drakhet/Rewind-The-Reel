@@ -155,6 +155,7 @@ sources/1 = SubResource("TileSetAtlasSource_7wles")
 
 [node name="GirlfriendsPlace" type="Node2D" unique_id=780990016]
 script = ExtResource("1_gmyp8")
+next_scene = &"uid://d1vgb0bmfdom3"
 
 [node name="MarkDisplay" parent="." unique_id=572161932 instance=ExtResource("2_b0a12")]
 offset_left = 75.0
