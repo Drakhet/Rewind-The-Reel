@@ -38,7 +38,7 @@ func _ready() -> void:
 func _on_intro_finished() -> void:
 	choice_popup.option_selected.connect(_on_intern_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
-		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Sit next to him. Encourage and reassure him."},
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Give him friendly advice. Encourage and reassure him."},
 		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Nod at him and walk past."},
 		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "\"You're useless. A mistake like this should get you fired!\""}
 	])
@@ -127,6 +127,7 @@ func _on_chat_result_finished() -> void:
 	dialog_box.dialog_finished.connect(_on_end_of_day_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "The day is over. You're going home."},
+		{"speaker": "NARRATOR", "text": "Just before heading out you get a text from Ana."},
 		{"speaker": "ANA", "text": "How was your day?"}
 	])
 

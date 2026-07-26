@@ -10,8 +10,8 @@ extends Node2D
 @onready var mark_display: TextureRect = $MarkDisplay
 @export var next_scene: StringName = &""
 
-const HEALTHY_TRACK = preload("res://Audio/Music/gym main loop maybe.wav")
-const TOXIC_TRACK = preload("res://Audio/Music/gym main loop maybe.wav")
+const HEALTHY_TRACK = preload("res://Audio/Music/gym main loop.wav")
+const TOXIC_TRACK = preload("res://Audio/Music/gym toxic.wav")
 
 func _ready() -> void:
 	var choice: AudioStream

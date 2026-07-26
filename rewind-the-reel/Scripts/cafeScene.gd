@@ -7,7 +7,7 @@ const TOXIC_TRACK = preload("res://Audio/Music/cafe toxic.wav")
 func _ready() -> void:
 	DayManager.change_time_night()
 	var choice: AudioStream
-	if GameState.toxicity <= -2:
+	if GameState.toxicity <= 1:
 		choice=HEALTHY_TRACK
 	else: choice = TOXIC_TRACK
 		

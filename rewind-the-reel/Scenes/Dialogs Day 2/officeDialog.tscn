@@ -307,7 +307,7 @@ sources/4 = SubResource("TileSetAtlasSource_43f2n")
 
 [node name="Office" type="Node2D" unique_id=780990016]
 script = ExtResource("1_a1jys")
-next_scene = &"uid://cgs18woluiqqj"
+next_scene = &"uid://d1vgb0bmfdom3"
 
 [node name="InternDisplay" parent="." unique_id=572161932 instance=ExtResource("2_6021e")]
 offset_right = 25.0

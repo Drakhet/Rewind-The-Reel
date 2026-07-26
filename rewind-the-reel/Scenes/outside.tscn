@@ -22,6 +22,8 @@ Cafe = &"uid://i6ivhx02c4cl"
 Work = &"uid://bdmcmmfsbs3xn"
 Gym = &"uid://cjyf335ko4l2x"
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Panel" unique_id=308783820]
+
 [node name="MapDay" type="Sprite2D" parent="Panel" unique_id=168320968]
 position = Vector2(320, 177.99998)
 scale = Vector2(1.2905811, 1.6380092)
@@ -58,7 +60,7 @@ theme_override_styles/pressed = ExtResource("6_mf7ev")
 theme_override_styles/hover = ExtResource("6_mf7ev")
 theme_override_styles/disabled = ExtResource("7_8c3xh")
 action_mode = 0
-text = "Girlfriends House
+text = "Girlfriend's House
 "
 icon_alignment = 1
 

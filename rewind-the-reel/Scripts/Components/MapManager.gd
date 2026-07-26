@@ -13,13 +13,31 @@ extends Panel
 @export var Work: StringName = &""
 @export var Gym: StringName = &""
 
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
-func _ready() -> void:
+const DAY_TRACK = preload("res://Audio/Music/map day.wav")
+const NIGHT_TRACK = preload("res://Audio/Music/map night.wav")
+
+
+func _ready() -> void:	
+	var time = DayManager.current_time
+	var day = DayManager.current_day
+	
+	
+	var choice: AudioStream
+	if time == 0:
+		choice = DAY_TRACK
+	else:
+		choice = NIGHT_TRACK
+
+	if audio_stream_player.stream != choice:
+		audio_stream_player.stream = choice
+		audio_stream_player.play()
+
 	# Ovde je za testiranje da se menja vreme
 	#DayManager.change_time_x() # x = day,night
 	#DayManager.change_day_x() # x = 1,2,3
-	var time = DayManager.current_time
-	var day = DayManager.current_day
+
 	
 	if day == 1:
 		if time == 0:

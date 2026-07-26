@@ -16,7 +16,6 @@ var slideshow_active: bool = false
 func _ready() -> void:
 	DayManager.change_day1()
 	DayManager.change_time_day()
-	audio_stream_player.play()
 	GameState.reset_day_toxicity()
 	alarm_off_button.visible = false
 	slideshow_image.visible = false
@@ -37,6 +36,8 @@ func _on_intro_dialog_finished() -> void:
 func _on_alarm_off_pressed() -> void:
 	alarm.stop()
 	alarm_off_button.hide()
+	audio_stream_player.play()
+
 
 	choice_popup.option_selected.connect(_on_morning_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([

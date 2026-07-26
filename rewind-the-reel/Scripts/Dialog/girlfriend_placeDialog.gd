@@ -86,7 +86,7 @@ func _show_dinner_intro(lines: Array[Dictionary]) -> void:
 func _on_dinner_intro_finished() -> void:
 	dialog_box.dialog_finished.connect(_on_phone_moment_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "You have dinner together"},
+		{"speaker": "NARRATOR", "text": "You have dinner together."},
 		{"speaker": "NARRATOR", "text": "Your phone buzzes. Ana is talking about applying for a better job."},
 		{"speaker": "ANA", "text": "So like I was telling you before, I just got this amazing opp-"},
 		{"speaker": "NARRATOR", "text": "You take your phone out."},
