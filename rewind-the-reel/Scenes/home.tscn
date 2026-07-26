@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://brodb8qfh6w7i"]
 
+[ext_resource type="Script" uid="uid://lxv2rjmhqo0u" path="res://Scripts/Global/Global_Home.gd" id="1_iw3j6"]
 [ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="1_uq2cn"]
 [ext_resource type="Texture2D" uid="uid://2o8gsrfqjgdi" path="res://Art/Home/Pod.png" id="3_12ycv"]
 [ext_resource type="Script" uid="uid://bykksslvwq8ia" path="res://Scripts/go_outside.gd" id="3_ibywg"]
@@ -300,6 +301,7 @@ size = Vector2(45, 12)
 [node name="Home" type="Node2D" unique_id=490903998]
 z_index = 1
 y_sort_enabled = true
+script = ExtResource("1_iw3j6")
 metadata/_edit_horizontal_guides_ = [-156.0]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1319562317]
@@ -344,6 +346,7 @@ shape = SubResource("RectangleShape2D_tfs2h")
 debug_color = Color(2.0214916e-06, 0.4884994, 0.57310337, 0.41960785)
 
 [node name="Interactable" parent="Mirror/Mirror" unique_id=1222021520 instance=ExtResource("5_hk3dx")]
+texture_filter = 1
 position = Vector2(-105.00001, 4.9999986)
 scale = Vector2(1.3999997, 1.3999997)
 collision_layer = 2

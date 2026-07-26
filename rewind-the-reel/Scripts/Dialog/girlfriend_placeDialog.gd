@@ -12,6 +12,7 @@ const HEALTHY_TRACK = preload("res://Audio/Music/gf apartment.wav")
 const TOXIC_TRACK = preload("res://Audio/Music/gf apartment toxic.wav")
 
 func _ready() -> void:
+	GlobalHome.set_marker_visible("Mirror", true)
 	var choice: AudioStream
 	if GameState.toxicity <= -2:
 		choice = HEALTHY_TRACK
