@@ -1,7 +1,7 @@
 extends Node2D
 
 var marker_State: Dictionary = {}
-
+var marker_count: int = 0
 func set_marker_visible(id: String, is_visible: bool) -> void:
 	marker_State[id] = is_visible
 

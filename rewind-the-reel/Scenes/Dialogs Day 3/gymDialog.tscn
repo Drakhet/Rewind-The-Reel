@@ -3,19 +3,23 @@
 [ext_resource type="Script" uid="uid://6j4bq3r43xvn" path="res://Scripts/Dialog/gymDialog.gd" id="1_wqqss"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_64ktq"]
 [ext_resource type="PackedScene" uid="uid://bg3ncodtblwc0" path="res://Scenes/Components/CharacterDisplay.tscn" id="2_enout"]
-[ext_resource type="Texture2D" uid="uid://bqx2d511pvnus" path="res://Art/Character/MC Faces/MC NORMAL.png" id="3_eyf3i"]
+[ext_resource type="Script" uid="uid://et8urjf1g5jd" path="res://Scripts/gym_bros.gd" id="2_w4n7d"]
 [ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="3_ll3xw"]
 [ext_resource type="Texture2D" uid="uid://dwy0ys7832di0" path="res://Art/Character/Steve Faces/STEVE NORMAL.png" id="4_2o0w8"]
 [ext_resource type="Texture2D" uid="uid://ke47yxopl23" path="res://Art/Gym/Tatami.png" id="4_73nup"]
 [ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="4_s2ay6"]
+[ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="4_s6ypr"]
 [ext_resource type="PackedScene" uid="uid://doyb27sa58rf4" path="res://Scenes/Components/pause.tscn" id="5_64ktq"]
 [ext_resource type="Texture2D" uid="uid://lvkwoyge0odx" path="res://Art/Gym/Pilates lopta.png" id="5_a51ol"]
 [ext_resource type="Texture2D" uid="uid://cdmp0eafi20cp" path="res://Art/Character/David Faces/DAVID NEUTRAL.png" id="5_s6ypr"]
+[ext_resource type="PackedScene" uid="uid://day6rl2worcl" path="res://Scenes/Components/QuestMarker.tscn" id="5_yrhx0"]
+[ext_resource type="PackedScene" uid="uid://cdgwbq4xyqxy2" path="res://Scenes/Components/interactable.tscn" id="6_m20ih"]
 [ext_resource type="Texture2D" uid="uid://bkehuog6tc6e3" path="res://Art/Gym/Ogledalo.png" id="6_mxoth"]
 [ext_resource type="Texture2D" uid="uid://ojt1scvrvom8" path="res://Art/Gym/Pod.png" id="6_s2ay6"]
 [ext_resource type="Texture2D" uid="uid://wqg10gmgdd3n" path="res://Art/Character/Jane Faces/JANE NEUTRAL.png" id="6_yrhx0"]
 [ext_resource type="Texture2D" uid="uid://e2ye7hi2knut" path="res://Art/Gym/Zid.png" id="7_73nup"]
 [ext_resource type="Texture2D" uid="uid://b1gdiublsyp7o" path="res://Art/Gym/Teg 1.png" id="7_gff3s"]
+[ext_resource type="Script" uid="uid://co7fq0wkj5l4l" path="res://Scriptsgym_girl.gd" id="8_w6aq7"]
 [ext_resource type="Texture2D" uid="uid://dwx1tfen4kktx" path="res://Art/Gym/Rack 1.png" id="8_xsf2a"]
 [ext_resource type="Texture2D" uid="uid://d25njlxqsud4t" path="res://Art/Gym/Rack_2.png" id="9_ghwnh"]
 [ext_resource type="Texture2D" uid="uid://dusb6w762y4ma" path="res://Art/Gym/Plates_1.png" id="9_idqf4"]
@@ -28,6 +32,12 @@
 [ext_resource type="Texture2D" uid="uid://bn16u014f4qnv" path="res://Art/Gym/Mat.png" id="14_qlkje"]
 [ext_resource type="Texture2D" uid="uid://cep5hjt53y4rr" path="res://Art/Gym/Ball.png" id="15_dobnc"]
 [ext_resource type="PackedScene" uid="uid://b18uv5ypjc8p0" path="res://Scenes/Components/FadeOverlay.tscn" id="24_2o0w8"]
+[ext_resource type="Texture2D" uid="uid://bxubyi8gfymdx" path="res://Art/Character/NPC/Andrej Pixel.png" id="31_m20ih"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w4n7d"]
+size = Vector2(34, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjx60"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a51ol"]
 texture = ExtResource("6_s2ay6")
@@ -38,9 +48,11 @@ texture_region_size = Vector2i(32, 32)
 texture = ExtResource("7_73nup")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [sub_resource type="TileSet" id="TileSet_tfs2h"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_a51ol")
 sources/1 = SubResource("TileSetAtlasSource_mxoth")
 
@@ -66,54 +78,66 @@ sources/0 = SubResource("TileSetAtlasSource_xsf2a")
 texture = ExtResource("5_a51ol")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.2183075, -10.304844, 6.09153, -10.101792, 11.980011, -4.111785, 11.776962, 0.55838966, 5.9900055, 6.852974, -1.2183075, 6.7514477, -7.0052643, 0.7614403, -7.0052643, -3.7056828)
 
 [sub_resource type="TileSet" id="TileSet_sjx60"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_o3nmx")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_idqf4"]
 texture = ExtResource("7_gff3s")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.035778, -5.0255146, -3.9607606, -5.053247, -3.9594994, -2.791953, 4.8732224, -2.9950047, 5.076271, -5.0255146, 9.543396, -5.127041, 13.908997, -2.8934784, 14.010521, 0.9644928, 9.949501, 2.9950027, 5.177803, 2.8934784, 4.9747467, 0.050762177, -3.9594994, 0.050762177, -3.9594994, 3.2995796, -9.238827, 3.1980534, -12.893745, 0.7614403, -12.893745, -2.791953)
 
 [sub_resource type="TileSet" id="TileSet_fte36"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_idqf4")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s4f4x"]
 texture = ExtResource("8_xsf2a")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.142296, -14.065857, 7.0022125, -13.94301, 8.107826, 16, -7.00222, 16)
 
 [sub_resource type="TileSet" id="TileSet_s4f4x"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_s4f4x")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g4ml5"]
 texture = ExtResource("9_ghwnh")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.8966064, -14.065857, 7.0022125, -13.94301, 7.9849854, 16, -7.370758, 16)
 
 [sub_resource type="TileSet" id="TileSet_k4tbi"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_g4ml5")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_824m5"]
 texture = ExtResource("10_enout")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.0915375, -7.259077, -0.91373444, -11.117048, 3.045761, -11.117048, 8.223564, -6.6499233, 7.918991, -3.2995806, 2.9442368, 1.1675434, -1.1167831, 1.0660172, -5.888485, -3.2995806)
 
 [sub_resource type="TileSet" id="TileSet_246ln"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_824m5")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eyf3i"]
 texture = ExtResource("11_cjogx")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.7198486, -11.2404, 2.7026062, -11.2404, 7.862137, -7.4321775, 7.862137, 5.7123356, 3.80822, 10.1347885, -1.5970001, 10.011944, -6.2651443, 5.3437977, -6.2651443, -6.940794)
 
 [sub_resource type="TileSet" id="TileSet_kjrbh"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_eyf3i")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ppv4s"]
@@ -131,36 +155,44 @@ sources/0 = SubResource("TileSetAtlasSource_ppv4s")
 texture = ExtResource("10_idqf4")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.898827, -8.906328, 12.038895, -8.660636, 11.916054, 7.923563, -13.0216675, 8.046408)
 
 [sub_resource type="TileSet" id="TileSet_wh8c7"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_u77x6")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qlkje"]
 texture = ExtResource("11_s4f4x")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.254082, -6.142296, -5.888485, -6.0407705, -5.888485, -2.9950047, 7.0052567, -2.8934784, 7.0052567, -5.939245, 10.863228, -6.142296, 14.112045, -2.8934784, 14.112045, -0.2538147, 11.167809, 3.807207, 6.9037323, 3.9087334, 6.9037323, -0.15228844, -5.888485, -0.050764084, -5.888485, 3.807207, -9.644928, 3.9087334, -12.995274, -0.5583916, -12.995274, -3.09653)
 
 [sub_resource type="TileSet" id="TileSet_syxsr"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_qlkje")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dobnc"]
 texture = ExtResource("12_ppv4s")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.888485, -16, 4.5686493, -16, 10.254074, -7.6651793, 9.847977, -3.09653, 9.238823, 4.0102577, 7.8174667, 16, 4.9747467, 16, 5.076271, 2.6904259, -6.193062, 2.8934784, -6.0915375, 16, -8.93425, 16, -10.051033, 3.807207, -11.066288, -3.2995806, -10.863235, -7.7667046)
 
 [sub_resource type="TileSet" id="TileSet_dobnc"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_dobnc")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_npt2d"]
 texture = ExtResource("13_u77x6")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.8174706, 5.837719, -4.162552, -0.050764084, -4.162552, -2.6904278, -8.020523, -6.4468727, -7.8174706, -12.741457, -4.6701775, -16, 7.0052567, -16, 9.949501, -12.944508, 9.949501, -6.142296, 4.9747467, -2.1828003, 5.076271, -0.050764084, 10.15255, 6.3453465, 9.746452, 16, 5.2793274, 16, 5.2793274, 2.385849, 2.335083, -0.5583916, -0.71068573, -0.5583916, -3.3890707, 2.3423107, -3.5533981, 16, -7.8174706, 16)
 
 [sub_resource type="TileSet" id="TileSet_ewops"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_npt2d")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2tkp1"]
@@ -176,47 +208,92 @@ sources/0 = SubResource("TileSetAtlasSource_2tkp1")
 texture = ExtResource("15_dobnc")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.2335663, -9.086536, 3.045761, -8.985011, 8.12204, -4.9239893, 8.020515, 1.0660172, 2.9442368, 4.822462, -2.132042, 5.0255146, -6.90374, 0.86296654, -7.0052643, -4.7209387)
 
 [sub_resource type="TileSet" id="TileSet_y8ro8"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ghwnh")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tfs2h"]
+radius = 225.0
+height = 650.0
 
 [node name="Gym" type="Node2D" unique_id=780990016]
 script = ExtResource("1_wqqss")
 next_scene = &"uid://o3vlburq6s8q"
 
-[node name="MarkDisplay" parent="." unique_id=572161932 instance=ExtResource("2_enout")]
-offset_left = -35.0
-offset_right = -10.0
-offset_bottom = 25.0
-texture = ExtResource("3_eyf3i")
+[node name="GymBros" type="StaticBody2D" parent="." unique_id=1053594678]
+position = Vector2(-31, -1)
+script = ExtResource("2_w4n7d")
+next_scene = &"uid://o3vlburq6s8q"
 
-[node name="SteveDisplay" parent="." unique_id=1870358577 instance=ExtResource("2_enout")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GymBros" unique_id=28197981]
+z_index = 5
+position = Vector2(-73, 20)
+shape = SubResource("RectangleShape2D_w4n7d")
+
+[node name="SteveDisplay" parent="GymBros" unique_id=1870358577 instance=ExtResource("2_enout")]
+z_index = 1
 offset_left = -76.0
-offset_top = 5.0
-offset_right = -51.0
+offset_top = 4.0
+offset_right = -50.0
 offset_bottom = 30.0
 texture = ExtResource("4_2o0w8")
 
-[node name="DavidDisplay" parent="." unique_id=1481406398 instance=ExtResource("2_enout")]
+[node name="DavidDisplay" parent="GymBros" unique_id=1481406398 instance=ExtResource("2_enout")]
+z_index = 1
 offset_left = -96.0
-offset_top = 2.0
-offset_right = -71.0
+offset_top = 1.0
+offset_right = -70.0
 offset_bottom = 27.0
 texture = ExtResource("5_s6ypr")
 
-[node name="JaneDisplay" parent="." unique_id=1206756752 instance=ExtResource("2_enout")]
-offset_left = 60.0
-offset_top = -4.0
-offset_right = 85.0
-offset_bottom = 21.0
+[node name="QuestMarker" parent="GymBros" unique_id=1748552300 instance=ExtResource("5_yrhx0")]
+z_index = 100
+position = Vector2(-72, -7)
+
+[node name="Interactable" parent="GymBros" unique_id=1778192762 instance=ExtResource("6_m20ih")]
+z_index = 5
+position = Vector2(-74, 26)
+collision_layer = 2
+collision_mask = 2
+interact_name = "[E]"
+
+[node name="GymGirl" type="StaticBody2D" parent="." unique_id=1467334840]
+position = Vector2(63, 3)
+script = ExtResource("8_w6aq7")
+next_scene = &"uid://o3vlburq6s8q"
+
+[node name="JaneDisplay" parent="GymGirl" unique_id=1206756752 instance=ExtResource("2_enout")]
+z_index = 1
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 25.0
+offset_bottom = 25.0
 texture = ExtResource("6_yrhx0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GymGirl" unique_id=1654761880]
+shape = SubResource("RectangleShape2D_sjx60")
+disabled = true
+
+[node name="Interactable2" parent="GymGirl" unique_id=1692059053 instance=ExtResource("6_m20ih")]
+z_index = 5
+position = Vector2(11, 16)
+collision_layer = 2
+collision_mask = 2
+interact_name = "[E]"
+
+[node name="QuestMarker2" parent="GymGirl" unique_id=752993768 instance=ExtResource("5_yrhx0")]
+visible = false
+z_index = 100
+position = Vector2(11, -12)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=280696287]
 
 [node name="Background_Tiles" type="TileMapLayer" parent="." unique_id=1253406252]
-position = Vector2(0, 17)
-tile_map_data = PackedByteArray("AAD8////AAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAACAP3/AQAAAAAAAAABAP3/AQAAAAAAAAAAAP3/AQAAAAAAAAD///3/AQAAAAAAAAD+//3/AQAAAAAAAAD9//3/AQAAAAAAAAD8//3/AQAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAP//AAAAAAAAAAADAAEAAAAAAAAAAAACAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD+////AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAA=")
+position = Vector2(0, 11)
+tile_map_data = PackedByteArray("AAD8////AAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAACAP3/AQAAAAAAAAABAP3/AQAAAAAAAAAAAP3/AQAAAAAAAAD///3/AQAAAAAAAAD+//3/AQAAAAAAAAD9//3/AQAAAAAAAAD8//3/AQAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAP//AAAAAAAAAAADAAEAAAAAAAAAAAACAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD+////AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD7//7/AQAAAAAAAAD7////AQAAAAAAAAD7/wAAAQAAAAAAAAD7/wEAAQAAAAAAAAD7/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAAAAQAAAAAAAAAEAP//AQAAAAAAAAAEAP7/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_tfs2h")
 
 [node name="Tatami" type="TileMapLayer" parent="Background_Tiles" unique_id=1180617400]
@@ -268,7 +345,7 @@ tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_l7xin")
 
 [node name="Mini_Rack" type="TileMapLayer" parent="Background_Tiles" unique_id=1680337534]
-position = Vector2(-8, -32)
+position = Vector2(0, -21)
 scale = Vector2(1.3, 1.3)
 tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_wh8c7")
@@ -293,18 +370,23 @@ tile_map_data = PackedByteArray("AAD9//7/AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_ewops")
 
 [node name="Mat" type="TileMapLayer" parent="Background_Tiles" unique_id=1884278060]
-position = Vector2(82, 1.1920929e-07)
+position = Vector2(79, 4)
 scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAD9/wAAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_gwfa0")
 
 [node name="Ball" type="TileMapLayer" parent="Background_Tiles" unique_id=1701998048]
-position = Vector2(2, 18)
+position = Vector2(0, 30)
 tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_y8ro8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
-zoom = Vector2(6, 6)
+zoom = Vector2(5, 5)
+
+[node name="Player" parent="." unique_id=647053526 instance=ExtResource("4_s6ypr")]
+z_index = 2
+position = Vector2(-36, 42)
+scale = Vector2(0.9, 0.9)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1242918456]
 
@@ -323,3 +405,15 @@ offset_bottom = 80.0
 [node name="Pause" parent="UI" unique_id=2129747993 instance=ExtResource("5_64ktq")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1450521652]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1540071761]
+z_index = 1
+position = Vector2(19, -12)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("31_m20ih")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=274606526]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=97683107]
+z_index = 10
+shape = SubResource("CapsuleShape2D_tfs2h")

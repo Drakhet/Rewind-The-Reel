@@ -1,0 +1,85 @@
+extends StaticBody2D
+@export var marker_id: String = "GymBros"
+@export var next_scene: StringName = &""
+@onready var steve_display: CharacterDisplay = $SteveDisplay
+@onready var david_display: CharacterDisplay = $DavidDisplay
+@onready var quest_marker: QuestMarker = $QuestMarker
+@onready var interactable: Area2D = $Interactable
+@onready var jane_display: CharacterDisplay = $"../GymGirl/JaneDisplay"
+@onready var interactable_2: Area2D = $"../GymGirl/Interactable2"
+@onready var quest_marker_2: QuestMarker = $"../GymGirl/QuestMarker2"
+@onready var choice_popup: ChoicePopup = $"../UI/ChoicePopup"
+@onready var choice_button: ButtonEffectsTexture = $"../UI/ChoicePopup/ChoiceButton"
+@onready var dialog_box: DialogBox = $"../UI/DialogBox"
+@onready var pause: Control = $"../UI/Pause"
+@onready var fade_overlay: FadeOverlay = $"../UI/FadeOverlay"
+
+
+func _ready() -> void:
+	var visible = GlobalHome.is_marker_visible(marker_id, true)
+	quest_marker.visible = visible
+	if visible:
+		quest_marker._start_bobbing()
+	interactable.interact = _on_interact
+	
+func _on_interact():
+	quest_marker.tween.kill()
+	quest_marker.visible = false
+	GlobalHome.set_marker_visible(marker_id, false)
+	interactable.is_interactable = false
+	GlobalHome.marker_count+=1
+	
+	steve_display.setup("STEVE", "normal")
+	david_display.setup("DAVID", "normal")
+
+	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
+	dialog_box.show_dialog([
+		{"speaker": "NARRATOR", "text": "You're at the gym, doing an exercise on a machine."},
+		{"speaker": "NARRATOR", "text": "Two guys are talking next to you."},
+		{"speaker": "STEVE", "text": "She cries about everything, man. I have to manage every word."},
+		{"speaker": "STEVE", "text": "It's exhausting. I'm always the bad guy."},
+		{"speaker": "STEVE", "text": "It's not my job to do the dishes. I'm not a woman."}
+	])
+
+func _on_intro_finished() -> void:
+	choice_popup.option_selected.connect(_on_gym_talk_choice_made, CONNECT_ONE_SHOT)
+	choice_popup.show_choices([
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Sorry for jumping in, but did you try talking to her? Do you eat the food off those dishes?"},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Give them a look, but don't say anything."},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Mine's crazy too. Say one honest thing and suddenly you're the problem."}
+	])
+
+func _on_gym_talk_choice_made(option_id: String) -> void:
+	match option_id:
+		"A":
+			GameState.modify_toxicity(-2)
+			david_display.set_expression("smirk")
+			steve_display.set_expression("embarassed")
+			await fade_overlay.quick_fade()
+			_show_talk_result([
+				{"speaker": "NARRATOR", "text": "David shrugs. Johan looks embarrassed and leaves."}
+			])
+		"B":
+			GameState.modify_toxicity(1)
+			await fade_overlay.quick_fade()
+			_show_talk_result([
+				{"speaker": "NARRATOR", "text": "They keep talking. The conversation gets worse."}
+			])
+		"C":
+			GameState.modify_toxicity(2)
+			steve_display.set_expression("smirk")
+			await fade_overlay.quick_fade()
+			_show_talk_result([
+				{"speaker": "NARRATOR", "text": "Johan grins. Fist bump."},
+				{"speaker": "NARRATOR", "text": "You join in, badmouthing Ana."}
+			])
+
+func _show_talk_result(lines: Array[Dictionary]) -> void:
+	dialog_box.dialog_finished.connect(_on_talk_result_finished, CONNECT_ONE_SHOT)
+	dialog_box.show_dialog(lines)
+
+func _on_talk_result_finished() -> void:
+	steve_display.visible = false
+	david_display.visible = false
+	if GlobalHome.marker_count == 2:
+		SceneLoader.load_scene(next_scene)
