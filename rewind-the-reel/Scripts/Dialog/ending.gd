@@ -6,6 +6,7 @@ extends Node2D
 @onready var yes_button: TextureButton = $UI/RewindPopup/YesButton
 @onready var no_button: TextureButton = $UI/RewindPopup/NoButton
 @onready var rewind_popup: Control = $UI/RewindPopup
+@export var first_scene: StringName = &""
 
 func _ready() -> void:
 	portrait.texture = load(_get_portrait_path())
@@ -58,7 +59,7 @@ func _on_ending_finished() -> void:
 	
 func _on_yes_pressed() -> void:
 	GameState.reset_game()
-	get_tree().change_scene_to_file("res://Scenes/Dialogs Day 1/morning_day1Dialog.tscn")
+	SceneLoader.load_scene(first_scene)
 
 func _on_no_pressed() -> void:
 	get_tree().quit()

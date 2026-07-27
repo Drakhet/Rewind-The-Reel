@@ -78,7 +78,7 @@ func _on_morning_choice_made(option_id: String) -> void:
 func _start_slideshow() -> void:
 	slides.clear()
 	for i in range(1, 5):
-		slides.append(load("res://Art/Slide Shows/Day3/%d.png" % i))
+		slides.append(load("res://Art/Slide Shows/Day3/%d.png" %i))
 
 	current_slide = 0
 	slideshow_active = true

@@ -16,8 +16,8 @@ script = ExtResource("1_futv4")
 metadata/_custom_type_script = "uid://c20lkdx8lt5ny"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=742230222]
-modulate = Color(1, 1, 1, 0.50600004)
-position = Vector2(638.00006, 79.99999)
+modulate = Color(1, 1, 1, 0.8235294)
+position = Vector2(640, 78.99999)
 scale = Vector2(2.2758038, 1.0663717)
 texture = ExtResource("2_58110")
 
@@ -40,8 +40,9 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
+offset_left = -114.0
+offset_right = -34.0
+offset_bottom = 80.0
 grow_horizontal = 0
 expand_mode = 1
 stretch_mode = 5

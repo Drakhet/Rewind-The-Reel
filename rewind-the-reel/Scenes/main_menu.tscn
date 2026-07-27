@@ -280,7 +280,7 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("2_cp0ys")
 theme_override_styles/hover = ExtResource("4_opfnp")
 action_mode = 0
-text = "Options
+text = "Option?
 "
 script = ExtResource("3_n45e2")
 
@@ -358,7 +358,7 @@ grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 32
-text = "Options"
+text = "Option..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
