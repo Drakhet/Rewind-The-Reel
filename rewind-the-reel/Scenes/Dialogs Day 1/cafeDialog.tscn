@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://dvmfn7u845pvo" path="res://Art/Cafe/Kafa 2.png" id="19_jtoeg"]
 [ext_resource type="Texture2D" uid="uid://da182sduaf22c" path="res://Art/Cafe/Kafa 3.png" id="20_0oabq"]
 [ext_resource type="Texture2D" uid="uid://b0kmrja7qo8qw" path="res://Art/Cafe/Kafa 4.png" id="21_jtoeg"]
+[ext_resource type="Texture2D" uid="uid://b7f4pj66fq8m6" path="res://Art/chat bubble.png" id="22_0oabq"]
 [ext_resource type="Texture2D" uid="uid://tk2uvgswhavd" path="res://Art/Character/NPC/Stefan Pixel.png" id="24_l80n5"]
 [ext_resource type="FontFile" uid="uid://8mii3uakn7g6" path="res://Art/Font/Ithaca-LVB75.ttf" id="30_ffgpd"]
 
@@ -217,7 +218,7 @@ sources/1 = SubResource("TileSetAtlasSource_0oabq")
 texture = ExtResource("5_aahv7")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.376812, -5.244088, 7.131962, -5.160183, 7.0052567, 11.827724, -6.193062, 12.030777)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.376812, -5.244088, 7.131962, -5.160183, 7.0052567, 11.827724, -16, 16)
 
 [sub_resource type="TileSet" id="TileSet_fs0gr"]
 tile_size = Vector2i(32, 32)
@@ -538,6 +539,22 @@ position = Vector2(-12, 0)
 tile_map_data = PackedByteArray("AAD//wYAAAAAAAAAAAAAAAcAAgAAAAAAAAD+/wcAAgAAAAAAABDs/wYAAQAAAAAAAADp/wYAAwAAAAAAAAA=")
 tile_set = SubResource("TileSet_0oabq")
 
+[node name="ChatBubble" type="Sprite2D" parent="Background_Tiles/Coffee/Coffee 2" unique_id=1128459771]
+position = Vector2(-96, 172)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("22_0oabq")
+
+[node name="ChatBubble" type="Sprite2D" parent="Background_Tiles/Coffee" unique_id=25015109]
+position = Vector2(108, 176)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("22_0oabq")
+
+[node name="ChatBubble2" type="Sprite2D" parent="Background_Tiles/Coffee" unique_id=1977112048]
+position = Vector2(-48, 92)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("22_0oabq")
+flip_h = true
+
 [node name="Menu" type="TileMapLayer" parent="." unique_id=2132116097]
 texture_filter = 1
 position = Vector2(72, 35)
@@ -634,9 +651,10 @@ texture = ExtResource("24_l80n5")
 
 [node name="Dialogue" type="Sprite2D" parent="." unique_id=153181642]
 z_index = 100
-position = Vector2(-89, -3)
+position = Vector2(-98, -1)
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("12_mxwfr")
+flip_h = true
 
 [node name="Label" type="Label" parent="Dialogue" unique_id=353952713]
 z_index = 101
@@ -652,10 +670,10 @@ horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="Dialogue" unique_id=53514289]
 z_index = 101
-offset_left = -2550.0
-offset_top = -100.0
-offset_right = -1750.0
-offset_bottom = 1267.0
+offset_left = -2150.0
+offset_top = -200.0
+offset_right = -1350.0
+offset_bottom = 1167.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("30_ffgpd")
 theme_override_font_sizes/font_size = 400

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Rewind The Reel"
-run/main_scene="uid://ddynuskahvp6n"
+run/main_scene="uid://ciwjexj53r6hj"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
