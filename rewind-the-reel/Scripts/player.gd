@@ -9,6 +9,10 @@ func _physics_process(delta):
 	velocity = direction * speed
 	move_and_slide()
 
+	if speed == 0:
+		direction.x = 0
+		direction.y = 0
+		
 	if direction == Vector2.ZERO:
 		animated_sprite.play("Idle")
 		return

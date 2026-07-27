@@ -4,17 +4,28 @@ extends Area2D
 @onready var choice_popup: ChoicePopup = $UI/ChoicePopup
 @onready var fade_overlay: FadeOverlay = $UI/FadeOverlay
 @export var next_scene: StringName = "&"
-
-@onready var yelena: TileMapLayer = $"../Background_Tiles/Chair_Left/Yelena"
-@onready var sara: TileMapLayer = $"../Background_Tiles/Sara"
+@export var marker_id: String = "Chair"
+@onready var player: CharacterBody2D = $"../Player"
+@onready var sara: TileMapLayer = $"../Background_Tiles/Table/Sara"
+@onready var yelena: TileMapLayer = $"../Background_Tiles/Table/Chair_Left/Yelena"
+@onready var quest_marker: QuestMarker = $QuestMarker
+@onready var interactable: Area2D = $Interactable
 
 func _ready():
 	DayManager.change_time_night()
-	body_entered.connect(_on_body_entered)
-
-func _on_body_entered(player):
+	var visible = GlobalHome.is_marker_visible(marker_id, true)
+	quest_marker.visible = visible
+	if visible:
+		quest_marker._start_bobbing()
+	interactable.interact = _on_interact
+	
+func _on_interact():
 	player.speed = 0
-
+	quest_marker.tween.kill()
+	quest_marker.visible = false
+	GlobalHome.set_marker_visible(marker_id, false)
+	interactable.is_interactable = false
+	
 	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "You stop for coffee in the morning"},
