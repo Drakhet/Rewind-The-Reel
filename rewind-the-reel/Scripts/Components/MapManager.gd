@@ -41,6 +41,7 @@ func _ready() -> void:
 	
 	if day == 1:
 		if time == 0:
+			home_button.disabled = true
 			map_day.visible = true
 			map_night.visible = false
 			cafe_button.disabled = false
@@ -48,6 +49,7 @@ func _ready() -> void:
 			work_button.disabled = true
 			gym_button.disabled = true
 		else:
+			home_button.disabled = true
 			map_day.visible = false
 			map_night.visible = true
 			cafe_button.disabled = true
@@ -56,6 +58,7 @@ func _ready() -> void:
 			girlfriends_house_button.disabled = false
 	if day == 2:
 		if time == 0:
+			home_button.disabled = true
 			map_day.visible = true
 			map_night.visible = false
 			girlfriends_house_button.disabled = true
@@ -63,6 +66,7 @@ func _ready() -> void:
 			work_button.disabled = false
 			gym_button.disabled = true
 		else:
+			home_button.disabled = false
 			map_day.visible = false
 			map_night.visible = true
 			cafe_button.disabled = true
@@ -71,6 +75,7 @@ func _ready() -> void:
 			girlfriends_house_button.disabled = true
 	if day == 3:
 		if time == 0:
+			home_button.disabled = true
 			map_day.visible = true
 			map_night.visible = false
 			girlfriends_house_button.disabled = true
@@ -78,6 +83,7 @@ func _ready() -> void:
 			work_button.disabled = true
 			gym_button.disabled = false
 		else:
+			home_button.disabled = false
 			map_day.visible = false
 			map_night.visible = true
 			cafe_button.disabled = true
