@@ -88,7 +88,7 @@ func _advance_slideshow() -> void:
 			{"speaker": "NARRATOR", "text": "You scroll through videos, minutes seem to pass without you realising it..."},
 			{"speaker": "NARRATOR", "text": "Videos about confidence. About not being available. About being the prize."},
 			{"speaker": "NARRATOR", "text": "High value men don't arrange their life for anyone."},
-			{"speaker": "NARRATOR", "text": "It's already been an hour and you have to rush to work, no morning coffee or breakfast"},
+			{"speaker": "NARRATOR", "text": "It's already been an hour and you have to rush to work, no morning coffee or breakfast."},
 			{"speaker": "NARRATOR", "text": "Your girlfriend's text sits there, unanswered."},
 			{"speaker": "ANA", "text": "Hello?"}
 		])

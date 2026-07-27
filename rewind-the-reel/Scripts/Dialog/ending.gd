@@ -24,13 +24,13 @@ func _get_portrait_path() -> String:
 func _get_ending_lines() -> Array[Dictionary]:
 	if GameState.toxicity <= -4:
 		return [
-			{"speaker": "NARRATOR", "text": "In your pajamas, you look in the mirror."},
+			{"speaker": "NARRATOR", "text": "At your home, you look in the mirror."},
 			{"speaker": "NARRATOR", "text": "Smiling. Content."},
 			{"speaker": "NARRATOR", "text": "You had the chance to rewind the reel. You took it."}
 		]
 	elif GameState.toxicity <= 4:
 		return [
-			{"speaker": "NARRATOR", "text": "In your pajamas, you look in the mirror."},
+			{"speaker": "NARRATOR", "text": "At your home, you look in the mirror."},
 			{"speaker": "NARRATOR", "text": "Disheveled. Scared."},
 			{"speaker": "NARRATOR", "text": "You had the chance to rewind the reel. You almost took it."}
 		]

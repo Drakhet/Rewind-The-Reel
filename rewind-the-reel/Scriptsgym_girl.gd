@@ -68,13 +68,13 @@ func _show_girl_result(lines: Array[Dictionary]) -> void:
 
 func _on_call_intro_finished() -> void:
 	jane_display.visible = false
-
-	dialog_box.dialog_finished.connect(_on_call_dialog_finished, CONNECT_ONE_SHOT)
-	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "You're done for the day. You go home."},
-		{"speaker": "NARRATOR", "text": "Ana calls."},
-		{"speaker": "ANA", "text": "Can we talk? I think something has been off for a few days and I just want to talk to you."}
-	])
+	if GlobalHome.marker_count == 2:
+		dialog_box.dialog_finished.connect(_on_call_dialog_finished, CONNECT_ONE_SHOT)
+		dialog_box.show_dialog([
+			{"speaker": "NARRATOR", "text": "You're done for the day. You go home."},
+			{"speaker": "NARRATOR", "text": "Ana calls."},
+			{"speaker": "ANA", "text": "Can we talk? I think something has been off for a few days and I just want to talk to you."}
+		])
 
 func _on_call_dialog_finished() -> void:
 	choice_popup.option_selected.connect(_on_call_choice_made, CONNECT_ONE_SHOT)

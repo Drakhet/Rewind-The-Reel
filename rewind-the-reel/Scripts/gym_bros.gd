@@ -73,13 +73,61 @@ func _on_gym_talk_choice_made(option_id: String) -> void:
 				{"speaker": "NARRATOR", "text": "Johan grins. Fist bump."},
 				{"speaker": "NARRATOR", "text": "You join in, badmouthing Ana."}
 			])
+	if GlobalHome.marker_count == 2:
+		dialog_box.dialog_finished.connect(_on_call_dialog_finished, CONNECT_ONE_SHOT)
+		dialog_box.show_dialog([
+			{"speaker": "NARRATOR", "text": "You're done for the day. You're about to head home when..."},
+			{"speaker": "NARRATOR", "text": "Ana calls."},
+			{"speaker": "ANA", "text": "Can we talk? I think something has been off for a few days and I just want to talk to you."}
+		])
+func _on_call_dialog_finished() -> void:
+	choice_popup.option_selected.connect(_on_call_choice_made, CONNECT_ONE_SHOT)
+	choice_popup.show_choices([
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "\"You're not imagining it. It's been a tiring week. I want to talk about it.\""},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "\"I hear you. I've had a rough week. I need to think.\""},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "\"Honestly, you've been off too. I don't know what you want from me.\""}
+	])
+
+func _on_call_choice_made(option_id: String) -> void:
+	match option_id:
+		"A":
+			GameState.modify_toxicity(-2)
+			await fade_overlay.quick_fade()
+			_show_call_result([
+				{"speaker": "NARRATOR", "text": "The mood shifts. Ana sounds better."}
+			])
+		"B":
+			GameState.modify_toxicity(-1)
+			await fade_overlay.quick_fade()
+			_show_call_result([
+				{"speaker": "ANA", "text": "Okay. Talk to you tomorrow."}
+			])
+		"C":
+			GameState.modify_toxicity(2)
+			await fade_overlay.quick_fade()
+			_show_call_result([
+				{"speaker": "NARRATOR", "text": "There is a pause"},
+				{"speaker": "NARRATOR", "text": "."},
+				{"speaker": "NARRATOR", "text": ".."},
+				{"speaker": "NARRATOR", "text": "..."},
+				{"speaker": "ANA", "text": "Okay."},
+				{"speaker": "NARRATOR", "text": "She hangs up."}
+			])
+
 
 func _show_talk_result(lines: Array[Dictionary]) -> void:
 	dialog_box.dialog_finished.connect(_on_talk_result_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(lines)
 
+
+func _show_call_result(lines: Array[Dictionary]) -> void:
+	dialog_box.dialog_finished.connect(_on_scene_finished, CONNECT_ONE_SHOT)
+	dialog_box.show_dialog(lines)
+
 func _on_talk_result_finished() -> void:
 	steve_display.visible = false
 	david_display.visible = false
+
+func _on_scene_finished() -> void:
 	if GlobalHome.marker_count == 2:
 		SceneLoader.load_scene(next_scene)

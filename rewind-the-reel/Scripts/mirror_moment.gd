@@ -17,7 +17,7 @@ func _get_portrait_path() -> String:
 	elif GameState.day_toxicity >= 2:
 		return "res://Art/Character/MC Faces/MC BLANK.png"
 	else:
-		return "res://Art/Character/MC Faces/MC NORMAL.png"
+		return "res://Art/Character/MC Faces/MC SMILING.png"
 
 
 
@@ -28,13 +28,21 @@ func _get_mirror_lines() -> Array[Dictionary]:
 			{"speaker": "NARRATOR", "text": "The mirror catches your reflection."},
 			{"speaker": "NARRATOR", "text": "There's anger in your eyes that you didn't see before."}
 		]
-	else:
+	elif GameState.day_toxicity >= 2:
 		return [
 			{"speaker": "NARRATOR", "text": "You get up. You get dressed."},
 			{"speaker": "NARRATOR", "text": "The mirror catches your reflection for a second."},
 			{"speaker": "NARRATOR", "text": "."},
 			{"speaker": "NARRATOR", "text": ".."},
-			{"speaker": "NARRATOR", "text": "..."}
+			{"speaker": "NARRATOR", "text": "..."},
+			{"speaker": "NARRATOR", "text": "You feel unmotivated."}
+
+		]
+	else:
+		return [
+			{"speaker": "NARRATOR", "text": "You get up. You get dressed."},
+			{"speaker": "NARRATOR", "text": "The mirror catches your reflection for a second."},
+			{"speaker": "NARRATOR", "text": "You feel good about yourself, today is going to be a good day."}
 		]
 
 func _on_finished() -> void:
