@@ -23,8 +23,9 @@ func _ready() -> void:
 	dialog_box.dialog_finished.connect(_on_intro_dialog_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "7:14 AM. The alarm goes off."},
-		{"speaker": "NARRATOR", "text": "The room is a mess. Clothes on the floor, gym bag by the door, a half read book on the nightstand."},
-		{"speaker": "NARRATOR", "text": "You take the phone into your hands."}
+		{"speaker": "NARRATOR", "text": "The room is a mess. Clothes on the floor, a half read book on the nightstand."},
+		{"speaker": "NARRATOR", "text": "You take the phone into your hands."},
+		{"speaker": "ANA", "text": "A few of my friends and me are at the cafe, You should join us."}
 	])
 
 	alarm.play()
@@ -58,7 +59,7 @@ func _on_morning_choice_made(option_id: String) -> void:
 			GameState.modify_toxicity(1)
 			_show_result_dialog([
 				{"speaker": "NARRATOR", "text": "You check the text, you send a like and scroll for a short while."},
-				{"speaker": "NARRATOR", "text": "Five minutes pass. Just your average morning."}
+				{"speaker": "NARRATOR", "text": "Five minutes pass. Just your average morning."},
 			])
 		"C":
 			GameState.modify_toxicity(2)
@@ -88,9 +89,10 @@ func _advance_slideshow() -> void:
 			{"speaker": "NARRATOR", "text": "You scroll through videos, minutes seem to pass without you realising it..."},
 			{"speaker": "NARRATOR", "text": "Videos about confidence. About not being available. About being the prize."},
 			{"speaker": "NARRATOR", "text": "High value men don't arrange their life for anyone."},
-			{"speaker": "NARRATOR", "text": "It's already been an hour and you have to rush to work, no morning coffee or breakfast."},
+			{"speaker": "NARRATOR", "text": "You ended up scrolling for an hour."},
 			{"speaker": "NARRATOR", "text": "Your girlfriend's text sits there, unanswered."},
-			{"speaker": "ANA", "text": "Hello?"}
+			{"speaker": "ANA", "text": "Hello?"},
+			{"speaker": "ANA", "text": "Hello? Are you coming to the Cafe?"}
 		])
 	else:
 		slideshow_image.texture = slides[current_slide]

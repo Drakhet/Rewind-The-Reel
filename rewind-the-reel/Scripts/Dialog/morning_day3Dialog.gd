@@ -98,7 +98,6 @@ func _advance_slideshow() -> void:
 		_show_result_dialog([
 				{"speaker": "NARRATOR", "text": "An hour flies by."},
 				{"speaker": "NARRATOR", "text": "She's been 'busy' for three days. That's a test. Don't chase."},
-				{"speaker": "NARRATOR", "text": "The gym is the only relationship that never lets you down."},
 				{"speaker": "NARRATOR", "text": "Women are so performative at the gym, taking pictures and not having proper form."},
 				{"speaker": "NARRATOR", "text": "Instead of going to the gym, women should go to the kitchen."},
 				{"speaker": "NARRATOR", "text": "You close the app. You never texted Ana."}

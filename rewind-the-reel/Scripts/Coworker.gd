@@ -16,6 +16,7 @@ extends StaticBody2D
 var intern_choice_was_toxic: bool = false
 func _ready() -> void:
 	intern_display.setup("INTERN", "sad")
+	GlobalHome.set_marker_visible("Mirror", true)
 	var visible = GlobalHome.is_marker_visible(marker_id, true)
 	quest_marker.visible = true
 	if visible:
@@ -31,9 +32,6 @@ func _on_interact():
 		quest_marker.visible = false
 		dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 		dialog_box.show_dialog([
-			{"speaker": "NARRATOR", "text": "The new intern made a mistake and no one had caught it."},
-			{"speaker": "NARRATOR", "text": "Now the client is angry. Everyone saw the correction email."},
-			{"speaker": "NARRATOR", "text": "The intern is at his desk, staring at the screen, teary eyed."},
 			{"speaker": "NARRATOR", "text": "You walk past him."}
 		])
 
@@ -42,7 +40,7 @@ func _on_intro_finished() -> void:
 	choice_popup.show_choices([
 		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Give him friendly advice. Encourage and reassure him."},
 		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Nod at him and walk past."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "\"You're useless. A mistake like this should get you fired!\""}
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "You're useless. A mistake like this should get you fired!"}
 	])
 
 func _on_intern_choice_made(option_id: String) -> void:
@@ -127,7 +125,7 @@ func _show_chat_result(lines: Array[Dictionary]) -> void:
 func _on_chat_result_finished() -> void:
 	dialog_box.dialog_finished.connect(_on_end_of_day_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "The day is over. You're going home."},
+		{"speaker": "NARRATOR", "text": "The day is over. You're packing up."},
 		{"speaker": "NARRATOR", "text": "Just before heading out you get a text from Ana."},
 		{"speaker": "ANA", "text": "How was your day?"}
 	])

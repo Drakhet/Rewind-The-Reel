@@ -88,7 +88,7 @@ func _on_morning_choice_made(option_id: String) -> void:
 			if GameState.toxicity + 2 > 2:
 				_show_result_dialog([
 					{"speaker": "NARRATOR", "text": "You put the phone down and got ready for work."},
-					{"speaker": "NARRATOR", "text": "You arrive early. No message to reply to, but at least you're not late."}
+					{"speaker": "NARRATOR", "text": "No message to reply to, but at least you won't be late for work."}
 				])
 			else:
 				_show_result_dialog([
@@ -102,12 +102,12 @@ func _on_morning_choice_made(option_id: String) -> void:
 			if GameState.toxicity - 1 > 2:
 				_show_result_dialog([
 					{"speaker": "NARRATOR", "text": "You scroll for 15 minutes before getting up."},
-					{"speaker": "NARRATOR", "text": "You're on autopilot. You arrive on time."}
+					{"speaker": "NARRATOR", "text": "You're on autopilot. You head to work on time."}
 				])
 			else:
 				_show_result_dialog([
 					{"speaker": "NARRATOR", "text": "You reply with a simple 'morning'. You scroll for 15 minutes, then get up."},
-					{"speaker": "NARRATOR", "text": "You're on autopilot. You arrive on time. Ana sees your text and likes it."}
+					{"speaker": "NARRATOR", "text": "You're on autopilot. You head to work on time. Ana sees your text and likes it."}
 				])
 		"C":
 			GameState.modify_toxicity(2)
@@ -137,7 +137,7 @@ func _advance_slideshow() -> void:
 				{"speaker": "NARRATOR", "text": "You watch videos for 45 minutes. Alpha male content about the workplace, repackaged as professional advice."},
 				{"speaker": "NARRATOR", "text": "You screenshot three of these videos."},
 				{"speaker": "NARRATOR", "text": "Rushing out of bed you barely have the time to get dressed, you can't even think about grabbing breakfast!"},
-				{"speaker": "NARRATOR", "text": "You arrive at work ten minutes late."}
+				{"speaker": "NARRATOR", "text": "You're going to be late for work, hopefully the boss doesn't notice."}
 		])
 	else:
 		slideshow_image.texture = slides[current_slide]

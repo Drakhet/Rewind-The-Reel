@@ -24,5 +24,10 @@ func _ready() -> void:
 		audio_stream_player.play()
 
 	intern_display.setup("INTERN", "sad")
+	dialog_box.show_dialog([
+	{"speaker": "NARRATOR", "text": "The new intern made a mistake and no one had caught it."},
+	{"speaker": "NARRATOR", "text": "Now the client is angry. Everyone saw the correction email."},
+	{"speaker": "NARRATOR", "text": "The intern is at his desk, staring at the screen, teary eyed."}
+	])
 
 	

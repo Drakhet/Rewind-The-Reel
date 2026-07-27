@@ -37,8 +37,6 @@ func _on_interact():
 		quest_marker.visible = false
 		dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 		dialog_box.show_dialog([
-			{"speaker": "NARRATOR", "text": "You're at the gym, doing an exercise on a machine."},
-			{"speaker": "NARRATOR", "text": "Two guys are talking next to you."},
 			{"speaker": "STEVE", "text": "She cries about everything, man. I have to manage every word."},
 			{"speaker": "STEVE", "text": "It's exhausting. I'm always the bad guy."},
 			{"speaker": "STEVE", "text": "It's not my job to do the dishes. I'm not a woman."}
