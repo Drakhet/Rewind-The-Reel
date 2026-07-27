@@ -64,21 +64,21 @@ func _on_alarm_off_pressed() -> void:
 func _get_choice_options() -> Array[Dictionary]:
 	if GameState.toxicity <= -3:
 		return [
-			{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Take the time to reply, put the phone down, get ready for work"},
-			{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Reply 'morning', scroll for 15 minutes"},
-			{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Scroll reels for as long as you can"}
+			{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Take the time to reply, put the phone down, get ready for work."},
+			{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Reply 'morning', scroll for 15 minutes."},
+			{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Scroll reels for as long as you can."}
 		]
 	elif GameState.toxicity <= 2:
 		return [
-			{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Take the time to reply, put the phone down, get ready for work"},
-			{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Reply 'morning', scroll for 15 minutes"},
-			{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Scroll reels for as long as you can"}
+			{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Take the time to reply, put the phone down, get ready for work."},
+			{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Reply 'morning', scroll for 15 minutes."},
+			{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Scroll reels for as long as you can."}
 		]
 	else:
 		return [
-			{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Text Ana, put the phone down, get ready for work"},
-			{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Scroll for 15 minutes before getting up"},
-			{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Scroll reels for as long as you can"}
+			{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Text Ana, put the phone down, get ready for work."},
+			{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Scroll for 15 minutes before getting up."},
+			{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Scroll reels for as long as you can."}
 		]
 
 func _on_morning_choice_made(option_id: String) -> void:
@@ -87,8 +87,9 @@ func _on_morning_choice_made(option_id: String) -> void:
 			GameState.modify_toxicity(-2)
 			if GameState.toxicity + 2 > 2:
 				_show_result_dialog([
+					{"speaker": "NARRATOR", "text": "You decide to text Ana first."},
 					{"speaker": "NARRATOR", "text": "You put the phone down and got ready for work."},
-					{"speaker": "NARRATOR", "text": "No message to reply to, but at least you won't be late for work."}
+					{"speaker": "NARRATOR", "text": "You didn't have a text to reply to, but at least you won't be late for work."}
 				])
 			else:
 				_show_result_dialog([

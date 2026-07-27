@@ -79,7 +79,7 @@ func _on_call_intro_finished() -> void:
 		player.speed = 0
 		dialog_box.dialog_finished.connect(_on_call_dialog_finished, CONNECT_ONE_SHOT)
 		dialog_box.show_dialog([
-			{"speaker": "NARRATOR", "text": "You're done for the day. You go home."},
+			{"speaker": "NARRATOR", "text": "You're done for the day. You prepare to head home."},
 			{"speaker": "NARRATOR", "text": "Ana calls."},
 			{"speaker": "ANA", "text": "Can we talk? I think something has been off for a few days and I just want to talk to you."}
 		])
@@ -98,13 +98,15 @@ func _on_call_choice_made(option_id: String) -> void:
 			GameState.modify_toxicity(-2)
 			await fade_overlay.quick_fade()
 			_show_call_result([
-				{"speaker": "NARRATOR", "text": "The mood shifts. Ana sounds better."}
+				{"speaker": "NARRATOR", "text": "The mood shifts. Ana sounds better."},
+				{"speaker": "NARRATOR", "text": "You finally head home."}
 			])
 		"B":
 			GameState.modify_toxicity(-1)
 			await fade_overlay.quick_fade()
 			_show_call_result([
-				{"speaker": "ANA", "text": "Okay. Talk to you tomorrow."}
+				{"speaker": "ANA", "text": "Okay. Talk to you tomorrow."},
+				{"speaker": "NARRATOR", "text": "You finally head home."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
@@ -115,7 +117,9 @@ func _on_call_choice_made(option_id: String) -> void:
 				{"speaker": "NARRATOR", "text": ".."},
 				{"speaker": "NARRATOR", "text": "..."},
 				{"speaker": "ANA", "text": "Okay."},
-				{"speaker": "NARRATOR", "text": "She hangs up."}
+				{"speaker": "NARRATOR", "text": "She hangs up."},
+				{"speaker": "NARRATOR", "text": "You finally head home."}
+
 			])
 
 func _show_call_result(lines: Array[Dictionary]) -> void:

@@ -14,6 +14,7 @@ extends StaticBody2D
 @onready var player: CharacterBody2D = $"../Player"
 
 var intern_choice_was_toxic: bool = false
+
 func _ready() -> void:
 	intern_display.setup("INTERN", "sad")
 	GlobalHome.set_marker_visible("Mirror", true)
@@ -40,7 +41,7 @@ func _on_intro_finished() -> void:
 	choice_popup.show_choices([
 		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Give him friendly advice. Encourage and reassure him."},
 		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Nod at him and walk past."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "You're useless. A mistake like this should get you fired!"}
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "\"You're useless. A mistake like this should get you fired!\""}
 	])
 
 func _on_intern_choice_made(option_id: String) -> void:
@@ -51,7 +52,7 @@ func _on_intern_choice_made(option_id: String) -> void:
 			intern_display.set_expression("smile")
 			await fade_overlay.quick_fade()
 			_show_intern_result([
-				{"speaker": "MARK", "text": "Everyone makes mistakes. I sent the wrong proposal to the client when I started working. You'll be fine."},
+				{"speaker": "MARK", "text": "Everyone makes mistakes. I sent the wrong proposal to the client when I first started working here. You'll be fine."},
 				{"speaker": "NARRATOR", "text": "The intern smiles for the first time. You talk. You laugh."}
 			])
 		"B":
@@ -153,25 +154,31 @@ func _on_final_choice_made(option_id: String) -> void:
 				await fade_overlay.quick_fade()
 				_show_final_result([
 					{"speaker": "NARRATOR", "text": "You tell her what you said to the intern, expecting her to agree."},
-					{"speaker": "ANA", "text": "Wait, you said that to him? Why would you do something like that?"}
+					{"speaker": "ANA", "text": "Wait, you said that to him? Why would you do something like that?"},
+					{"speaker": "NARRATOR", "text": "You don't bother replying and go home for the day."}
 				])
 			else:
 				GameState.modify_toxicity(-2)
 				await fade_overlay.quick_fade()
 				_show_final_result([
-					{"speaker": "ANA", "text": "You are so amazing, babe. I'm proud of you. Get home safe!"}
+					{"speaker": "ANA", "text": "You are so amazing, babe. I'm proud of you. Get home safe!"},
+					{"speaker": "NARRATOR", "text": "You tell her how you miss her and then you head home for the day."},
+
 				])
 		"B":
 			GameState.modify_toxicity(-1)
 			await fade_overlay.quick_fade()
 			_show_final_result([
-				{"speaker": "ANA", "text": "Okay, good."}
+				{"speaker": "ANA", "text": "Okay, good."},
+				{"speaker": "ANA", "text": "You go home for the day."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
 			await fade_overlay.quick_fade()
 			_show_final_result([
-				{"speaker": "ANA", "text": "What is wrong with you?"}
+				{"speaker": "ANA", "text": "What is wrong with you?"},
+				{"speaker": "NARRATOR", "text": "You don't bother replying and go home for the day."}
+
 			])
 
 func _show_final_result(lines: Array[Dictionary]) -> void:

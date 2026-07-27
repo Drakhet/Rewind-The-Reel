@@ -45,15 +45,15 @@ func _on_intro_finished() -> void:
 	dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "You start chopping. The cut is too thick."},
 		{"speaker": "NARRATOR", "text": "Ana watches for a moment, then looks at you."},
-		{"speaker": "ANA", "text": "What are you doing, I said thin slices!"},
+		{"speaker": "ANA", "text": "That's too thick, I told you thin slices!"},
 	])
 
 func _on_chopping_dialog_finished() -> void:
 	choice_popup.option_selected.connect(_on_chopping_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
-		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Ask her to show you how to do it"},
-		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Ignore her and keep chopping"},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Tell her off"}
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Ask her to show you how to do it."},
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Ignore her and keep chopping."},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Tell her off."}
 	])
 
 func _on_chopping_choice_made(option_id: String) -> void:
@@ -72,7 +72,7 @@ func _on_chopping_choice_made(option_id: String) -> void:
 			await fade_overlay.quick_fade()
 			_show_dinner_intro([
 				{"speaker": "NARRATOR", "text": "You keep cooking together."},
-				{"speaker": "NARRATOR", "text": "The silence is loud, Tension can be felt in the air."}
+				{"speaker": "NARRATOR", "text": "The silence is loud. Tension can be felt in the air."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
@@ -113,17 +113,17 @@ func _on_phone_choice_made(option_id: String) -> void:
 			ana_display.set_expression("smile")
 			await fade_overlay.quick_fade()
 			_show_night_end([
-				{"speaker": "MARK", "text": "I'm sorry, I'll put it away, tell me more about the job."},
+				{"speaker": "MARK", "text": "I'm sorry, I'll put it away. Tell me more about the job."},
 				{"speaker": "NARRATOR", "text": "Ana lights up. She excitedly talks about the job."},
 				{"speaker": "ANA", "text": "It's a great opportunity, the pay is good and it's even close to my appartment."},
-				{"speaker": "MARK", "text": "That's amazing, I hope I can find a job with similar conditions soon."},
+				{"speaker": "MARK", "text": "That's amazing, I hope I can find a job that good soon."},
 				{"speaker": "NARATOR", "text": "You spend the evening talking about your dream jobs, and the future."}
 			])
 		"B":
 			GameState.modify_toxicity(-1)
 			await fade_overlay.quick_fade()
 			_show_night_end([
-				{"speaker": "MARK", "text": "You check your phone,  What role are you applying for?."},
+				{"speaker": "MARK", "text": "You check your phone,  What role are you applying for?"},
 				{"speaker": "NARRATOR", "text": "She tells you about the role. Your eyes keep shifting towards the phone throughout the night."},
 				{"speaker": "NARRATOR", "text": "You finish dinner and talk for a bit longer."},
 			])
@@ -151,7 +151,7 @@ func _get_farewell_lines() -> Array[Dictionary]:
 			{"speaker": "NARRATOR", "text": "It's time for you to go home."},
 			{"speaker": "NARRATOR", "text": "Ana turns to face you."},
 			{"speaker": "ANA", "text": "Tonight was very nice. Let's do this more often."},
-			{"speaker": "NARRATOR", "text": "She gives you a warm hug and a kiss on the cheek"},
+			{"speaker": "NARRATOR", "text": "She gives you a warm hug and a kiss on the cheek."},
 			{"speaker": "NARRATOR", "text": "You can't help but smile."}
 		]
 	elif GameState.toxicity <= 2:

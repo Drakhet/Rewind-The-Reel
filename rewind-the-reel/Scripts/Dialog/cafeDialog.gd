@@ -32,7 +32,7 @@ func _on_interact():
 		dialog_box.show_dialog([
 		{"speaker": "ANA", "text": "Hey, you finally made it."},
 		{"speaker": "NARRATOR", "text": "They're mid conversation about something that happened at Sarah's job."},
-		{"speaker": "SARAH", "text": "My boss always takes credit for everything i do. It's so exhausting."},
+		{"speaker": "SARAH", "text": "My boss always takes credit for everything I do. It's so exhausting."},
 		{"speaker": "SARAH", "text": "I put three weeks of work into that report and now he's presenting like he wrote it."},
 		{"speaker": "YELENA", "text": "Seriously, that's messed up. He has no shame!"},
 		{"speaker": "ANA", "text": "What do you think Mark?"}
@@ -41,9 +41,9 @@ func _on_interact():
 func _on_intro_finished() -> void:
 	choice_popup.option_selected.connect(_on_first_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
-		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Talk to Sarah about it"},
+		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Support Sarah."},
 		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "Give her a nod and check your phone briefly."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Invalidate her problems."}
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Tell Sarah she is overreacting."}
 	])
 
 func _on_first_choice_made(option_id: String) -> void:
@@ -51,7 +51,7 @@ func _on_first_choice_made(option_id: String) -> void:
 		"A":
 			GameState.modify_toxicity(-2)
 			_show_result([
-				{"speaker": "MARK", "text": "That's just awfull, some bosses are so entitled"},
+				{"speaker": "MARK", "text": "That's just awful, some bosses are so entitled."},
 				{"speaker": "NARRATOR", "text": "Sarah opens up a bit more. Ana squeezes your hand under the table."},
 				{"speaker": "NARRATOR", "text": "Yelena strongly agrees."}
 			])
@@ -108,8 +108,8 @@ func _on_walkout_dialog_finished() -> void:
 	choice_popup.option_selected.connect(_on_second_choice_made, CONNECT_ONE_SHOT)
 	choice_popup.show_choices([
 		{"id": "A", "texture_path": "res://Art/Letters/A.png", "description": "Be honest and tell her you're having a hard time."},
-		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "I'm fine, just a little tired."},
-		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Tell her how you find her friends' complaints boring"}
+		{"id": "B", "texture_path": "res://Art/Letters/B.png", "description": "\"I'm fine, just a little tired.\""},
+		{"id": "C", "texture_path": "res://Art/Letters/C.png", "description": "Tell her how you find her friends' complaints boring."}
 	])
 
 func _on_second_choice_made(option_id: String) -> void:
@@ -126,7 +126,7 @@ func _on_second_choice_made(option_id: String) -> void:
 			await fade_overlay.quick_fade()
 			_show_final_result([
 				{"speaker": "NARRATOR", "text": "Ana accepts it."},
-				{"speaker": "ANA", "text": "Get some rest, We'll see eachother tonight."},
+				{"speaker": "ANA", "text": "Get some rest. We'll see eachother tonight."},
 				{"speaker": "NARRATOR", "text": "A moment passes. Maybe you should have asked her how she feels..."}
 			])
 		"C":

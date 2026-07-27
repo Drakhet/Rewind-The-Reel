@@ -15,7 +15,7 @@ func _get_portrait_path() -> String:
 	if GameState.day_toxicity >= 4:
 		return "res://Art/Character/MC Faces/MC ANGRY.png"
 	elif GameState.day_toxicity >= 2:
-		return "res://Art/Character/MC Faces/MC BLANK.png"
+		return "res://Art/Character/MC Faces/MC NORMAL.png"
 	else:
 		return "res://Art/Character/MC Faces/MC SMILING.png"
 
@@ -35,7 +35,7 @@ func _get_mirror_lines() -> Array[Dictionary]:
 			{"speaker": "NARRATOR", "text": "."},
 			{"speaker": "NARRATOR", "text": ".."},
 			{"speaker": "NARRATOR", "text": "..."},
-			{"speaker": "NARRATOR", "text": "You feel unmotivated."}
+			{"speaker": "NARRATOR", "text": "You feel indifferent."}
 
 		]
 	else:

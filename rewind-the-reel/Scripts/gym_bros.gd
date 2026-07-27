@@ -99,13 +99,15 @@ func _on_call_choice_made(option_id: String) -> void:
 			GameState.modify_toxicity(-2)
 			await fade_overlay.quick_fade()
 			_show_call_result([
-				{"speaker": "NARRATOR", "text": "The mood shifts. Ana sounds better."}
+				{"speaker": "NARRATOR", "text": "The mood shifts. Ana sounds better."},
+				{"speaker": "NARRATOR", "text": "You finally head home."}
 			])
 		"B":
 			GameState.modify_toxicity(-1)
 			await fade_overlay.quick_fade()
 			_show_call_result([
-				{"speaker": "ANA", "text": "Okay. Talk to you tomorrow."}
+				{"speaker": "ANA", "text": "Okay. Talk to you tomorrow."},
+				{"speaker": "NARRATOR", "text": "You finally head home."}
 			])
 		"C":
 			GameState.modify_toxicity(2)
@@ -116,7 +118,8 @@ func _on_call_choice_made(option_id: String) -> void:
 				{"speaker": "NARRATOR", "text": ".."},
 				{"speaker": "NARRATOR", "text": "..."},
 				{"speaker": "ANA", "text": "Okay."},
-				{"speaker": "NARRATOR", "text": "She hangs up."}
+				{"speaker": "NARRATOR", "text": "She hangs up."},
+				{"speaker": "NARRATOR", "text": "You finally head home."}
 			])
 
 
