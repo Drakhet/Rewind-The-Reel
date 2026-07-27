@@ -7,7 +7,7 @@ extends Node2D
 @onready var no_button: TextureButton = $UI/RewindPopup/NoButton
 @onready var rewind_popup: Control = $UI/RewindPopup
 @export var first_scene: StringName = &""
-
+@export var next_scene: StringName = &""
 func _ready() -> void:
 	portrait.texture = load(_get_portrait_path())
 	dialog_box.dialog_finished.connect(_on_ending_finished, CONNECT_ONE_SHOT)
@@ -77,3 +77,5 @@ func _on_no_pressed() -> void:
 		dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "You already did the best you could..."}
 		])
+	await get_tree().create_timer(1).timeout
+	SceneLoader.load_scene(next_scene)
