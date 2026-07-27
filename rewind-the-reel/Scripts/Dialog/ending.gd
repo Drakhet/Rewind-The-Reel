@@ -36,6 +36,7 @@ func _get_ending_lines() -> Array[Dictionary]:
 		]
 	else:
 		return [
+			{"speaker": "NARRATOR", "text": "Ana sent you a text."},
 			{"speaker": "ANA", "text": "I've been trying to figure out how to say this for a while, so I'm just going to say it."},
 			{"speaker": "ANA", "text": "This week felt like being with someone who had already decided I was the problem."},
 			{"speaker": "ANA", "text": "I keep going over our conversations trying to find where I misread something. I don't think I did."},
