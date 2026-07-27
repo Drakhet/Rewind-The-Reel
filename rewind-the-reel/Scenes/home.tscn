@@ -351,7 +351,7 @@ position = Vector2(-105.00001, 4.9999986)
 scale = Vector2(1.3999997, 1.3999997)
 collision_layer = 2
 collision_mask = 2
-interact_name = "[E] Look in the Mirror"
+interact_name = "[E]"
 
 [node name="Rug" type="TileMapLayer" parent="." unique_id=157237970]
 position = Vector2(178, -171.00002)

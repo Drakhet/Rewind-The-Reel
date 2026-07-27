@@ -11,6 +11,7 @@ var is_typing: bool = false
 func _ready() -> void:
 	full_text = _get_diary_text()
 	
+	GlobalHome.is_marker_visible("Mirror", true)
 	if full_text == "":
 		written_text.text = ""
 		await get_tree().create_timer(2.0).timeout

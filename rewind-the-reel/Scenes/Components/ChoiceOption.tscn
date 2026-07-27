@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0u46vmjj226t"]
 
 [ext_resource type="Script" uid="uid://bfql8s4qfi5ex" path="res://Scripts/Components/choice_option.gd" id="1_y50cd"]
+[ext_resource type="AudioStream" uid="uid://d2n1io0i3w1lk" path="res://Audio/Effects/button press.wav" id="2_y50cd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dvd2v"]
 bg_color = Color(0.08235294, 0.08235294, 0.08235294, 0.6)
@@ -31,6 +32,7 @@ corner_radius_bottom_left = 10
 [node name="ChoiceOption" type="Button" unique_id=700445430]
 custom_minimum_size = Vector2(200, 180)
 clip_contents = true
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -68,3 +70,8 @@ label_settings = SubResource("LabelSettings_gsntq")
 horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 3
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1033671011]
+stream = ExtResource("2_y50cd")
+
+[connection signal="option_pressed" from="." to="." method="_on_option_pressed"]

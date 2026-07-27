@@ -5,7 +5,7 @@
 
 [node name="Intro" type="Node2D" unique_id=1504536510]
 script = ExtResource("1_duh1u")
-next_scene = &"uid://ddynuskahvp6n"
+next_scene = &"uid://4rrsucijxer2"
 
 [node name="2026ToxifyGameLogoWhiteBackground1200x400Px" type="Sprite2D" parent="." unique_id=1880145491]
 z_index = 1

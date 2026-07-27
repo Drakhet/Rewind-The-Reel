@@ -39,6 +39,7 @@
 [ext_resource type="Texture2D" uid="uid://c2sxqxs5fhm74" path="res://Art/Office/Polica.png" id="25_vuxsk"]
 [ext_resource type="PackedScene" uid="uid://bh13ukskjtifb" path="res://Scenes/Characters/player.tscn" id="33_phkok"]
 [ext_resource type="Texture2D" uid="uid://xu5aqjh51yi0" path="res://Art/Office/Stolica 40x64.png" id="37_vkpi4"]
+[ext_resource type="Texture2D" uid="uid://douak3kcprfcr" path="res://Art/Character/NPC/Petar Pixel.png" id="40_5674w"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tfs2h"]
 radius = 7.0
@@ -354,6 +355,10 @@ texture_region_size = Vector2i(40, 64)
 tile_size = Vector2i(40, 64)
 sources/0 = SubResource("TileSetAtlasSource_02pkj")
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_44fal"]
+radius = 250.0
+height = 800.0
+
 [node name="Office" type="Node2D" unique_id=780990016]
 script = ExtResource("1_a1jys")
 next_scene = &"uid://d1vgb0bmfdom3"
@@ -519,5 +524,17 @@ zoom = Vector2(4, 4)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=909508252]
 
 [node name="Player" parent="." unique_id=647053526 instance=ExtResource("33_phkok")]
-z_index = 2
+z_index = 3
 position = Vector2(-11, 72)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=249215223]
+z_index = 2
+position = Vector2(-100, -29)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("40_5674w")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=848240936]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1833902775]
+z_index = 2
+shape = SubResource("CapsuleShape2D_44fal")

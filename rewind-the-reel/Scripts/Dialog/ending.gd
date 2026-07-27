@@ -58,8 +58,22 @@ func _on_ending_finished() -> void:
 
 	
 func _on_yes_pressed() -> void:
+	rewind_popup.visible = false
+	await get_tree().create_timer(5).seconds.timeout
+	dialog_box.show_dialog([
+	{"speaker": "NARRATOR", "text": "You took the chance to rewind and do better..."}
+	])
 	GameState.reset_game()
 	SceneLoader.load_scene(first_scene)
 
 func _on_no_pressed() -> void:
-	get_tree().quit()
+	rewind_popup.visible = false
+	
+	if GameState.toxicity >= 4:
+		dialog_box.show_dialog([
+		{"speaker": "NARRATOR", "text": "You gave up the chance to try again..."}
+		])
+	else:
+		dialog_box.show_dialog([
+		{"speaker": "NARRATOR", "text": "You already did the best you could..."}
+		])

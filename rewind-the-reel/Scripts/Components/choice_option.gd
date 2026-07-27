@@ -4,6 +4,7 @@ signal option_pressed(option_id: String)
 
 @onready var letter_texture: TextureRect = $VBoxContainer/LetterTexture
 @onready var description_label: Label = $VBoxContainer/DescriptionLabel
+@onready var click_sound: AudioStreamPlayer = $ClickSound
 
 @export var scale_amount: Vector2 = Vector2(1.15, 1.15)
 @export var anim_duration: float = 0.15
@@ -42,3 +43,4 @@ func _on_hover(hovered: bool) -> void:
 
 func _on_pressed() -> void:
 	option_pressed.emit(option_id)
+	click_sound.play()
