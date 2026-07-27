@@ -13,6 +13,7 @@ extends StaticBody2D
 @onready var dialog_box: DialogBox = $"../UI/DialogBox"
 @onready var pause: Control = $"../UI/Pause"
 @onready var fade_overlay: FadeOverlay = $"../UI/FadeOverlay"
+@onready var player: CharacterBody2D = $"../Player"
 
 
 func _ready() -> void:
@@ -23,23 +24,25 @@ func _ready() -> void:
 	interactable.interact = _on_interact
 	
 func _on_interact():
+	interactable.interact_name = ""
+	player.speed = 0
 	quest_marker.tween.kill()
-	quest_marker.visible = false
-	GlobalHome.set_marker_visible(marker_id, false)
-	interactable.is_interactable = false
-	GlobalHome.marker_count+=1
 	
+	GlobalHome.set_marker_visible(marker_id, false)
+	GlobalHome.marker_count+=1
 	steve_display.setup("STEVE", "normal")
 	david_display.setup("DAVID", "normal")
 
-	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
-	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "You're at the gym, doing an exercise on a machine."},
-		{"speaker": "NARRATOR", "text": "Two guys are talking next to you."},
-		{"speaker": "STEVE", "text": "She cries about everything, man. I have to manage every word."},
-		{"speaker": "STEVE", "text": "It's exhausting. I'm always the bad guy."},
-		{"speaker": "STEVE", "text": "It's not my job to do the dishes. I'm not a woman."}
-	])
+	if quest_marker.visible == true:
+		quest_marker.visible = false
+		dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
+		dialog_box.show_dialog([
+			{"speaker": "NARRATOR", "text": "You're at the gym, doing an exercise on a machine."},
+			{"speaker": "NARRATOR", "text": "Two guys are talking next to you."},
+			{"speaker": "STEVE", "text": "She cries about everything, man. I have to manage every word."},
+			{"speaker": "STEVE", "text": "It's exhausting. I'm always the bad guy."},
+			{"speaker": "STEVE", "text": "It's not my job to do the dishes. I'm not a woman."}
+		])
 
 func _on_intro_finished() -> void:
 	choice_popup.option_selected.connect(_on_gym_talk_choice_made, CONNECT_ONE_SHOT)
@@ -125,6 +128,7 @@ func _show_call_result(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_talk_result_finished() -> void:
+	player.speed = 60
 	steve_display.visible = false
 	david_display.visible = false
 

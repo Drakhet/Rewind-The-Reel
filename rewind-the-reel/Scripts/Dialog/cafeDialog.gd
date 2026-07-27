@@ -22,12 +22,13 @@ func _ready():
 func _on_interact():
 	player.speed = 0
 	quest_marker.tween.kill()
-	quest_marker.visible = false
 	GlobalHome.set_marker_visible(marker_id, false)
 	interactable.is_interactable = false
 	
-	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
-	dialog_box.show_dialog([
+	if quest_marker.visible == true:
+		quest_marker.visible = false
+		dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
+		dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "You stop for coffee in the morning"},
 		{"speaker": "NARRATOR", "text": "Ana is there with her two friends. She calls you over to join."},
 		{"speaker": "NARRATOR", "text": "They're mid conversation about something that happened at Sarah's job."},

@@ -11,6 +11,7 @@ extends StaticBody2D
 @onready var dialog_box: DialogBox = $"../UI/DialogBox"
 @onready var pause: Control = $"../UI/Pause"
 @onready var fade_overlay: FadeOverlay = $"../UI/FadeOverlay"
+@onready var player: CharacterBody2D = $"../Player"
 
 var intern_choice_was_toxic: bool = false
 func _ready() -> void:
@@ -22,18 +23,19 @@ func _ready() -> void:
 	interactable.interact = _on_interact
 	
 func _on_interact():
+	interactable.interact_name = ""
+	player.speed = 0
 	quest_marker.tween.kill()
-	quest_marker.visible = false
 	GlobalHome.set_marker_visible(marker_id, false)
-	interactable.is_interactable = false
-	
-	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
-	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "The new intern made a mistake and no one had caught it."},
-		{"speaker": "NARRATOR", "text": "Now the client is angry. Everyone saw the correction email."},
-		{"speaker": "NARRATOR", "text": "The intern is at his desk, staring at the screen, teary eyed."},
-		{"speaker": "NARRATOR", "text": "You walk past him."}
-	])
+	if quest_marker.visible == true:
+		quest_marker.visible = false
+		dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
+		dialog_box.show_dialog([
+			{"speaker": "NARRATOR", "text": "The new intern made a mistake and no one had caught it."},
+			{"speaker": "NARRATOR", "text": "Now the client is angry. Everyone saw the correction email."},
+			{"speaker": "NARRATOR", "text": "The intern is at his desk, staring at the screen, teary eyed."},
+			{"speaker": "NARRATOR", "text": "You walk past him."}
+		])
 
 func _on_intro_finished() -> void:
 	choice_popup.option_selected.connect(_on_intern_choice_made, CONNECT_ONE_SHOT)
@@ -177,6 +179,7 @@ func _on_final_choice_made(option_id: String) -> void:
 func _show_final_result(lines: Array[Dictionary]) -> void:
 	dialog_box.dialog_finished.connect(_on_scene_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(lines)
+	player.speed = 60
 
 func _on_scene_finished() -> void:
 	SceneLoader.load_scene(next_scene)

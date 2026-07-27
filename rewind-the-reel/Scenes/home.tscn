@@ -308,6 +308,13 @@ metadata/_edit_horizontal_guides_ = [-156.0]
 position = Vector2(1, -5)
 zoom = Vector2(5, 4.5)
 
+[node name="Pause" parent="Camera2D" unique_id=2129747993 instance=ExtResource("14_t7s13")]
+offset_left = -1.0
+offset_top = 5.0
+offset_right = -1.0
+offset_bottom = 5.0
+scale = Vector2(0.35, 0.35)
+
 [node name="Chair" type="TileMapLayer" parent="." unique_id=975489063]
 z_index = 1
 z_as_relative = false
@@ -504,5 +511,3 @@ tile_map_data = PackedByteArray("AAACAP//AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_fte36")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1570431943]
-
-[node name="Pause" parent="CanvasLayer" unique_id=2129747993 instance=ExtResource("14_t7s13")]

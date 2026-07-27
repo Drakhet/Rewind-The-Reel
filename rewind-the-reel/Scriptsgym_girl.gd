@@ -10,6 +10,8 @@ extends StaticBody2D
 @onready var dialog_box: DialogBox = $"../UI/DialogBox"
 @onready var pause: Control = $"../UI/Pause"
 @onready var fade_overlay: FadeOverlay = $"../UI/FadeOverlay"
+@onready var player: CharacterBody2D = $"../Player"
+
 
 func _ready() -> void:
 	var visible = GlobalHome.is_marker_visible(marker_id, true)
@@ -19,14 +21,16 @@ func _ready() -> void:
 	interactable_2.interact = _on_interact
 	
 func _on_interact():
+	interactable_2.interact_name = ""
+	player.speed = 0
 	quest_marker_2.tween.kill()
-	quest_marker_2.visible = false
 	GlobalHome.set_marker_visible(marker_id, false)
-	interactable_2.is_interactable = false
 	GlobalHome.marker_count+= 1
-
-	dialog_box.dialog_finished.connect(_on_girl_scene_finished, CONNECT_ONE_SHOT)
-	dialog_box.show_dialog([
+	
+	if quest_marker_2.visible == true:
+		quest_marker_2.visible = false
+		dialog_box.dialog_finished.connect(_on_girl_scene_finished, CONNECT_ONE_SHOT)
+		dialog_box.show_dialog([
 		{"speaker": "NARRATOR", "text": "A girl in the gym is filming her workout."},
 		{"speaker": "NARRATOR", "text": "You notice."}
 	])
@@ -111,6 +115,7 @@ func _on_call_choice_made(option_id: String) -> void:
 			])
 
 func _show_call_result(lines: Array[Dictionary]) -> void:
+	player.speed = 60
 	dialog_box.dialog_finished.connect(_on_scene_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(lines)
 

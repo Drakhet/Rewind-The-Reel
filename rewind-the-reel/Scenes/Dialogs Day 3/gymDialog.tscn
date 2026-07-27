@@ -285,7 +285,6 @@ collision_mask = 2
 interact_name = "[E]"
 
 [node name="QuestMarker2" parent="GymGirl" unique_id=752993768 instance=ExtResource("5_yrhx0")]
-visible = false
 z_index = 100
 position = Vector2(11, -12)
 

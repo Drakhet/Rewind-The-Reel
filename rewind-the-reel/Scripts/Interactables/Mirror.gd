@@ -10,11 +10,16 @@ func _ready() -> void:
 	quest_marker.visible = visible
 	if visible:
 		quest_marker._start_bobbing()
+		interactable.interact_name = "[E]"
+	else:
+		interactable.interact_name = ""
 	interactable.interact = _on_interact
 	
 func _on_interact():
+	interactable.interact_name = ""
 	quest_marker.tween.kill()
-	quest_marker.visible = false
 	GlobalHome.set_marker_visible(marker_id, false)
 	interactable.is_interactable = false
-	SceneLoader.load_scene(next_scene)
+	if quest_marker.visible == true:
+		quest_marker.visible = false
+		SceneLoader.load_scene(next_scene)

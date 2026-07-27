@@ -4,10 +4,13 @@ extends StaticBody2D
 @onready var onions: StaticBody2D = $"."
 @export var marker_id: String = "Onions"
 @export var next_scene: StringName = &"" 
-@onready var dialog_box: DialogBox = $UI/DialogBox
-@onready var choice_popup: ChoicePopup = $UI/ChoicePopup
-@onready var fade_overlay: FadeOverlay = $UI/FadeOverlay
 @onready var ana_display: CharacterDisplay = $"../../AnaDisplay"
+@onready var player: CharacterBody2D = $"../../Player"
+@onready var fade_overlay: FadeOverlay = $"../../UI/FadeOverlay"
+@onready var choice_popup: ChoicePopup = $"../../UI/ChoicePopup"
+@onready var choice_button: ButtonEffectsTexture = $"../../UI/ChoicePopup/ChoiceButton"
+@onready var dialog_box: DialogBox = $"../../UI/DialogBox"
+@onready var pause: Control = $"../../Pause"
 
 
 func _ready() -> void:
@@ -18,23 +21,26 @@ func _ready() -> void:
 	interactable.interact = _on_interact
 	
 func _on_interact():
+	player.speed = 0
+	interactable.interact_name = ""
 	quest_marker.tween.kill()
-	quest_marker.visible = false
 	GlobalHome.set_marker_visible(marker_id, false)
 	interactable.is_interactable = false
 	
-	ana_display.setup("GF", "normal")
-	dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
-	dialog_box.show_dialog([
-		{"speaker": "NARRATOR", "text": "You get a message. Dinner at Ana's place."},
-		{"speaker": "NARRATOR", "text": "In the kitchen, you're making dinner together."},
-		{"speaker": "NARRATOR", "text": "Warm light, flowers everywhere."},
-		{"speaker": "ANA", "text": "Hey!"},
-		{"speaker": "ANA", "text": "Thank you for coming over, I appreciate it."},
-		{"speaker": "ANA", "text": "Can you help me out in the kitchen?"},
-		{"speaker": "NARRATOR", "text": "Ana hands you a knife and a cutting board. The vegetables are already washed."},
-		{"speaker": "ANA", "text": "Cut the onions, thin slices, not chunks."}
-	])
+	if quest_marker.visible == true:
+		quest_marker.visible = false
+		ana_display.setup("GF", "normal")
+		dialog_box.dialog_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
+		dialog_box.show_dialog([
+			{"speaker": "NARRATOR", "text": "You get a message. Dinner at Ana's place."},
+			{"speaker": "NARRATOR", "text": "In the kitchen, you're making dinner together."},
+			{"speaker": "NARRATOR", "text": "Warm light, flowers everywhere."},
+			{"speaker": "ANA", "text": "Hey!"},
+			{"speaker": "ANA", "text": "Thank you for coming over, I appreciate it."},
+			{"speaker": "ANA", "text": "Can you help me out in the kitchen?"},
+			{"speaker": "NARRATOR", "text": "Ana hands you a knife and a cutting board. The vegetables are already washed."},
+			{"speaker": "ANA", "text": "Cut the onions, thin slices, not chunks."}
+		])
 
 func _on_intro_finished() -> void:
 	dialog_box.dialog_finished.connect(_on_chopping_dialog_finished, CONNECT_ONE_SHOT)
@@ -159,4 +165,5 @@ func _on_farewell_finished() -> void:
 	])
 
 func _on_scene_finished() -> void:
+	player.speed = 60
 	SceneLoader.load_scene(next_scene)

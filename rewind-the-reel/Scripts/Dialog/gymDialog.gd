@@ -13,6 +13,7 @@ const HEALTHY_TRACK = preload("res://Audio/Music/gym main loop.wav")
 const TOXIC_TRACK = preload("res://Audio/Music/gym toxic.wav")
 
 func _ready() -> void:
+	GlobalHome.marker_count = 0
 	var choice: AudioStream
 	if GameState.toxicity <= -2:
 		choice = HEALTHY_TRACK

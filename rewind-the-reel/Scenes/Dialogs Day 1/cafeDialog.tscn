@@ -229,9 +229,11 @@ sources/0 = SubResource("TileSetAtlasSource_7akpg")
 texture = ExtResource("13_ffgpd")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.142296, 5.835182, 5.159523, 5.835182, 4.9138336, 16, -6.142296, 16)
 
 [sub_resource type="TileSet" id="TileSet_e5l04"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lh4ov")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6gwkm"]
@@ -522,6 +524,7 @@ scale = Vector2(0.04, 0.04)
 texture = ExtResource("15_rs38b")
 
 [node name="Plant" type="TileMapLayer" parent="Background_Tiles" unique_id=1425228475]
+z_index = 5
 position = Vector2(-145, -64)
 scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAAEAAEAAAAAAAAAAAA=")
