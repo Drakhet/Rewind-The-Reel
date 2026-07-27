@@ -1,5 +1,436 @@
 [gd_scene format=3 uid="uid://4rrsucijxer2"]
 
+[ext_resource type="Script" uid="uid://cjahvsj2xyp4u" path="res://Scripts/instructions.gd" id="1_8p7yn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfs2h"]
+bg_color = Color(0.07058824, 0.07058824, 0.08235294, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sjx60"]
+bg_color = Color(0.15686275, 0.15686275, 0.1882353, 0.9098039)
+border_width_top = 1
+border_color = Color(0.2509804, 0.2509804, 0.3019608, 1)
+
 [node name="Instructions" type="Node2D" unique_id=1328420966]
+script = ExtResource("1_8p7yn")
+next_scene = &"uid://ddynuskahvp6n"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1767817548]
+
+[node name="BasePanel" type="PanelContainer" parent="." unique_id=581602549]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="ColorRect" type="ColorRect" parent="BasePanel" unique_id=2140725923]
+layout_mode = 2
+color = Color(0.30980393, 0.28627452, 0.654902, 0.7372549)
+
+[node name="MarginContainer" type="MarginContainer" parent="BasePanel" unique_id=715246657]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="BasePanel/MarginContainer" unique_id=166946972]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="W" type="Button" parent="." unique_id=564879077]
+offset_left = -448.0
+offset_top = -16.0
+offset_right = -348.0
+offset_bottom = 84.0
+
+[node name="BasePanel" type="PanelContainer" parent="W" unique_id=461054412]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="W/BasePanel" unique_id=1791282749]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="W/BasePanel/MarginContainer" unique_id=1396416485]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="W/BasePanel/MarginContainer/DishPanel" unique_id=343661231]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "W"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pause" type="PanelContainer" parent="." unique_id=436267610]
+offset_left = -616.0
+offset_top = -160.0
+offset_right = -152.0
+offset_bottom = -60.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Pause" unique_id=2047974037]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="Pause/MarginContainer" unique_id=1584511942]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="Pause/MarginContainer/DishPanel" unique_id=332954063]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "Pause with ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Movement" type="PanelContainer" parent="." unique_id=390617611]
+offset_left = -616.0
+offset_top = 224.0
+offset_right = 616.0
+offset_bottom = 324.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Movement" unique_id=669823060]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="Movement/MarginContainer" unique_id=834580358]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="Movement/MarginContainer/DishPanel" unique_id=616233035]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "Move with WASD and the Arrow Keys"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Intereact" type="PanelContainer" parent="." unique_id=1795993065]
+offset_left = 152.0
+offset_top = -160.0
+offset_right = 616.0
+offset_bottom = -60.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Intereact" unique_id=2086507411]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="Intereact/MarginContainer" unique_id=1968951804]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="Intereact/MarginContainer/DishPanel" unique_id=1147147417]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "Intereact with E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="A" type="Button" parent="." unique_id=1958913402]
+offset_left = -560.0
+offset_top = 104.0
+offset_right = -460.0
+offset_bottom = 204.0
+
+[node name="BasePanel" type="PanelContainer" parent="A" unique_id=891499109]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="A/BasePanel" unique_id=1071227932]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="A/BasePanel/MarginContainer" unique_id=490116761]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="A/BasePanel/MarginContainer/DishPanel" unique_id=2082045402]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="S" type="Button" parent="." unique_id=1312835219]
+offset_left = -448.0
+offset_top = 104.0
+offset_right = -348.0
+offset_bottom = 204.0
+
+[node name="BasePanel" type="PanelContainer" parent="S" unique_id=601314783]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="S/BasePanel" unique_id=578991965]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="S/BasePanel/MarginContainer" unique_id=1787856903]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="S/BasePanel/MarginContainer/DishPanel" unique_id=807644640]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D" type="Button" parent="." unique_id=509050742]
+offset_left = -336.0
+offset_top = 104.0
+offset_right = -236.0
+offset_bottom = 204.0
+
+[node name="BasePanel" type="PanelContainer" parent="D" unique_id=1700575218]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="D/BasePanel" unique_id=295462271]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="D/BasePanel/MarginContainer" unique_id=1633490783]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="D/BasePanel/MarginContainer/DishPanel" unique_id=1534975192]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Up" type="Button" parent="." unique_id=733723830]
+offset_left = 344.0
+offset_top = -16.0
+offset_right = 444.0
+offset_bottom = 84.0
+
+[node name="BasePanel" type="PanelContainer" parent="Up" unique_id=1838703495]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Up/BasePanel" unique_id=1737686403]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="Up/BasePanel/MarginContainer" unique_id=1096340312]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="Up/BasePanel/MarginContainer/DishPanel" unique_id=1923253082]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/line_spacing = -20
+theme_override_font_sizes/font_size = 28
+text = "↑"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Left" type="Button" parent="." unique_id=1199874558]
+offset_left = 232.0
+offset_top = 104.0
+offset_right = 332.0
+offset_bottom = 204.0
+
+[node name="BasePanel" type="PanelContainer" parent="Left" unique_id=334440668]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Left/BasePanel" unique_id=978761842]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="Left/BasePanel/MarginContainer" unique_id=235056342]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="Left/BasePanel/MarginContainer/DishPanel" unique_id=365266265]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "←"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Down" type="Button" parent="." unique_id=1037353487]
+offset_left = 344.0
+offset_top = 104.0
+offset_right = 444.0
+offset_bottom = 204.0
+
+[node name="BasePanel" type="PanelContainer" parent="Down" unique_id=623924332]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Down/BasePanel" unique_id=2007941122]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="Down/BasePanel/MarginContainer" unique_id=938914447]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="Down/BasePanel/MarginContainer/DishPanel" unique_id=1698305649]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 28
+text = "↓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="Button" parent="." unique_id=1671813816]
+offset_left = 456.0
+offset_top = 104.0
+offset_right = 556.0
+offset_bottom = 204.0
+
+[node name="BasePanel" type="PanelContainer" parent="Right" unique_id=981300139]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Right/BasePanel" unique_id=174962034]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="Right/BasePanel/MarginContainer" unique_id=1466647896]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="Right/BasePanel/MarginContainer/DishPanel" unique_id=270274782]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "→"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ESC" type="Button" parent="." unique_id=1549974431]
+offset_left = -448.0
+offset_top = -288.0
+offset_right = -348.0
+offset_bottom = -188.0
+
+[node name="BasePanel" type="PanelContainer" parent="ESC" unique_id=300341074]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="ESC/BasePanel" unique_id=1311680417]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="ESC/BasePanel/MarginContainer" unique_id=708667314]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="ESC/BasePanel/MarginContainer/DishPanel" unique_id=1867212657]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="E" type="Button" parent="." unique_id=1976176364]
+offset_left = 344.0
+offset_top = -288.0
+offset_right = 444.0
+offset_bottom = -188.0
+
+[node name="BasePanel" type="PanelContainer" parent="E" unique_id=223871592]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfs2h")
+
+[node name="MarginContainer" type="MarginContainer" parent="E/BasePanel" unique_id=626841328]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="DishPanel" type="PanelContainer" parent="E/BasePanel/MarginContainer" unique_id=1297878040]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sjx60")
+
+[node name="Label" type="Label" parent="E/BasePanel/MarginContainer/DishPanel" unique_id=327665503]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
