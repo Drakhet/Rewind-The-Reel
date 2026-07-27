@@ -14,6 +14,7 @@ config/name="Rewind The Reel"
 run/main_scene="uid://ciwjexj53r6hj"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://bxbeqep5bagle"
+config/windows_native_icon="res://Art/rtr.ico"
 
 [autoload]
 
