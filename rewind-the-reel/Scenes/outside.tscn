@@ -7,6 +7,11 @@
 [ext_resource type="FontFile" uid="uid://8mii3uakn7g6" path="res://Art/Font/Ithaca-LVB75.ttf" id="5_hhqqv"]
 [ext_resource type="StyleBox" uid="uid://c2x5jjgwqrm3v" path="res://Buttons/DayButton.tres" id="6_mf7ev"]
 [ext_resource type="StyleBox" uid="uid://d3neix85k64rn" path="res://Buttons/DayButtonDisabled.tres" id="7_8c3xh"]
+[ext_resource type="PackedScene" uid="uid://b18uv5ypjc8p0" path="res://Scenes/Components/FadeOverlay.tscn" id="8_omx0w"]
+[ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="9_y6wel"]
+[ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="10_mqpsb"]
+[ext_resource type="PackedScene" uid="uid://bxykumprq6nfd" path="res://Scenes/Components/DialogBox.tscn" id="11_l7a3p"]
+[ext_resource type="PackedScene" uid="uid://doyb27sa58rf4" path="res://Scenes/Components/pause.tscn" id="12_1uw6u"]
 
 [node name="Outside" type="Node2D" unique_id=1151991355]
 script = ExtResource("1_dxilr")
@@ -132,6 +137,26 @@ theme_override_styles/pressed = ExtResource("6_mf7ev")
 theme_override_styles/hover = ExtResource("6_mf7ev")
 theme_override_styles/disabled = ExtResource("7_8c3xh")
 text = "Gym"
+
+[node name="UI" type="CanvasLayer" parent="Panel" unique_id=1435132290]
+
+[node name="FadeOverlay" parent="Panel/UI" unique_id=149413908 instance=ExtResource("8_omx0w")]
+
+[node name="ChoicePopup" parent="Panel/UI" unique_id=489198389 instance=ExtResource("9_y6wel")]
+offset_top = -214.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ChoiceButton" parent="Panel/UI/ChoicePopup" unique_id=500869824 instance=ExtResource("10_mqpsb")]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogBox" parent="Panel/UI" unique_id=356462174 instance=ExtResource("11_l7a3p")]
+metadata/_edit_use_anchors_ = true
+
+[node name="Pause" parent="Panel/UI" unique_id=2129747993 instance=ExtResource("12_1uw6u")]
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Panel/Girlfriends_House" to="Panel" method="_on_girlfriends_house_pressed"]
 [connection signal="pressed" from="Panel/Home" to="Panel" method="_on_home_pressed"]

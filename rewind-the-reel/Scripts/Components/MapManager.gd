@@ -6,6 +6,14 @@ extends Panel
 @onready var cafe_button: Button = $Cafe
 @onready var work_button: Button = $Work
 @onready var gym_button: Button = $Gym
+@onready var fade_overlay: FadeOverlay = $UI/FadeOverlay
+@onready var choice_popup: ChoicePopup = $UI/ChoicePopup
+@onready var choice_button: ButtonEffectsTexture = $UI/ChoicePopup/ChoiceButton
+@onready var dialog_box: DialogBox = $UI/DialogBox
+@onready var pause: Control = $UI/Pause
+
+
+
 
 @export var Girlfriend_House: StringName = &""
 @export var Home: StringName = &""
@@ -49,6 +57,9 @@ func _ready() -> void:
 			work_button.disabled = true
 			gym_button.disabled = true
 		else:
+			dialog_box.show_dialog([
+			{"speaker": "NARRATOR", "text": "You get a text message. It's Ana."},
+			{"speaker": "ANA", "text": "Don't forget, Dinner at my place."}])
 			home_button.disabled = true
 			map_day.visible = false
 			map_night.visible = true

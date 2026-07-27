@@ -17,7 +17,7 @@ var intern_choice_was_toxic: bool = false
 func _ready() -> void:
 	intern_display.setup("INTERN", "sad")
 	var visible = GlobalHome.is_marker_visible(marker_id, true)
-	quest_marker.visible = visible
+	quest_marker.visible = true
 	if visible:
 		quest_marker._start_bobbing()
 	interactable.interact = _on_interact

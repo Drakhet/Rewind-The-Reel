@@ -17,6 +17,7 @@ extends StaticBody2D
 
 
 func _ready() -> void:
+	quest_marker.visible = true
 	var visible = GlobalHome.is_marker_visible(marker_id, true)
 	quest_marker.visible = visible
 	if visible:
@@ -27,7 +28,6 @@ func _on_interact():
 	interactable.interact_name = ""
 	player.speed = 0
 	quest_marker.tween.kill()
-	
 	GlobalHome.set_marker_visible(marker_id, false)
 	GlobalHome.marker_count+=1
 	steve_display.setup("STEVE", "normal")
@@ -54,6 +54,7 @@ func _on_intro_finished() -> void:
 
 func _on_gym_talk_choice_made(option_id: String) -> void:
 	match option_id:
+		
 		"A":
 			GameState.modify_toxicity(-2)
 			david_display.set_expression("smirk")
@@ -76,7 +77,10 @@ func _on_gym_talk_choice_made(option_id: String) -> void:
 				{"speaker": "NARRATOR", "text": "Johan grins. Fist bump."},
 				{"speaker": "NARRATOR", "text": "You join in, badmouthing Ana."}
 			])
+	player.speed = 60
+	collision_layer = 4
 	if GlobalHome.marker_count == 2:
+		player.speed = 0
 		dialog_box.dialog_finished.connect(_on_call_dialog_finished, CONNECT_ONE_SHOT)
 		dialog_box.show_dialog([
 			{"speaker": "NARRATOR", "text": "You're done for the day. You're about to head home when..."},
@@ -128,7 +132,6 @@ func _show_call_result(lines: Array[Dictionary]) -> void:
 	dialog_box.show_dialog(lines)
 
 func _on_talk_result_finished() -> void:
-	player.speed = 60
 	steve_display.visible = false
 	david_display.visible = false
 

@@ -14,6 +14,7 @@ extends StaticBody2D
 
 
 func _ready() -> void:
+	quest_marker_2.visible = true
 	var visible = GlobalHome.is_marker_visible(marker_id, true)
 	quest_marker_2.visible = visible
 	if visible:
@@ -70,9 +71,12 @@ func _show_girl_result(lines: Array[Dictionary]) -> void:
 	dialog_box.dialog_finished.connect(_on_call_intro_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(lines)
 
+
 func _on_call_intro_finished() -> void:
 	jane_display.visible = false
+	player.speed = 60
 	if GlobalHome.marker_count == 2:
+		player.speed = 0
 		dialog_box.dialog_finished.connect(_on_call_dialog_finished, CONNECT_ONE_SHOT)
 		dialog_box.show_dialog([
 			{"speaker": "NARRATOR", "text": "You're done for the day. You go home."},
@@ -115,7 +119,6 @@ func _on_call_choice_made(option_id: String) -> void:
 			])
 
 func _show_call_result(lines: Array[Dictionary]) -> void:
-	player.speed = 60
 	dialog_box.dialog_finished.connect(_on_scene_finished, CONNECT_ONE_SHOT)
 	dialog_box.show_dialog(lines)
 

@@ -35,9 +35,11 @@
 [ext_resource type="Texture2D" uid="uid://bxubyi8gfymdx" path="res://Art/Character/NPC/Andrej Pixel.png" id="31_m20ih"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w4n7d"]
-size = Vector2(34, 14)
+size = Vector2(34, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjx60"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sjx60"]
+radius = 8.0
+height = 26.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a51ol"]
 texture = ExtResource("6_s2ay6")
@@ -230,7 +232,7 @@ next_scene = &"uid://o3vlburq6s8q"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GymBros" unique_id=28197981]
 z_index = 5
-position = Vector2(-73, 20)
+position = Vector2(-73, 17)
 shape = SubResource("RectangleShape2D_w4n7d")
 
 [node name="SteveDisplay" parent="GymBros" unique_id=1870358577 instance=ExtResource("2_enout")]
@@ -265,6 +267,11 @@ position = Vector2(63, 3)
 script = ExtResource("8_w6aq7")
 next_scene = &"uid://o3vlburq6s8q"
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GymGirl" unique_id=2142812890]
+z_index = 5
+position = Vector2(11, 12)
+shape = SubResource("CapsuleShape2D_sjx60")
+
 [node name="JaneDisplay" parent="GymGirl" unique_id=1206756752 instance=ExtResource("2_enout")]
 z_index = 1
 offset_left = -1.0
@@ -272,10 +279,6 @@ offset_top = -1.0
 offset_right = 25.0
 offset_bottom = 25.0
 texture = ExtResource("6_yrhx0")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GymGirl" unique_id=1654761880]
-shape = SubResource("RectangleShape2D_sjx60")
-disabled = true
 
 [node name="Interactable2" parent="GymGirl" unique_id=1692059053 instance=ExtResource("6_m20ih")]
 z_index = 5

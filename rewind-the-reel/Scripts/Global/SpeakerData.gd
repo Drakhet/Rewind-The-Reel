@@ -37,6 +37,7 @@ var speakers: Dictionary = {
 	"color": Color(0.656, 0.7, 0.266, 1.0),
 	"icon": "res://Art/Character/Icons/steve_icon.png"
 	}
+	
 }
 
 func get_color(speaker: String) -> Color:

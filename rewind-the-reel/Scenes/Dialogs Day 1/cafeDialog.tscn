@@ -638,6 +638,7 @@ metadata/_edit_use_anchors_ = true
 metadata/_edit_use_anchors_ = true
 
 [node name="Pause" parent="Chair/UI" unique_id=2129747993 instance=ExtResource("18_cspnq")]
+metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]
 position = Vector2(-1, -18)

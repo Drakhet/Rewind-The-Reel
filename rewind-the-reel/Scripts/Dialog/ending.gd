@@ -59,10 +59,10 @@ func _on_ending_finished() -> void:
 	
 func _on_yes_pressed() -> void:
 	rewind_popup.visible = false
-	await get_tree().create_timer(5).seconds.timeout
 	dialog_box.show_dialog([
 	{"speaker": "NARRATOR", "text": "You took the chance to rewind and do better..."}
 	])
+	await get_tree().create_timer(1).timeout
 	GameState.reset_game()
 	SceneLoader.load_scene(first_scene)
 
