@@ -14,9 +14,9 @@ func _ready() -> void:
 	dialog_box.show_dialog(_get_ending_lines())
 
 func _get_portrait_path() -> String:
-	if GameState.day_toxicity >= 4:
+	if GameState.toxicity >= 8:
 		return "res://Art/Character/MC Faces/MC ANGRY.png"
-	elif GameState.day_toxicity >= 2:
+	elif GameState.toxicity >=4:
 		return "res://Art/Character/MC Faces/MC LITTLE ANGRY.png"
 	else:
 		return "res://Art/Character/MC Faces/MC NORMAL.png"

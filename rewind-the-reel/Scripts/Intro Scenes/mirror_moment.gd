@@ -12,9 +12,11 @@ func _ready() -> void:
 	dialog_box.show_dialog(_get_mirror_lines())
 
 func _get_portrait_path() -> String:
-	if GameState.day_toxicity >= 4:
+	if GameState.toxicity >= 6:
 		return "res://Art/Character/MC Faces/MC ANGRY.png"
-	elif GameState.day_toxicity >= 2:
+	elif GameState.toxicity >= 4:
+		return "res://Art/Character/MC Faces/MC LITTLE ANGRY.png"
+	elif GameState.toxicity >= 2:
 		return "res://Art/Character/MC Faces/MC NORMAL.png"
 	else:
 		return "res://Art/Character/MC Faces/MC SMILING.png"
@@ -22,13 +24,19 @@ func _get_portrait_path() -> String:
 
 
 func _get_mirror_lines() -> Array[Dictionary]:
-	if GameState.day_toxicity >= 4:
+	if GameState.toxicity >= 6:
 		return [
 			{"speaker": "NARRATOR", "text": "You get up. You get dressed."},
 			{"speaker": "NARRATOR", "text": "The mirror catches your reflection."},
 			{"speaker": "NARRATOR", "text": "There's anger in your eyes that you didn't see before."}
 		]
-	elif GameState.day_toxicity >= 2:
+	elif GameState.toxicity >= 4:
+		return[
+			{"speaker": "NARRATOR", "text": "You get up. You get dressed."},
+			{"speaker": "NARRATOR", "text": "The mirror catches your reflection."},
+			{"speaker": "NARRATOR", "text" : "There is a slight annoyance in your eyes."}
+		]
+	elif GameState.toxicity >= 2:
 		return [
 			{"speaker": "NARRATOR", "text": "You get up. You get dressed."},
 			{"speaker": "NARRATOR", "text": "The mirror catches your reflection for a second."},
