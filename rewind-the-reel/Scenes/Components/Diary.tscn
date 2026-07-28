@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1vgb0bmfdom3"]
 
 [ext_resource type="Script" uid="uid://5c6k6jfdkqho" path="res://Scripts/Dialog/diary.gd" id="1_tram6"]
-[ext_resource type="Texture2D" uid="uid://bp6harojtvp27" path="res://Art/Diary.png" id="2_rwk67"]
+[ext_resource type="Texture2D" uid="uid://bp6harojtvp27" path="res://Art/Components/Diary.png" id="2_rwk67"]
 [ext_resource type="Texture2D" uid="uid://jubq7bl4xn7u" path="res://Art/Cafe/Sto 48.png" id="2_tram6"]
 
 [node name="Diary" type="Node2D" unique_id=1550957474]

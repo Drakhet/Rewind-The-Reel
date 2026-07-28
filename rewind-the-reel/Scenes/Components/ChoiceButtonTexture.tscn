@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://de3nyktpnvhjv"]
 
-[ext_resource type="Script" uid="uid://ckrvvkr0ihbnw" path="res://Scripts/ButtonEffectsTexuture.gd" id="1_d72pt"]
+[ext_resource type="Script" uid="uid://ckrvvkr0ihbnw" path="res://Scripts/Components/ButtonEffectsTexuture.gd" id="1_d72pt"]
 
 [node name="ChoiceButton" type="TextureButton" unique_id=500869824]
 custom_minimum_size = Vector2(100, 100)

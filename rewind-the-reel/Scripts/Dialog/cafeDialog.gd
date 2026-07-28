@@ -12,6 +12,7 @@ extends Area2D
 @onready var interactable: Area2D = $Interactable
 
 func _ready():
+	player.speed = 60
 	interactable.is_interactable = true
 	DayManager.change_time_night()
 	var visible = GlobalHome.is_marker_visible(marker_id, true)
@@ -22,6 +23,8 @@ func _ready():
 	
 func _on_interact():
 	player.speed = 0
+	player.position.x = 72
+	player.position.y = -27
 	quest_marker.tween.kill()
 	GlobalHome.set_marker_visible(marker_id, false)
 	interactable.is_interactable = false

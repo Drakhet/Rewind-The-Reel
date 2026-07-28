@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://i6ivhx02c4cl"]
 
-[ext_resource type="Script" uid="uid://cbu1pq56a833f" path="res://Scripts/cafeScene.gd" id="1_4f5k3"]
+[ext_resource type="Script" uid="uid://cbu1pq56a833f" path="res://Scripts/Dialog/cafeScene.gd" id="1_4f5k3"]
 [ext_resource type="Texture2D" uid="uid://lqqmupnrl7sf" path="res://Art/Cafe/Meni tabla.png" id="2_78f8o"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_ba37f"]
 [ext_resource type="Texture2D" uid="uid://bftx8tna0k37" path="res://Art/Cafe/Pod.png" id="3_23jp8"]
@@ -37,7 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://dvmfn7u845pvo" path="res://Art/Cafe/Kafa 2.png" id="19_jtoeg"]
 [ext_resource type="Texture2D" uid="uid://da182sduaf22c" path="res://Art/Cafe/Kafa 3.png" id="20_0oabq"]
 [ext_resource type="Texture2D" uid="uid://b0kmrja7qo8qw" path="res://Art/Cafe/Kafa 4.png" id="21_jtoeg"]
-[ext_resource type="Texture2D" uid="uid://b7f4pj66fq8m6" path="res://Art/chat bubble.png" id="22_0oabq"]
+[ext_resource type="Texture2D" uid="uid://b7f4pj66fq8m6" path="res://Art/Components/chat bubble.png" id="22_0oabq"]
 [ext_resource type="Texture2D" uid="uid://tk2uvgswhavd" path="res://Art/Character/NPC/Stefan Pixel.png" id="24_l80n5"]
 [ext_resource type="FontFile" uid="uid://8mii3uakn7g6" path="res://Art/Font/Ithaca-LVB75.ttf" id="30_ffgpd"]
 
@@ -638,6 +638,7 @@ metadata/_edit_use_anchors_ = true
 metadata/_edit_use_anchors_ = true
 
 [node name="Pause" parent="Chair/UI" unique_id=2129747993 instance=ExtResource("18_cspnq")]
+z_index = 100
 metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=166473652]

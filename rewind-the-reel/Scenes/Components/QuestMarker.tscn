@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://day6rl2worcl"]
 
 [ext_resource type="Script" uid="uid://8aibqvtncm3j" path="res://Scripts/Components/quest_marker.gd" id="1_wr6rj"]
-[ext_resource type="Texture2D" uid="uid://b3fhh13vupbq6" path="res://Art/Marker.png" id="2_gki77"]
+[ext_resource type="Texture2D" uid="uid://b3fhh13vupbq6" path="res://Art/Components/Marker.png" id="2_gki77"]
 
 [node name="QuestMarker" type="Node2D" unique_id=1748552300]
 script = ExtResource("1_wr6rj")

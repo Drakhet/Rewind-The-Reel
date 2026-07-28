@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://6j4bq3r43xvn" path="res://Scripts/Dialog/gymDialog.gd" id="1_wqqss"]
 [ext_resource type="PackedScene" uid="uid://cvssx0e78naxp" path="res://Scenes/Components/ChoicePopup.tscn" id="2_64ktq"]
 [ext_resource type="PackedScene" uid="uid://bg3ncodtblwc0" path="res://Scenes/Components/CharacterDisplay.tscn" id="2_enout"]
-[ext_resource type="Script" uid="uid://et8urjf1g5jd" path="res://Scripts/gym_bros.gd" id="2_w4n7d"]
+[ext_resource type="Script" uid="uid://et8urjf1g5jd" path="res://Scripts/Interactables/gym_bros.gd" id="2_w4n7d"]
 [ext_resource type="PackedScene" uid="uid://de3nyktpnvhjv" path="res://Scenes/Components/ChoiceButtonTexture.tscn" id="3_ll3xw"]
 [ext_resource type="Texture2D" uid="uid://dwy0ys7832di0" path="res://Art/Character/Steve Faces/STEVE NORMAL.png" id="4_2o0w8"]
 [ext_resource type="Texture2D" uid="uid://ke47yxopl23" path="res://Art/Gym/Tatami.png" id="4_73nup"]
@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://wqg10gmgdd3n" path="res://Art/Character/Jane Faces/JANE NEUTRAL.png" id="6_yrhx0"]
 [ext_resource type="Texture2D" uid="uid://e2ye7hi2knut" path="res://Art/Gym/Zid.png" id="7_73nup"]
 [ext_resource type="Texture2D" uid="uid://b1gdiublsyp7o" path="res://Art/Gym/Teg 1.png" id="7_gff3s"]
-[ext_resource type="Script" uid="uid://co7fq0wkj5l4l" path="res://Scriptsgym_girl.gd" id="8_w6aq7"]
+[ext_resource type="Script" uid="uid://co7fq0wkj5l4l" path="res://Scripts/Interactables/gym_girl.gd" id="8_w6aq7"]
 [ext_resource type="Texture2D" uid="uid://dwx1tfen4kktx" path="res://Art/Gym/Rack 1.png" id="8_xsf2a"]
 [ext_resource type="Texture2D" uid="uid://d25njlxqsud4t" path="res://Art/Gym/Rack_2.png" id="9_ghwnh"]
 [ext_resource type="Texture2D" uid="uid://dusb6w762y4ma" path="res://Art/Gym/Plates_1.png" id="9_idqf4"]
@@ -405,6 +405,7 @@ offset_bottom = 80.0
 [node name="DialogBox" parent="UI" unique_id=356462174 instance=ExtResource("4_s2ay6")]
 
 [node name="Pause" parent="UI" unique_id=2129747993 instance=ExtResource("5_64ktq")]
+z_index = 100
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1450521652]
 

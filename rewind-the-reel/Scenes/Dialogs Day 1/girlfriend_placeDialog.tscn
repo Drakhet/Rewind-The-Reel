@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://qiqpht3ie530" path="res://Art/Kitchen/Daska za sečenje.png" id="14_b0a12"]
 [ext_resource type="Texture2D" uid="uid://fwjclsu4soon" path="res://Art/Kitchen/Sto.png" id="15_7wles"]
 [ext_resource type="Texture2D" uid="uid://ciw3iyi3e1cgm" path="res://Art/Kitchen/Sudopera.png" id="15_yr448"]
-[ext_resource type="Script" uid="uid://mfexas1ddvg6" path="res://Scripts/onions.gd" id="16_6joeq"]
+[ext_resource type="Script" uid="uid://mfexas1ddvg6" path="res://Scripts/Interactables/onions.gd" id="16_6joeq"]
 [ext_resource type="PackedScene" uid="uid://day6rl2worcl" path="res://Scenes/Components/QuestMarker.tscn" id="16_fllow"]
 [ext_resource type="Texture2D" uid="uid://dpiffc8qvsjyp" path="res://Art/Kitchen/Frizider.png" id="16_ydpws"]
 [ext_resource type="PackedScene" uid="uid://cdgwbq4xyqxy2" path="res://Scenes/Components/interactable.tscn" id="17_6joeq"]

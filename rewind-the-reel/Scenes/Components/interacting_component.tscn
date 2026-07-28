@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7ygcba4ysnai"]
 
-[ext_resource type="Script" uid="uid://dkdf445xljs8w" path="res://Scripts/interacting_component.gd" id="1_vax4f"]
+[ext_resource type="Script" uid="uid://dkdf445xljs8w" path="res://Scripts/Components/interacting_component.gd" id="1_vax4f"]
 [ext_resource type="FontFile" uid="uid://8mii3uakn7g6" path="res://Art/Font/Ithaca-LVB75.ttf" id="2_logsh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tfs2h"]

@@ -4,8 +4,11 @@ extends StaticBody2D
 @onready var interactable: Area2D = $Interactable
 @onready var mirror: StaticBody2D = $"."
 @export var marker_id: String = "Mirror"
+@onready var player: CharacterBody2D = $"../../Player"
 
 func _ready() -> void:
+	player.position.x = GlobalHome.player_positionx
+	player.position.y = GlobalHome.player_positiony
 	var visible = GlobalHome.is_marker_visible(marker_id, true)
 	quest_marker.visible = visible
 	if visible:
@@ -16,6 +19,8 @@ func _ready() -> void:
 	interactable.interact = _on_interact
 	
 func _on_interact():
+	GlobalHome.player_positionx = player.position.x
+	GlobalHome.player_positiony = player.position.y
 	interactable.interact_name = ""
 	quest_marker.tween.kill()
 	GlobalHome.set_marker_visible(marker_id, false)

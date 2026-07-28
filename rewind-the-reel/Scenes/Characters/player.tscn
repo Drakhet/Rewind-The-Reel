@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bh13ukskjtifb"]
 
-[ext_resource type="Script" uid="uid://b75id0s5sdvq" path="res://Scripts/player.gd" id="1_40svl"]
+[ext_resource type="Script" uid="uid://b75id0s5sdvq" path="res://Scripts/Player/player.gd" id="1_40svl"]
 [ext_resource type="Texture2D" uid="uid://bf2ehpvwokr31" path="res://Art/Character/MC_Animations/Neutral.png" id="2_40svl"]
 [ext_resource type="Texture2D" uid="uid://c420h143ekk45" path="res://Art/Character/MC_Animations/Walk neutral.png" id="3_khnq4"]
 [ext_resource type="Texture2D" uid="uid://km58qjcbabgs" path="res://Art/Character/MC_Animations/Walk right.png" id="4_utp2y"]
