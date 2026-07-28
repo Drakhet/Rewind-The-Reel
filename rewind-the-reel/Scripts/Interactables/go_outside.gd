@@ -5,7 +5,7 @@ func _ready():
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(player):
-	player.speed = 0
-	GlobalHome.player_positionx = 41
-	GlobalHome.player_positiony = -45
-	SceneLoader.load_scene(next_scene)
+	if player.is_in_group("player"):
+		GlobalHome.player_positionx = 41
+		GlobalHome.player_positiony = -45
+		SceneLoader.load_scene(next_scene)

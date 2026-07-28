@@ -10,7 +10,7 @@ extends StaticBody2D
 @onready var choice_popup: ChoicePopup = $"../../UI/ChoicePopup"
 @onready var choice_button: ButtonEffectsTexture = $"../../UI/ChoicePopup/ChoiceButton"
 @onready var dialog_box: DialogBox = $"../../UI/DialogBox"
-@onready var pause: Control = $"../../Pause"
+@onready var pause: Control = $UI/Pause
 
 
 func _ready() -> void:
