@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ddynuskahvp6n"]
 
 [ext_resource type="Script" uid="uid://bbyinu5aybrig" path="res://Scripts/Intro Scenes/main_menu.gd" id="1_jgr8c"]
-[ext_resource type="Texture2D" uid="uid://bxbeqep5bagle" path="res://Art/Game Icon/Name.png" id="2_jgr8c"]
+[ext_resource type="Texture2D" uid="uid://bxhcq60y76bu8" path="res://Art/Backgrounds/gotovo.png" id="2_jgr8c"]
 [ext_resource type="StyleBox" uid="uid://iayl88xih2dy" path="res://Buttons/Normal Button.tres" id="3_78dhy"]
 [ext_resource type="StyleBox" uid="uid://dqii8m7uukfif" path="res://Buttons/new_style_box_flat.tres" id="4_2rsel"]
 [ext_resource type="Script" uid="uid://fm3xj2wc5ffc" path="res://Scripts/Components/Start.gd" id="5_jgr8c"]
@@ -34,201 +34,21 @@ play_button = NodePath("Start")
 initial_scene = &"uid://dl6huwhhssi0g"
 metadata/_edit_use_anchors_ = true
 
-[node name="top" type="ColorRect" parent="." unique_id=1639029622]
-layout_mode = 1
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1395469673]
+layout_mode = 0
+offset_top = -104.0
 offset_right = 1280.0
-offset_bottom = 98.0
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="top" unique_id=158531653]
-layout_mode = 0
-offset_top = 11.0
-offset_right = 91.0
-offset_bottom = 86.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect" unique_id=309738252]
-layout_mode = 0
-offset_left = 110.0
-offset_right = 201.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect" unique_id=1846553973]
-layout_mode = 0
-offset_left = 108.0
-offset_right = 199.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect" unique_id=1121219394]
-layout_mode = 0
-offset_left = 108.0
-offset_right = 199.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=447591902]
-layout_mode = 0
-offset_left = 110.0
-offset_top = 1.0
-offset_right = 201.0
-offset_bottom = 76.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=665121836]
-layout_mode = 0
-offset_left = 111.0
-offset_right = 202.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1731715194]
-layout_mode = 0
-offset_left = 111.0
-offset_right = 202.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=188753455]
-layout_mode = 0
-offset_left = 108.0
-offset_right = 199.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1689435852]
-layout_mode = 0
-offset_left = 107.0
-offset_right = 198.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1566686796]
-layout_mode = 0
-offset_left = 109.0
-offset_right = 200.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=10074496]
-layout_mode = 0
-offset_left = 109.0
-offset_right = 200.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="top/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=555394081]
-layout_mode = 0
-offset_left = 108.0
-offset_right = 189.0
-offset_bottom = 75.0
-
-[node name="bottom" type="ColorRect" parent="." unique_id=1809550111]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -98.0
-offset_right = 1280.0
-grow_vertical = 0
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="bottom" unique_id=1068753760]
-layout_mode = 0
-offset_top = 11.0
-offset_right = 91.0
-offset_bottom = 86.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect" unique_id=1647974093]
-layout_mode = 0
-offset_left = 110.0
-offset_right = 201.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect" unique_id=226875890]
-layout_mode = 0
-offset_left = 108.0
-offset_right = 199.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect" unique_id=1080855296]
-layout_mode = 0
-offset_left = 108.0
-offset_right = 199.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=562947219]
-layout_mode = 0
-offset_left = 110.0
-offset_top = 1.0
-offset_right = 201.0
-offset_bottom = 76.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=646693413]
-layout_mode = 0
-offset_left = 111.0
-offset_right = 202.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1437548012]
-layout_mode = 0
-offset_left = 111.0
-offset_right = 202.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=459295067]
-layout_mode = 0
-offset_left = 108.0
-offset_right = 199.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1604906867]
-layout_mode = 0
-offset_left = 107.0
-offset_right = 198.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=1242824994]
-layout_mode = 0
-offset_left = 109.0
-offset_right = 200.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=205607727]
-layout_mode = 0
-offset_left = 109.0
-offset_right = 200.0
-offset_bottom = 75.0
-
-[node name="ColorRect" type="ColorRect" parent="bottom/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect/ColorRect" unique_id=310921450]
-layout_mode = 0
-offset_left = 108.0
-offset_right = 188.0
-offset_bottom = 75.0
-
-[node name="Window" type="ColorRect" parent="." unique_id=1163879749]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 98.0
-offset_right = 1280.0
-offset_bottom = 622.0
-color = Color(0.36659443, 0.36659467, 0.36659455, 0.63529414)
-
-[node name="right" type="ColorRect" parent="." unique_id=1409657689]
-layout_mode = 0
-offset_left = 1280.0
-offset_right = 1288.0
-offset_bottom = 720.0
-color = Color(0, 0, 0, 1)
-
-[node name="left" type="ColorRect" parent="." unique_id=1154346854]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 720.0
-color = Color(0, 0, 0, 1)
-
-[node name="TitlePanel" type="Panel" parent="." unique_id=1892997893]
-self_modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = 300.0
-offset_top = 120.0
-offset_right = 340.0
-offset_bottom = 160.0
-
-[node name="game_name" type="Sprite2D" parent="TitlePanel" unique_id=775174922]
-position = Vector2(340, 127.999985)
-scale = Vector2(0.71549994, 0.47600004)
+offset_bottom = 824.0
 texture = ExtResource("2_jgr8c")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1863525164]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 352.0
+offset_right = 776.0
+offset_bottom = 608.0
+color = Color(0.07058824, 0.05490196, 0.11764706, 1)
 
 [node name="Start" type="Button" parent="." unique_id=1728228862]
 layout_mode = 1
@@ -333,6 +153,7 @@ limit_bottom = 720
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=337412443]
 stream = ExtResource("8_ypg1o")
+volume_db = -1.83
 
 [node name="OptionsPanel" type="Panel" parent="." unique_id=1146730119]
 self_modulate = Color(1, 1, 1, 0)

@@ -12,15 +12,15 @@ var tween: Tween
 func _ready() -> void:
 	button.mouse_entered.connect(on_mouse_hovered.bind(true))
 	button.mouse_exited.connect(on_mouse_hovered.bind(false))
-	button.pivot_offset_ratio = Vector2(0.5, 0.5 )
+#	button.pivot_offset_ratio = Vector2(0.5, 0.5 )
 
 func on_mouse_hovered(hovered: bool) -> void:
 	reset_tween()
-	tween.tween_property(button, "scale",
-		 scale_amount if hovered else Vector2.ONE, anim_duration)
-	reset_tween()
-	tween.tween_property(button, "rotation_degrees",
-		 rotation_amount * [-1,1].pick_random() if hovered else 0.0, anim_duration)
+#	tween.tween_property(button, "scale",
+#		 scale_amount if hovered else Vector2.ONE, anim_duration)
+#	reset_tween()
+#	tween.tween_property(button, "rotation_degrees",
+#		 rotation_amount * [-1,1].pick_random() if hovered else 0.0, anim_duration)
 
 func reset_tween() -> void:
 	if tween:
