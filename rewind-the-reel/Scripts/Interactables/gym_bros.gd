@@ -17,16 +17,22 @@ extends StaticBody2D
 
 
 func _ready() -> void:
+	interactable.is_interactable = true
 	quest_marker.visible = true
 	var visible = GlobalHome.is_marker_visible(marker_id, true)
 	quest_marker.visible = visible
 	if visible:
 		quest_marker._start_bobbing()
 	interactable.interact = _on_interact
+
 	
 func _on_interact():
+	if  not interactable.is_interactable:
+		return
+	interactable.is_interactable = false
 	interactable.interact_name = ""
 	player.speed = 0
+	
 	quest_marker.tween.kill()
 	GlobalHome.set_marker_visible(marker_id, false)
 	GlobalHome.marker_count+=1

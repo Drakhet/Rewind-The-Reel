@@ -22,6 +22,9 @@ func _ready() -> void:
 	interactable_2.interact = _on_interact
 	
 func _on_interact():
+	if  not interactable_2.is_interactable:
+		return
+	interactable_2.is_interactable = false
 	interactable_2.interact_name = ""
 	player.speed = 0
 	quest_marker_2.tween.kill()
@@ -75,6 +78,7 @@ func _show_girl_result(lines: Array[Dictionary]) -> void:
 func _on_call_intro_finished() -> void:
 	jane_display.visible = false
 	player.speed = 60
+	collision_layer = 4
 	if GlobalHome.marker_count == 2:
 		player.speed = 0
 		dialog_box.dialog_finished.connect(_on_call_dialog_finished, CONNECT_ONE_SHOT)
